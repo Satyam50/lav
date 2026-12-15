@@ -1,0 +1,24 @@
+{%- liquid
+  assign lv_show_image = true
+  if show_image_fallback == false
+    assign lv_show_image = false
+  endif
+  assign lv_exclude = true
+  if exclude_current_product == false
+    assign lv_exclude = false
+  endif
+  assign lv_max = max_products | default: 8
+  assign lv_heading = heading | default: ''
+  assign lv_current_product = current_product | default: product
+-%}
+<div id="LaviraaVideos-{{ section.id }}" class="laviraa-pdp lv-recently-viewed" data-lv-recently-viewed data-has-products="false" data-product-id="{{ lv_current_product.id }}" data-product-handle="{{ lv_current_product.handle | escape }}" data-root="{{ routes.root_url }}" data-feed-section="laviraa-product-video-feed" data-max="{{ lv_max }}" data-exclude-current="{{ lv_exclude }}" data-show-image-fallback="{{ lv_show_image }}" style="--lv-recent-top:{{ padding_top | default: 24 }}px;--lv-recent-bottom:{{ padding_bottom | default: 24 }}px">
+  <div class="lp-wrap">
+    <section class="lp-motion" data-motion hidden aria-label="Recently viewed products">
+      <div class="lp-motion-heading">{% if lv_heading != blank %}<h2>{{ lv_heading | escape }}</h2>{% endif %}<div class="lp-arrows"><button class="lp-round" type="button" data-reel-step="-1" aria-label="Previous recently viewed product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button class="lp-round" type="button" data-reel-step="1" aria-label="Next recently viewed product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
+      <div class="lp-reels" data-reels tabindex="0" aria-label="Recently viewed product cards. Swipe or use the arrow buttons."></div>
+      <div class="lp-reel-footer"><span data-reel-count aria-live="polite"></span></div>
+      <p class="lp-feed-status" data-feed-status role="status" aria-live="polite"></p>
+    </section>
+    {% if request.design_mode %}<p class="lv-recent-design-note" data-design-note>Recently viewed products appear here after a customer visits a product. No unrelated catalogue products are shown.</p>{% endif %}
+  </div>
+</div>

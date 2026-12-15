@@ -1,0 +1,148 @@
+{% comment %}
+  Shared product video resolver. The only metafield used is
+  custom.product_videos_single_page. Supports Shopify video/file references,
+  lists of references, direct video URLs, and YouTube/Vimeo URLs.
+  Product media fallback is opt-in (the PDP keeps its existing fallback).
+{% endcomment %}
+{%- liquid
+  assign lv_video_product = video_product
+  assign lv_field = lv_video_product.metafields.custom.product_videos_single_page
+  assign lv_value = lv_field.value
+  assign lv_video = nil
+  assign lv_url = ''
+  assign lv_external = ''
+  assign lv_poster = lv_video_product.featured_image
+  assign lv_allow_fallback = allow_product_media | default: false
+  assign lv_show_image = true
+  if show_image_fallback == false
+    assign lv_show_image = false
+  endif
+  assign lv_lazy = lazy | default: false
+  assign lv_controls = controls | default: false
+  assign lv_autoplay = autoplay | default: false
+  assign lv_loop = true
+  if loop == false
+    assign lv_loop = false
+  endif
+  assign lv_muted = true
+  if muted == false
+    assign lv_muted = false
+  endif
+  assign lv_preload = preload | default: 'metadata'
+  assign lv_class = video_class | default: 'lv-product-video'
+  assign lv_width = image_width | default: 900
+  assign lv_loading = image_loading | default: 'lazy'
+  assign lv_sizes = sizes | default: '100vw'
+  assign lv_title = lv_video_product.title | default: 'Product video'
+  if lv_field.list? or lv_field.type == 'list.file_reference' or lv_field.type == 'list.url' or lv_field.type == 'list.single_line_text_field'
+    for lv_item in lv_value
+      assign lv_item_url = lv_item.url | default: ''
+      if lv_item.media_type == 'video' or lv_item.sources.size > 0
+        if lv_item.sources.size > 0
+          assign lv_video = lv_item
+          break
+        elsif lv_item_url != blank
+          assign lv_url = lv_item_url
+          break
+        endif
+      elsif lv_item.media_type == 'external_video' and lv_item_url != blank
+        assign lv_url = lv_item_url
+        break
+      elsif lv_item_url != blank
+        assign lv_item_url_down = lv_item_url | downcase
+        if lv_item_url_down contains '.mp4' or lv_item_url_down contains '.webm' or lv_item_url_down contains '.ogg' or lv_item_url_down contains '.m3u8' or lv_item_url_down contains 'youtube' or lv_item_url_down contains 'youtu.be' or lv_item_url_down contains 'vimeo.com'
+          assign lv_url = lv_item_url
+          break
+        endif
+      elsif lv_field.type == 'list.url' or lv_field.type == 'list.single_line_text_field'
+        assign lv_item_string = lv_item | append: '' | strip
+        if lv_item_string contains 'http'
+          assign lv_url = lv_item_string
+          break
+        endif
+      endif
+    endfor
+  else
+    if lv_value.media_type == 'video' or lv_value.sources.size > 0
+      if lv_value.sources.size > 0
+        assign lv_video = lv_value
+      elsif lv_value.url != blank
+        assign lv_url = lv_value.url
+      endif
+    elsif lv_value.url != blank
+      assign lv_url = lv_value.url
+    elsif lv_field.type == 'url' or lv_field.type == 'single_line_text_field' or lv_field.type == 'multi_line_text_field'
+      assign lv_value_string = lv_value | append: '' | strip
+      if lv_value_string contains 'http'
+        assign lv_url = lv_value_string
+      endif
+    endif
+  endif
+  if lv_video == nil and lv_url == blank and lv_allow_fallback
+    for lv_media in lv_video_product.media
+      if lv_media.media_type == 'video' and lv_media.sources.size > 0
+        assign lv_video = lv_media
+        break
+      endif
+    endfor
+  endif
+  if lv_video != nil and lv_video.preview_image != blank
+    assign lv_poster = lv_video.preview_image
+  endif
+  if lv_url != blank
+    assign lv_url_down = lv_url | downcase
+    if lv_url_down contains 'youtube.com/watch' or lv_url_down contains 'youtube.com/embed/' or lv_url_down contains 'youtu.be/'
+      if lv_url_down contains 'youtube.com/embed/'
+        assign lv_external_id = lv_url | split: 'youtube.com/embed/' | last | split: '?' | first | split: '&' | first
+      elsif lv_url_down contains 'youtu.be/'
+        assign lv_external_id = lv_url | split: 'youtu.be/' | last | split: '?' | first | split: '&' | first
+      else
+        assign lv_external_id = lv_url | split: 'v=' | last | split: '&' | first
+      endif
+      if lv_external_id != blank
+        assign lv_external = 'youtube'
+        assign lv_embed = 'https://www.youtube-nocookie.com/embed/' | append: lv_external_id | append: '?playsinline=1&mute=1&enablejsapi=1&rel=0'
+        if lv_autoplay
+          assign lv_embed = lv_embed | append: '&autoplay=1'
+        endif
+        if lv_loop
+          assign lv_embed = lv_embed | append: '&loop=1&playlist=' | append: lv_external_id
+        endif
+      endif
+    elsif lv_url_down contains 'vimeo.com/'
+      assign lv_external_id = lv_url | split: 'vimeo.com/' | last | split: '?' | first | split: '/' | last
+      if lv_external_id != blank
+        assign lv_external = 'vimeo'
+        assign lv_embed = 'https://player.vimeo.com/video/' | append: lv_external_id | append: '?playsinline=1&muted=1'
+        if lv_autoplay
+          assign lv_embed = lv_embed | append: '&autoplay=1'
+        endif
+        if lv_loop
+          assign lv_embed = lv_embed | append: '&loop=1'
+        endif
+      endif
+    endif
+  endif
+-%}
+{%- if lv_video != nil -%}
+  <video class="{{ lv_class | escape }}" data-lv-product-video data-lv-has-video="true" data-lv-video-kind="file" {% if lv_controls %}controls{% endif %} {% if lv_autoplay %}autoplay{% endif %} {% if lv_muted %}muted{% endif %} {% if lv_loop %}loop{% endif %} playsinline {% if lv_lazy %}preload="none"{% else %}preload="{{ lv_preload | escape }}"{% endif %} {% if lv_poster != blank %}poster="{{ lv_poster | image_url: width: lv_width | escape }}"{% endif %} aria-label="{{ lv_title | escape }} video">
+    {%- for lv_source in lv_video.sources -%}
+      {%- if lv_source.url != blank -%}<source {% if lv_lazy %}data-src="{{ lv_source.url | escape }}"{% else %}src="{{ lv_source.url | escape }}"{% endif %} type="{{ lv_source.mime_type | default: 'video/mp4' | escape }}">{%- endif -%}
+    {%- endfor -%}
+    Your browser does not support embedded video.
+  </video>
+{%- elsif lv_url != blank and lv_external != '' -%}
+  <div class="lv-product-video-frame {{ lv_class | escape }}" data-lv-has-video="true" data-lv-video-kind="{{ lv_external }}">
+    {%- if lv_poster != blank -%}{{ lv_poster | image_url: width: lv_width | image_tag: widths: '320, 480, 640, 900', sizes: lv_sizes, loading: lv_loading, alt: lv_title }}{%- endif -%}
+    <iframe {% if lv_lazy %}data-src="{{ lv_embed | escape }}"{% else %}src="{{ lv_embed | escape }}"{% endif %} title="{{ lv_title | escape }} video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy" tabindex="-1"></iframe>
+  </div>
+{%- elsif lv_url != blank -%}
+  <video class="{{ lv_class | escape }}" data-lv-product-video data-lv-has-video="true" data-lv-video-kind="file" {% if lv_controls %}controls{% endif %} {% if lv_autoplay %}autoplay{% endif %} {% if lv_muted %}muted{% endif %} {% if lv_loop %}loop{% endif %} playsinline {% if lv_lazy %}preload="none"{% else %}preload="{{ lv_preload | escape }}"{% endif %} {% if lv_poster != blank %}poster="{{ lv_poster | image_url: width: lv_width | escape }}"{% endif %} aria-label="{{ lv_title | escape }} video">
+    <source {% if lv_lazy %}data-src="{{ lv_url | escape }}"{% else %}src="{{ lv_url | escape }}"{% endif %}>
+    Your browser does not support embedded video.
+  </video>
+{%- elsif lv_show_image and lv_poster != blank -%}
+  {{ lv_poster | image_url: width: lv_width | image_tag: class: lv_class, widths: '320, 480, 640, 900, 1100', sizes: lv_sizes, loading: lv_loading, alt: lv_title }}
+{%- elsif lv_show_image -%}
+  {{ 'product-1' | placeholder_svg_tag: 'lv-product-video-placeholder' }}
+{%- endif -%}

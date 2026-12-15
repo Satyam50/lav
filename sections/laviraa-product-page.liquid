@@ -1,0 +1,2230 @@
+
+{{ 'laviraa-pdp.css' | asset_url | stylesheet_tag }}
+{{ 'laviraa-offers.css' | asset_url | stylesheet_tag }}
+{{ 'laviraa-pdp-updates.css' | asset_url | stylesheet_tag }}
+<style>
+#LaviraaProduct-{{ section.id }} .lp-delivery-module{display:block;clear:both;margin:20px 0 24px;font-family:'Poppins',sans-serif;color:#000}
+#LaviraaProduct-{{ section.id }} .lp-delivery-glass{padding:17px 19px 18px;border:1px solid #fff;border-radius:18px;background:radial-gradient(ellipse at 100% 0%,#ffc70212,transparent 65%),linear-gradient(135deg,#fffffff5,#f5f6f7b3);-webkit-backdrop-filter:blur(20px) saturate(125%);backdrop-filter:blur(20px) saturate(125%);box-shadow:0 8px 24px #00000005,inset 0 1px 0 #fff,inset 0 -1px 2px #00000004;outline:1px solid #ededed}
+#LaviraaProduct-{{ section.id }} .lp-delivery-title{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:500;line-height:1.5}
+#LaviraaProduct-{{ section.id }} .lp-delivery-title svg{display:block;width:21px;height:21px;flex-shrink:0;color:#b72333}
+#LaviraaProduct-{{ section.id }} .lp-delivery-timeline{display:grid;grid-template-columns:1fr 1.3fr;align-items:start;gap:20px;margin-top:18px}
+#LaviraaProduct-{{ section.id }} .lp-delivery-step{position:relative;min-width:0;padding-top:16px}
+#LaviraaProduct-{{ section.id }} .lp-delivery-step::before{content:'';position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;background:#b72333;z-index:1}
+#LaviraaProduct-{{ section.id }} .lp-delivery-step:first-child::after{content:'';position:absolute;left:7px;top:3px;width:calc(100% + 13px);height:1px;background:#d7d7d7}
+#LaviraaProduct-{{ section.id }} .lp-delivery-step:last-child::before{background:#ffc702}
+#LaviraaProduct-{{ section.id }} .lp-delivery-label{display:block;margin-bottom:4px;font-size:10px;font-weight:400;line-height:1.6;color:#707070}
+#LaviraaProduct-{{ section.id }} .lp-delivery-step time,#LaviraaProduct-{{ section.id }} .lp-delivery-range{font-size:14px;font-weight:600;line-height:1.6;color:#000;letter-spacing:-.15px}
+#LaviraaProduct-{{ section.id }} .lp-delivery-trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;list-style:none;margin:0;padding:17px 0 0}
+#LaviraaProduct-{{ section.id }} .lp-delivery-trust li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-width:0;padding:0 5px;text-align:center;font-size:10px;font-weight:400;line-height:1.6;color:#555;letter-spacing:0}
+#LaviraaProduct-{{ section.id }} .lp-delivery-trust li+li{border-left:1px solid #ededed}
+#LaviraaProduct-{{ section.id }} .lp-delivery-trust svg{display:block;width:24px;height:24px;flex-shrink:0;color:#b72333}
+@media(max-width:767px){#LaviraaProduct-{{ section.id }} .lp-delivery-glass{padding:15px 16px 16px}#LaviraaProduct-{{ section.id }} .lp-delivery-title{font-size:11px}#LaviraaProduct-{{ section.id }} .lp-delivery-timeline{margin-top:16px}#LaviraaProduct-{{ section.id }} .lp-delivery-step time,#LaviraaProduct-{{ section.id }} .lp-delivery-range{font-size:13px}#LaviraaProduct-{{ section.id }} .lp-delivery-trust li{padding-inline:2px;font-size:9px}#LaviraaProduct-{{ section.id }} .lp-delivery-trust svg{width:22px;height:22px}}
+@media(max-width:374px){#LaviraaProduct-{{ section.id }} .lp-delivery-trust li{font-size:8px}#LaviraaProduct-{{ section.id }} .lp-delivery-step time,#LaviraaProduct-{{ section.id }} .lp-delivery-range{font-size:12px}}
+
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass{display:block;margin:20px 0 16px;padding:17px 19px 14px;border:1px solid #fff;border-radius:18px;outline:1px solid #eaeaea;background:radial-gradient(ellipse at 100% 0%,#ffc7021b,transparent 64%),linear-gradient(135deg,#fffffff2,#f5f6f7b3);-webkit-backdrop-filter:blur(20px) saturate(125%);backdrop-filter:blur(20px) saturate(125%);box-shadow:0 9px 26px #00000005,inset 0 1px 0 #fff,inset 0 -2px 3px #00000004;font-family:'Poppins',sans-serif;color:#000}
+#LaviraaProduct-{{ section.id }} .lp-coupon-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-eyebrow{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:500;line-height:1.6;color:#606060}
+#LaviraaProduct-{{ section.id }} .lp-coupon-eyebrow svg{width:17px;height:17px;color:#b72333;flex-shrink:0}
+#LaviraaProduct-{{ section.id }} .lp-coupon-badge{flex-shrink:0;padding:5px 8px;border:1px solid #fff;border-radius:7px;background:#ffffffc9;box-shadow:0 3px 8px #00000004;font-size:9px;line-height:1.4;font-weight:600;letter-spacing:.4px;color:#b72333}
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass .lp-coupon-title{margin:12px 0 4px;font-size:14px;font-weight:500;line-height:1.5;color:#000}
+#LaviraaProduct-{{ section.id }} .lp-coupon-prices{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px;line-height:1.4}
+#LaviraaProduct-{{ section.id }} .lp-coupon-prices s{font-size:12px;color:#777;font-weight:400;text-decoration-thickness:1px;overflow-wrap:anywhere;max-width:100%}
+#LaviraaProduct-{{ section.id }} .lp-coupon-prices strong{font-size:28px;letter-spacing:-.7px;line-height:1.4;font-weight:600;color:#b72333;overflow-wrap:anywhere;max-width:100%}
+#LaviraaProduct-{{ section.id }} .lp-coupon-each{font-size:10px;color:#777}
+#LaviraaProduct-{{ section.id }} .lp-coupon-foot{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-top:13px;padding-top:11px;border-top:1px solid #00000008;font-size:11px;line-height:1.7;color:#666}
+#LaviraaProduct-{{ section.id }} .lp-coupon-foot>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#LaviraaProduct-{{ section.id }} .lp-coupon-foot code{font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;letter-spacing:.8px;color:#000;user-select:all}
+#LaviraaProduct-{{ section.id }} .lp-coupon-checkout{font-size:10px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass .lp-coupon-note{font-size:9px;color:#777;line-height:1.65;margin:8px 0 0}
+@media(max-width:767px){#LaviraaProduct-{{ section.id }} .lp-coupon-glass{padding:15px 16px 13px}#LaviraaProduct-{{ section.id }} .lp-coupon-prices strong{font-size:25px}#LaviraaProduct-{{ section.id }} .lp-coupon-glass .lp-coupon-title{font-size:13px}}
+@media(max-width:374px){#LaviraaProduct-{{ section.id }} .lp-coupon-glass{padding:14px}#LaviraaProduct-{{ section.id }} .lp-coupon-eyebrow{font-size:9px}#LaviraaProduct-{{ section.id }} .lp-coupon-prices strong{font-size:23px}}
+
+
+/* Visual refinement only: no price, coupon or checkout logic changes. */
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass{position:relative;isolation:isolate;padding:21px 22px 17px;margin:23px 0 19px;border:1px solid #ffffffed;border-radius:20px;outline:1px solid #e5d9aa;background:radial-gradient(ellipse at 100% 0%,#ffc7024d 0%,#ffc70200 66%),radial-gradient(ellipse at 0% 100%,#ffc70226 0%,transparent 62%),linear-gradient(125deg,#fffdf4ed 0%,#fffdf0bf 46%,#f5f2e7e0 100%);-webkit-backdrop-filter:blur(25px) saturate(145%);backdrop-filter:blur(25px) saturate(145%);box-shadow:0 12px 28px #69571c0d,0 3px 7px #00000004,inset 0 1px 0 #fff,inset 0 -2px 3px #b6a56d12}
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass::before{content:'';position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:5px;background:linear-gradient(90deg,#ffc70200,#ffc702,#ffc70200);pointer-events:none}
+#LaviraaProduct-{{ section.id }} .lp-coupon-head{gap:12px;align-items:center}
+#LaviraaProduct-{{ section.id }} .lp-coupon-eyebrow{color:#585442;font-size:10px;font-weight:500;gap:9px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-eyebrow svg{box-sizing:content-box;width:17px;height:17px;padding:8px;border:1px solid #fff;border-radius:10px;background:linear-gradient(140deg,#fffef9,#ffffff73);box-shadow:0 3px 8px #5444160a,inset 0 1px 0 #fff;color:#b72333}
+#LaviraaProduct-{{ section.id }} .lp-coupon-badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;color:#16683e;border:1px solid #b6d9c2;border-radius:9px;background:linear-gradient(145deg,#f5fff5e8,#dcefe0e6);box-shadow:0 3px 9px #215d2e0a,inset 0 1px 0 #ffffffed,inset 0 -1px 0 #17552e08;font-size:10px;font-weight:600;letter-spacing:.5px;line-height:1.4}
+#LaviraaProduct-{{ section.id }} .lp-coupon-badge::before{content:'';display:block;width:5px;height:5px;border-radius:50%;background:#258451;box-shadow:0 0 0 3px #2584510b}
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass .lp-coupon-title{margin:16px 0 4px;color:#000;font-size:15px;font-weight:500;letter-spacing:-.2px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-prices{gap:5px 12px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-prices s{font-size:13px;color:#777368}
+#LaviraaProduct-{{ section.id }} .lp-coupon-prices strong{font-size:33px;font-weight:600;color:#b72333;letter-spacing:-1px;line-height:1.35;text-shadow:0 1px 0 #ffffffb3}
+#LaviraaProduct-{{ section.id }} .lp-coupon-each{color:#686458;font-size:10px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-foot{margin-top:16px;padding:10px 12px;gap:7px 12px;border:1px solid #ffffffdf;border-radius:10px;background:linear-gradient(115deg,#ffffffba,#ffffff61);box-shadow:inset 0 1px 2px #fff,0 2px 5px #66531d04;color:#666052;font-size:11px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-foot code{display:inline-block;margin-left:4px;color:#000;font-size:12px;font-weight:600;letter-spacing:1px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-checkout{color:#665f4e;font-size:10px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass .lp-coupon-note{margin:10px 1px 0;font-size:9px;color:#6a6457;line-height:1.65}
+@media(max-width:767px){#LaviraaProduct-{{ section.id }} .lp-coupon-glass{padding:17px 17px 14px;border-radius:18px}#LaviraaProduct-{{ section.id }} .lp-coupon-eyebrow{font-size:9px;gap:7px}#LaviraaProduct-{{ section.id }} .lp-coupon-eyebrow svg{width:16px;height:16px;padding:7px}#LaviraaProduct-{{ section.id }} .lp-coupon-badge{font-size:9px;padding:6px 8px}#LaviraaProduct-{{ section.id }} .lp-coupon-glass .lp-coupon-title{font-size:14px;margin-top:14px}#LaviraaProduct-{{ section.id }} .lp-coupon-prices strong{font-size:29px}#LaviraaProduct-{{ section.id }} .lp-coupon-prices s{font-size:12px}#LaviraaProduct-{{ section.id }} .lp-coupon-foot{padding:9px 10px;margin-top:13px}}
+@media(max-width:374px){#LaviraaProduct-{{ section.id }} .lp-coupon-glass{padding:15px 13px 13px}#LaviraaProduct-{{ section.id }} .lp-coupon-head{gap:7px}#LaviraaProduct-{{ section.id }} .lp-coupon-prices strong{font-size:26px}#LaviraaProduct-{{ section.id }} .lp-coupon-foot code{font-size:11px}}
+
+/* Compact offer: Laviraa white, black and red only; no decorative top border. */
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass{padding:10px 13px;margin:14px 0 12px;border:0;outline:0;border-radius:13px;background:linear-gradient(125deg,#fffffff2,#f5f5f5c4);box-shadow:0 4px 16px #00000007,inset 0 -1px 0 #00000004;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass::before,#LaviraaProduct-{{ section.id }} .lp-coupon-badge::before{content:none;display:none}
+#LaviraaProduct-{{ section.id }} .lp-coupon-head{display:contents}
+#LaviraaProduct-{{ section.id }} .lp-coupon-eyebrow{display:none}
+#LaviraaProduct-{{ section.id }} .lp-coupon-badge{grid-column:2;grid-row:1;align-self:center;justify-self:end;padding:3px 6px;border:0;border-radius:5px;background:#b72333;color:#fff;box-shadow:none;font-size:8px;line-height:1.4;letter-spacing:.3px;gap:0}
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass .lp-coupon-title{grid-column:1;grid-row:1;margin:0;font-size:11px;font-weight:500;line-height:1.5;letter-spacing:0;color:#000}
+#LaviraaProduct-{{ section.id }} .lp-coupon-prices{grid-column:1/-1;gap:3px 8px;line-height:1.3}
+#LaviraaProduct-{{ section.id }} .lp-coupon-prices strong{font-size:23px;line-height:1.3;letter-spacing:-.5px;color:#b72333;text-shadow:none}
+#LaviraaProduct-{{ section.id }} .lp-coupon-prices s{font-size:10px;color:#777}
+#LaviraaProduct-{{ section.id }} .lp-coupon-each{font-size:9px;color:#666}
+#LaviraaProduct-{{ section.id }} .lp-coupon-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:2px 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:10px;line-height:1.5;color:#666}
+#LaviraaProduct-{{ section.id }} .lp-coupon-foot code{margin-left:3px;font-size:10px;letter-spacing:.6px;color:#000}
+#LaviraaProduct-{{ section.id }} .lp-coupon-checkout{font-size:9px;color:#666}
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass .lp-coupon-note{grid-column:1/-1;margin:3px 0 0;font-size:9px;line-height:1.45;color:#777}
+@media(max-width:374px){#LaviraaProduct-{{ section.id }} .lp-coupon-glass{padding:9px 11px}#LaviraaProduct-{{ section.id }} .lp-coupon-prices strong{font-size:21px}}
+
+/* Compact two-row coupon; brand colours only, no top border. */
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 5px;padding:13px 14px 11px 17px;border:0;outline:0;border-radius:12px;background:radial-gradient(ellipse at 100% 0%,#ffc70226,transparent 68%),linear-gradient(120deg,#fffffff5,#f7f7f7dc);box-shadow:0 5px 18px #00000006,inset 0 0 0 1px #0000000d;overflow:hidden}
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass .lp-coupon-title{grid-column:1;grid-row:1;white-space:nowrap;font-size:12px;font-weight:500;line-height:1.5;margin:0}
+#LaviraaProduct-{{ section.id }} .lp-coupon-prices{grid-column:2;grid-row:1;display:flex;min-width:0;gap:0;align-items:center}
+#LaviraaProduct-{{ section.id }} .lp-coupon-prices strong{font-size:19px;line-height:1.35;letter-spacing:-.4px;color:#b72333;font-weight:600;text-decoration:underline;text-decoration-color:#ffc702;text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+#LaviraaProduct-{{ section.id }} .lp-coupon-prices s,#LaviraaProduct-{{ section.id }} .lp-coupon-each{display:none}
+#LaviraaProduct-{{ section.id }} .lp-coupon-badge{grid-column:3;grid-row:1;align-self:center;padding:5px 7px;font-size:9px;border-radius:6px;letter-spacing:.2px;color:#fff;background:#b72333;box-shadow:0 2px 5px #b7233314;white-space:nowrap}
+#LaviraaProduct-{{ section.id }} .lp-coupon-foot{grid-column:1/-1;grid-row:2;margin:6px 0 0;padding:0;font-size:10px;line-height:1.6;color:#555;gap:3px 8px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-foot code{color:#000;font-weight:600;font-size:10px;letter-spacing:.5px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-checkout{font-size:9px;color:#b72333;font-weight:500}
+#LaviraaProduct-{{ section.id }} .lp-coupon-glass .lp-coupon-note{grid-column:1/-1;grid-row:3;margin:1px 0 0;font-size:9px;line-height:1.45;color:#777}
+@media(max-width:374px){#LaviraaProduct-{{ section.id }} .lp-coupon-glass{padding:12px 11px 10px 14px;column-gap:4px}#LaviraaProduct-{{ section.id }} .lp-coupon-glass .lp-coupon-title{font-size:11px}#LaviraaProduct-{{ section.id }} .lp-coupon-prices strong{font-size:17px}#LaviraaProduct-{{ section.id }} .lp-coupon-badge{font-size:8px;padding:5px 6px}}
+
+
+/* Purchase flow — gallery, title/share, price, offer, delivery, options, purchase. */
+#LaviraaProduct-{{ section.id }} .lp-title-share{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+#LaviraaProduct-{{ section.id }} .lp-title-share h1{margin:0;flex:1;min-width:0;font-size:clamp(28px,3vw,44px);line-height:1.18}
+#LaviraaProduct-{{ section.id }} .lp-title-share .lp-title-share-button{display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid #ededed;border-radius:50%;color:#b72333;background:#fff}
+#LaviraaProduct-{{ section.id }} .lp-title-share-button:hover{background:#b72333;color:#fff}
+#LaviraaProduct-{{ section.id }} .lp-title-share-button svg{width:19px;height:19px}
+#LaviraaProduct-{{ section.id }} .lp-gallery-reviews{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:7px;max-width:calc(100% - 28px);padding:8px 11px;border:1px solid #ffffffda;border-radius:10px;background:#fffffff0;backdrop-filter:blur(15px);font-size:11px;color:#000;line-height:1.5;pointer-events:none;box-shadow:0 2px 10px #00000007}
+#LaviraaProduct-{{ section.id }} .lp-gallery-reviews svg{width:14px;height:14px;fill:#ffc702;stroke:#b78700;stroke-width:1}
+#LaviraaProduct-{{ section.id }} .lp-gallery-reviews small{font-size:10px;color:#555;border-left:1px solid #ddd;padding-left:7px}
+#LaviraaProduct-{{ section.id }} .lp-gallery-controls{top:14px;bottom:auto;left:auto;right:14px}
+#LaviraaProduct-{{ section.id }} .lp-gallery-controls>span{display:none}
+#LaviraaProduct-{{ section.id }} .lp-gallery-controls [data-gallery-step]{display:none}
+#LaviraaProduct-{{ section.id }} .lp-gallery-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:0;padding:5px 0 0}
+#LaviraaProduct-{{ section.id }} .lp-gallery-dots button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:none}
+#LaviraaProduct-{{ section.id }} .lp-gallery-dots button::after{content:'';width:6px;height:6px;border-radius:50%;background:#d6d6d6;transition:width .2s,background .2s}
+#LaviraaProduct-{{ section.id }} .lp-gallery-dots button[aria-pressed=true]::after{width:17px;border-radius:10px;background:#b72333}
+#LaviraaProduct-{{ section.id }} .lp-delivery-module.lp-delivery-simple{margin:14px 0 20px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:12px;line-height:1.7;color:#555}
+#LaviraaProduct-{{ section.id }} .lp-delivery-simple svg{width:20px;height:20px;color:#b72333;flex-shrink:0}
+#LaviraaProduct-{{ section.id }} .lp-delivery-simple strong{color:#000;font-size:12px;font-weight:500}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons{grid-template-columns:136px minmax(0,1fr);gap:12px;margin-top:18px;align-items:end}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-quantity-block{margin:0;min-width:0}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-quantity{width:100%;height:54px}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-quantity button{flex-basis:40px;width:40px;height:52px}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-quantity input{width:100%;flex:1}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons>.lp-shiprocket{grid-column:1/-1}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons>.lp-button{width:100%;min-height:54px}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-rules{grid-column:1/-1;margin:0}
+#LaviraaProduct-{{ section.id }} .lp-delivery-trust{padding:20px 0 24px;margin:0;border-bottom:1px solid #eee}
+#LaviraaProduct-{{ section.id }} .lp-motion{margin-top:26px}
+@media(min-width:768px){#LaviraaProduct-{{ section.id }} .lp-gallery-dots{display:none}}
+@media(max-width:767px){#LaviraaProduct-{{ section.id }} .lp-thumbnails{display:none}#LaviraaProduct-{{ section.id }} .lp-layout{gap:16px}#LaviraaProduct-{{ section.id }} .lp-title-share{gap:12px;margin-bottom:12px}#LaviraaProduct-{{ section.id }} .lp-title-share h1{font-size:29px;letter-spacing:-.8px}#LaviraaProduct-{{ section.id }} .lp-price{margin-bottom:10px}#LaviraaProduct-{{ section.id }} .lp-price strong{font-size:25px}#LaviraaProduct-{{ section.id }} .lp-price s{font-size:16px}#LaviraaProduct-{{ section.id }} .lp-gallery-track{-webkit-overflow-scrolling:touch}#LaviraaProduct-{{ section.id }} .lp-buy-buttons{grid-template-columns:128px minmax(0,1fr);gap:10px}#LaviraaProduct-{{ section.id }} .lp-coupon-glass{margin-top:12px}#LaviraaProduct-{{ section.id }} .lp-delivery-simple{margin-bottom:18px}}
+@media(max-width:374px){#LaviraaProduct-{{ section.id }} .lp-title-share h1{font-size:26px}#LaviraaProduct-{{ section.id }} .lp-buy-buttons{grid-template-columns:118px minmax(0,1fr)}#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-quantity button{flex-basis:35px;width:35px}}
+
+/* Mobile image reviews; desktop title reviews and gallery side arrows. */
+#LaviraaProduct-{{ section.id }} .lp-gallery-reviews{right:12px;bottom:12px;gap:7px;padding:7px 10px;border:1px solid #ffffffed;border-radius:10px;background:linear-gradient(125deg,#fffffff5,#ffffffd9);box-shadow:0 3px 12px #00000009,inset 0 0 0 1px #b7233309;color:#b72333;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#LaviraaProduct-{{ section.id }} .lp-gallery-reviews svg{fill:#ffc702;stroke:#b72333}
+#LaviraaProduct-{{ section.id }} .lp-gallery-reviews small{color:#000;border-left-color:#b7233326}
+#LaviraaProduct-{{ section.id }} .lp-desktop-reviews{display:none}
+@media(min-width:768px){
+#LaviraaProduct-{{ section.id }} .lp-gallery-stage .lp-gallery-reviews{display:none}
+#LaviraaProduct-{{ section.id }} .lp-desktop-reviews{position:static;display:inline-flex;max-width:100%;margin:0 0 15px;padding:6px 10px;pointer-events:auto;border:1px solid #eee;background:#fff;box-shadow:none;font-size:12px;line-height:1.5}
+#LaviraaProduct-{{ section.id }} .lp-desktop-reviews small{font-size:11px}
+#LaviraaProduct-{{ section.id }} .lp-title-share{margin-bottom:10px}
+#LaviraaProduct-{{ section.id }} .lp-gallery-controls{inset:0;display:block;pointer-events:none}
+#LaviraaProduct-{{ section.id }} .lp-gallery-controls>div{display:contents}
+#LaviraaProduct-{{ section.id }} .lp-gallery-controls [data-gallery-step]{position:absolute;top:50%;transform:translateY(-50%);display:inline-flex;pointer-events:auto;width:44px;height:44px;border:1px solid #ffffffdf;background:#fffffff0;color:#b72333;box-shadow:0 3px 12px #0000000b;backdrop-filter:blur(12px)}
+#LaviraaProduct-{{ section.id }} .lp-gallery-controls [data-gallery-step="-1"]{left:14px}
+#LaviraaProduct-{{ section.id }} .lp-gallery-controls [data-gallery-step="1"]{right:14px}
+#LaviraaProduct-{{ section.id }} .lp-gallery-controls [data-gallery-step]:hover{background:#b72333;color:#fff;border-color:#b72333}
+#LaviraaProduct-{{ section.id }} .lp-gallery-controls [data-gallery-step]:disabled{display:none}
+#LaviraaProduct-{{ section.id }} .lp-gallery-controls [data-gallery-zoom]{position:absolute;right:14px;top:14px;pointer-events:auto}
+}
+
+
+@media(min-width:768px){#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-shiprocket .lp-buy-now{height:54px;min-height:54px;padding:10px!important;font-size:13px!important}#LaviraaProduct-{{ section.id }} .lp-buy-buttons .sr-d-flex{gap:7px}}
+@media(min-width:768px) and (max-width:1023px){#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-shiprocket .lp-buy-now{padding:5px!important;font-size:11px!important}#LaviraaProduct-{{ section.id }} .lp-buy-buttons .sr-d-flex{gap:4px}}
+/* Desktop only: quantity, Add to cart and Buy now share one row. */
+@media(min-width:768px){
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons{grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons>.lp-shiprocket{grid-column:auto}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-quantity button{flex-basis:34px;width:34px}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-button{min-height:54px;padding-inline:10px;gap:8px}
+}
+@media(min-width:768px) and (max-width:1023px){
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons{grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);gap:7px}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-quantity button{flex-basis:28px;width:28px}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-button{font-size:11px;padding-inline:5px;gap:4px}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-button svg{width:15px;height:15px}
+}
+
+
+/* Final requested changes — preserve product/cart/provider behavior. */
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-buy-now{background:#000!important;background-image:none!important;color:#fff!important;border-color:#000!important;border-radius:10px!important;box-shadow:none!important}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-buy-now:hover{background:#222!important;border-color:#222!important;color:#fff!important}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-buy-now:active{background:#000!important;border-color:#000!important;color:#fff!important}
+#LaviraaProduct-{{ section.id }} .lp-coupon-foot .lp-coupon-details{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:3px 0 3px 12px;font:500 11px/1.5 'Poppins',sans-serif;color:#b72333;background:none;border:0;text-decoration:underline;text-underline-offset:3px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-foot{margin-top:2px}
+#LaviraaProduct-{{ section.id }} .lp-coupon-foot .lp-coupon-details svg{width:12px;height:12px}
+#LaviraaProduct-{{ section.id }} .lp-offer-dialog{position:fixed;inset:0;width:min(480px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 40px);height:fit-content;margin:auto;padding:24px;border:1px solid #fff;border-radius:22px;background:linear-gradient(140deg,#fff,#fafafa);color:#000;box-shadow:0 24px 80px #0003;overflow:auto;font:400 13px/1.75 'Poppins',sans-serif;overscroll-behavior:contain}
+#LaviraaProduct-{{ section.id }} .lp-offer-dialog::backdrop{background:#0006;backdrop-filter:blur(8px)}
+#LaviraaProduct-{{ section.id }} .lp-offer-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+#LaviraaProduct-{{ section.id }} .lp-offer-dialog h2{font-size:27px;line-height:1.25;letter-spacing:-.6px;margin:5px 0 0}
+#LaviraaProduct-{{ section.id }} .lp-offer-kicker{font-size:9px;letter-spacing:1.5px;color:#777}
+#LaviraaProduct-{{ section.id }} .lp-offer-dialog-body{display:grid;gap:12px}
+#LaviraaProduct-{{ section.id }} .lp-offer-detail-card{padding:18px;border:1px solid #eaeaea;border-radius:14px;background:radial-gradient(ellipse at 100% 0%,#ffc70216,transparent 65%),#fff}
+#LaviraaProduct-{{ section.id }} .lp-offer-detail-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#LaviraaProduct-{{ section.id }} .lp-offer-detail-top code{font:600 13px/1.6 'Poppins',sans-serif;letter-spacing:1px;overflow-wrap:anywhere;max-width:100%;user-select:all;color:#b72333}
+#LaviraaProduct-{{ section.id }} .lp-offer-detail-top>span{background:#b72333;color:#fff;padding:4px 8px;border-radius:6px;font-size:10px;font-weight:500}
+#LaviraaProduct-{{ section.id }} .lp-offer-dialog h3{font-size:15px;font-weight:500;line-height:1.5;margin:14px 0 6px}
+#LaviraaProduct-{{ section.id }} .lp-offer-dialog p{margin:6px 0 0;font-size:12px;line-height:1.8;color:#555;overflow-wrap:anywhere}
+#LaviraaProduct-{{ section.id }} .lp-offer-dialog .lp-offer-detail-help{font-size:10px;color:#777;margin-top:12px}
+#LaviraaProduct-{{ section.id }} .lp-offer-done{width:100%;margin-top:18px}
+#LaviraaProduct-{{ section.id }} .lp-current-video{display:block;margin:24px 0;max-width:100%;border-radius:18px;overflow:hidden;background:#f7f7f7;border:1px solid #eee}
+#LaviraaProduct-{{ section.id }} .lp-current-video video{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:#f7f7f7}
+#LaviraaProduct-{{ section.id }} .lp-faq{margin-top:24px}
+#LaviraaProduct-{{ section.id }} .lp-additional-text{overflow-wrap:anywhere}
+#LaviraaProduct-{{ section.id }} .lp-shipping-policy{margin-top:18px;padding-top:16px;border-top:1px solid #eee}
+@media(max-width:767px){#LaviraaProduct-{{ section.id }} .lp-offer-dialog{padding:20px}#LaviraaProduct-{{ section.id }} .lp-offer-detail-card{padding:15px}#LaviraaProduct-{{ section.id }} .lp-current-video video{max-height:470px}}
+
+
+/* Shiprocket event hooks are unchanged; crisp vector artwork is styled by laviraa-pdp-updates.css. */
+
+/* Rating summaries are keyboard-accessible review-jump controls on both layouts. */
+#LaviraaProduct-{{ section.id }} .lp-gallery-reviews[data-review-jump]{appearance:none;-webkit-appearance:none;margin:0;font-family:inherit;font-weight:inherit;text-align:left;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+#LaviraaProduct-{{ section.id }} .lp-gallery-reviews[data-review-jump]:hover{border-color:#b7233373;box-shadow:0 4px 15px #b7233318,inset 0 0 0 1px #b7233310}
+#LaviraaProduct-{{ section.id }} .lp-gallery-reviews[data-review-jump]:focus-visible{outline:2px solid #b72333;outline-offset:3px}
+
+
+/* Mobile alignment: quantity + Add to cart, then full-width Buy now. Sticky is a separate bar. */
+#LaviraaProduct-{{ section.id }} .lp-primary-actions{display:contents}
+#LaviraaProduct-{{ section.id }} .lp-buy-buttons .lp-primary-actions>.lp-button{width:100%;min-height:54px}
+@media(max-width:767px){
+ #LaviraaProduct-{{ section.id }} .lp-buy-buttons{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ #LaviraaProduct-{{ section.id }} .lp-primary-actions{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:end}
+ #LaviraaProduct-{{ section.id }} .lp-primary-actions .lp-quantity-block{margin:0;min-width:0}
+ #LaviraaProduct-{{ section.id }} .lp-primary-actions .lp-quantity{width:100%;height:52px}
+ #LaviraaProduct-{{ section.id }} .lp-primary-actions .lp-quantity button{width:34px;height:50px;flex-basis:34px}
+ #LaviraaProduct-{{ section.id }} .lp-primary-actions .lp-quantity input{min-width:0;flex:1}
+ #LaviraaProduct-{{ section.id }} .lp-primary-actions>.lp-button{min-height:52px;width:100%;min-width:0}
+ #LaviraaProduct-{{ section.id }} .lp-buy-buttons>.lp-shiprocket{grid-column:1/-1}
+}
+@media(max-width:374px){#LaviraaProduct-{{ section.id }} .lp-primary-actions{grid-template-columns:108px minmax(0,1fr);gap:8px}#LaviraaProduct-{{ section.id }} .lp-primary-actions .lp-quantity button{width:30px;flex-basis:30px}}
+
+</style>
+
+<script src="{{ 'laviraa-pdp.js' | asset_url }}" defer></script>
+<script src="{{ 'laviraa-offers.js' | asset_url }}" defer></script>
+<script src="{{ 'laviraa-recently-viewed.js' | asset_url }}" defer></script>
+<script src="{{ 'laviraa-pdp-updates.js' | asset_url }}" defer></script>
+{% liquid
+ assign p = product
+ assign v = p.selected_or_first_available_variant
+ assign active_image = v.featured_image | default: p.featured_image
+ assign minimum = v.quantity_rule.min | default: 1
+ assign increment = v.quantity_rule.increment | default: 1
+ assign maximum = v.quantity_rule.max
+ assign lp_sale_percent = 0
+ if v != blank and v.compare_at_price > v.price
+   assign lp_sale_percent = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
+ endif
+ assign form_id = 'product-form-' | append: section.id
+%}
+<laviraa-product-page class="laviraa-pdp" id="LaviraaProduct-{{ section.id }}" data-section="{{ section.id }}" data-product-id="{{ p.id }}" data-product-handle="{{ p.handle | escape }}" data-product-url="{{ p.url }}" data-root="{{ routes.root_url }}" style="--lp-space-top:{{ section.settings.padding_top | default: 36 }}px;--lp-space-bottom:{{ section.settings.padding_bottom | default: 36 }}px">
+<div class="lp-wrap">
+<div class="lp-layout">
+ <div class="lp-gallery-column"><section class="lp-gallery" aria-label="Product images">
+  <div class="lp-gallery-stage" tabindex="0" aria-label="Product images. Use left and right arrow keys to browse.">
+   <div class="lp-gallery-track" data-gallery-track>
+   {% for image in p.images %}<div class="lp-slide" data-gallery-image="{{ image.id }}" data-zoom-src="{{ image | image_url: width: 2000 }}" {% if image.id == active_image.id %}data-initial-image{% endif %}>{% assign image_alt = image.alt | default: p.title %}{% assign loading = 'lazy' %}{% if image.id == active_image.id or forloop.first %}{% assign loading = 'eager' %}{% endif %}{{ image | image_url: width: 1400 | image_tag: widths: '400, 600, 823, 1100, 1400', sizes: '(max-width: 767px) 92vw, 48vw', loading: loading, alt: image_alt }}</div>{% else %}<div class="lp-slide lp-no-image">{{ 'product-1' | placeholder_svg_tag: 'lp-placeholder' }}</div>{% endfor %}
+   </div>
+{% assign rating = p.metafields.reviews.rating.value %}{% assign rating_count = p.metafields.reviews.rating_count.value | plus: 0 %}{% assign rating_scale_max = rating.scale_max | plus: 0 %}{% if rating != blank and rating_count > 0 and rating_scale_max > 0 %}<button type="button" class="lp-gallery-reviews" data-review-jump aria-label="Read customer reviews: {{ rating.rating | escape }} out of {{ rating.scale_max | escape }}, {{ rating_count }} reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.1 6.7 1-4.9 4.7 1.2 6.7-6-3.2-6 3.2 1.2-6.7-4.9-4.7 6.7-1z"/></svg><strong>{{ rating.rating | round: 1 }} / {{ rating.scale_max }}</strong><small>{{ rating_count }} {% if rating_count == 1 %}review{% else %}reviews{% endif %}</small></button>{% endif %}
+   <span class="lp-gallery-badge">Handmade with love</span>
+   <div class="lp-gallery-controls"><span data-gallery-count aria-live="polite">1 / {{ p.images.size | at_least: 1 }}</span><div><button type="button" class="lp-round" data-gallery-step="-1" aria-label="Previous image">{% render 'laviraa-pdp-icon', name: 'left' %}</button><button type="button" class="lp-round" data-gallery-step="1" aria-label="Next image">{% render 'laviraa-pdp-icon', name: 'right' %}</button><button type="button" class="lp-round" data-gallery-zoom aria-label="Enlarge product image" {% if p.images.size == 0 %}disabled{% endif %}>{% render 'laviraa-pdp-icon', name: 'zoom' %}</button></div></div>
+  </div>
+{% if p.images.size > 1 %}<div class="lp-gallery-dots" aria-label="Choose a product image">{% for image in p.images %}<button type="button" data-thumb="{{ image.id }}" aria-label="View image {{ forloop.index }} of {{ p.title | escape }}" aria-pressed="{% if image.id == active_image.id %}true{% else %}false{% endif %}"></button>{% endfor %}</div>{% endif %}
+  {% if p.images.size > 1 %}<div class="lp-thumbnails" aria-label="Choose a product image">{% for image in p.images %}<button type="button" data-thumb="{{ image.id }}" aria-label="View image {{ forloop.index }} of {{ p.title | escape }}" aria-pressed="{% if image.id == active_image.id %}true{% else %}false{% endif %}">{{ image | image_url: width: 180 | image_tag: width: 90, height: 90, loading: 'lazy' }}</button>{% endfor %}</div>{% endif %}
+ </section></div>
+ <div class="lp-details">
+  <div data-purchase-panel data-active-image="{{ active_image.id }}">
+   <div class="lp-title-share"><h1>{{ p.title | escape }}</h1><button type="button" class="lp-title-share-button" data-share aria-label="Share {{ p.title | escape }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button></div>
+   {% if rating != blank and rating_count > 0 and rating_scale_max > 0 %}<button type="button" class="lp-gallery-reviews lp-desktop-reviews" data-review-jump aria-label="Read customer reviews: {{ rating.rating | escape }} out of {{ rating.scale_max | escape }}, {{ rating_count }} reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.1 6.7 1-4.9 4.7 1.2 6.7-6-3.2-6 3.2 1.2-6.7-4.9-4.7 6.7-1z"/></svg><strong>{{ rating.rating | round: 1 }} / {{ rating.scale_max }}</strong><small>{{ rating_count }} {% if rating_count == 1 %}review{% else %}reviews{% endif %}</small></button>{% endif %}
+    <div class="lp-price-row">
+   <div class="lp-price" data-main-price aria-live="polite">{% if v != blank %}{% if v.compare_at_price > v.price %}<s><span class="lp-sr">Regular price </span>{{ v.compare_at_price | money_with_currency }}</s>{% endif %}<strong><span class="lp-sr">Current price </span>{{ v.price | money_with_currency }}</strong>{% if v.unit_price_measurement %}<small>{{ v.unit_price | money }}/{{ v.unit_price_measurement.reference_value }}{{ v.unit_price_measurement.reference_unit }}</small>{% endif %}{% else %}<strong>Unavailable</strong>{% endif %}</div>
+      <span class="lp-sale-badge" data-lp-sale-badge {% unless v != blank and v.compare_at_price > v.price %}hidden{% endunless %}><span>Sale</span><strong data-lp-sale-percent>{% if lp_sale_percent > 0 %}{{ lp_sale_percent }}% off{% endif %}</strong></span>
+    </div>
+    <div class="lp-sale-data" hidden aria-hidden="true">
+      {% for lp_variant in p.variants %}<span data-lp-sale-variant="{{ lp_variant.id }}" data-price="{{ lp_variant.price }}" data-compare="{{ lp_variant.compare_at_price | default: 0 }}">{% for lp_allocation in lp_variant.selling_plan_allocations %}<span data-lp-sale-plan="{{ lp_allocation.selling_plan.id }}" data-price="{{ lp_allocation.price }}" data-compare="{{ lp_allocation.compare_at_price | default: 0 }}"></span>{% endfor %}</span>{% endfor %}
+    </div>
+
+   {% liquid
+    assign lp_offer_percent = section.settings.offer_percent | default: 10
+    assign lp_offer_code = section.settings.offer_code | strip
+    assign lp_offer_multiplier = 100 | minus: lp_offer_percent
+    assign lp_offer_price = v.price | times: lp_offer_multiplier | divided_by: 100.0 | round
+    assign lp_offer_saving = v.price | minus: lp_offer_price
+    assign lp_offer_total_text = lp_offer_price | money_with_currency
+    assign lp_offer_saving_text = lp_offer_saving | money_with_currency
+    assign lp_offer_dialog_id = 'LP-offers-' | append: section.id
+   %}
+   {% if v != blank and v.available and lp_offer_percent > 0 and lp_offer_code != blank %}
+   <laviraa-pdp-offer class="lp-coupon-glass" aria-label="Coupon price estimate">
+    <div class="lp-coupon-head"><span class="lp-coupon-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7l11 11-7 7L3 10z"/><circle cx="7.5" cy="7.5" r="1"/></svg>A little treat for you</span><span class="lp-coupon-badge">{{ lp_offer_percent }}% OFF</span></div>
+    <p class="lp-coupon-title">Get at</p>
+    <div class="lp-coupon-prices" data-lp-offer-price aria-live="polite" aria-atomic="true"><span class="lp-sr">Price before coupon </span><s>{{ v.price | money_with_currency }}</s><span class="lp-sr">Estimated price with coupon </span><strong>{{ lp_offer_price | money_with_currency }}</strong><span class="lp-coupon-each">per item</span></div>
+    <div class="lp-coupon-foot"><span>With code <code>{{ lp_offer_code | escape }}</code></span><button type="button" class="lp-coupon-details" data-lv-offer-open data-lv-offer-target="LP-offers-{{ section.id }}" aria-haspopup="dialog">Details {% render 'laviraa-pdp-icon', name: 'right' %}</button></div>
+    <template data-lp-offer-plan="" data-lp-offer-amount="{{ lp_offer_price }}" data-lp-offer-saving="{{ lp_offer_saving }}" data-lp-offer-amount-text="{{ lp_offer_price | money_with_currency | escape }}" data-lp-offer-saving-text="{{ lp_offer_saving | money_with_currency | escape }}"><span class="lp-sr">Price before coupon </span><s>{{ v.price | money_with_currency }}</s><span class="lp-sr">Estimated price with coupon </span><strong>{{ lp_offer_price | money_with_currency }}</strong><span class="lp-coupon-each">per item</span></template>
+    {% for allocation in v.selling_plan_allocations %}{% assign lp_plan_offer = allocation.price | times: lp_offer_multiplier | divided_by: 100.0 | round %}{% assign lp_plan_saving = allocation.price | minus: lp_plan_offer %}<template data-lp-offer-plan="{{ allocation.selling_plan.id }}" data-lp-offer-amount="{{ lp_plan_offer }}" data-lp-offer-saving="{{ lp_plan_saving }}" data-lp-offer-amount-text="{{ lp_plan_offer | money_with_currency | escape }}" data-lp-offer-saving-text="{{ lp_plan_saving | money_with_currency | escape }}"><span class="lp-sr">Price before coupon </span><s>{{ allocation.price | money_with_currency }}</s><span class="lp-sr">Estimated price with coupon </span><strong>{{ lp_plan_offer | money_with_currency }}</strong><span class="lp-coupon-each">per item</span></template>{% endfor %}
+     {% render 'laviraa-offers-modal', dialog_id: lp_offer_dialog_id, code: lp_offer_code, percent: lp_offer_percent, amount: lp_offer_price, amount_text: lp_offer_total_text, saving: lp_offer_saving, saving_text: lp_offer_saving_text, logo: section.settings.coupon_logo, logo_alt: section.settings.coupon_logo_alt, title: section.settings.offer_title, terms: section.settings.offer_terms, subtitle: section.settings.offer_subtitle, minimum_items: section.settings.offer_minimum_items, current_items: 1, blocks: section.blocks, context: 'product' %}
+   </laviraa-pdp-offer>
+   {% endif %}
+   {% comment %}Estimate: 5–8 counted days after today; Sundays excluded, Saturdays included. India time. No public-holiday exclusion.{% endcomment %}
+   <laviraa-pdp-delivery class="lp-delivery-module lp-delivery-simple" aria-label="Estimated delivery date">
+    {% liquid
+      assign lp_zone = 'now' | date: '%z'
+      assign lp_zone_sign = lp_zone | slice: 0, 1
+      assign lp_zone_hours = lp_zone | slice: 1, 2 | plus: 0 | times: 3600
+      assign lp_zone_minutes = lp_zone | slice: 3, 2 | plus: 0 | times: 60
+      assign lp_zone_seconds = lp_zone_hours | plus: lp_zone_minutes
+      if lp_zone_sign == '-'
+        assign lp_zone_seconds = lp_zone_seconds | times: -1
+      endif
+      assign lp_ist_shift = 19800 | minus: lp_zone_seconds
+      assign lp_today_ist = 'now' | date: '%s' | plus: lp_ist_shift
+      assign lp_counted_days = 0
+      for lp_offset in (1..12)
+        assign lp_seconds = lp_offset | times: 86400
+        assign lp_candidate = lp_today_ist | plus: lp_seconds
+        assign lp_weekday = lp_candidate | date: '%w'
+        unless lp_weekday == '0'
+          assign lp_counted_days = lp_counted_days | plus: 1
+          if lp_counted_days == 5
+            assign lp_delivery_start = lp_candidate
+          elsif lp_counted_days == 8
+            assign lp_delivery_end = lp_candidate
+            break
+          endif
+        endunless
+      endfor
+    %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h11v12H3zM14 10h4l3 4v3h-7M1 10h6"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/></svg><button type="button" class="lp-delivery-disclaimer-trigger" data-lp-disclaimer-open data-lp-disclaimer-target="LP-disclaimer-{{ section.id }}" aria-haspopup="dialog">{{ section.settings.delivery_disclaimer_label | default: 'Your handmade joy arrives' | escape }}</button><strong><time data-lp-delivery-day="5" datetime="{{ lp_delivery_start | date: '%Y-%m-%d' }}">{{ lp_delivery_start | date: '%d %b' }}</time> – <time data-lp-delivery-day="8" datetime="{{ lp_delivery_end | date: '%Y-%m-%d' }}">{{ lp_delivery_end | date: '%d %b' }}</time></strong>
+   </laviraa-pdp-delivery>
+   <dialog class="lp-disclaimer-dialog" id="LP-disclaimer-{{ section.id }}" aria-labelledby="LP-disclaimer-title-{{ section.id }}" aria-modal="true">
+     <div class="lp-disclaimer-shell"><div class="lp-disclaimer-handle" aria-hidden="true"></div><div class="lp-disclaimer-head"><div><p class="lp-disclaimer-kicker">A little clarity</p><h2 id="LP-disclaimer-title-{{ section.id }}">{{ section.settings.delivery_disclaimer_title | default: 'Delivery & handmade disclaimer' | escape }}</h2></div><button type="button" class="lp-round" data-lp-disclaimer-close aria-label="Close delivery disclaimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="lp-disclaimer-copy">{% if section.settings.delivery_disclaimer_text != blank %}{{ section.settings.delivery_disclaimer_text }}{% else %}<p>Delivery dates are estimates and may vary by location, courier delays, weather, holidays or order volume. Each piece is handmade, so slight variations in colour, size or finish are natural. Shipping charges, if any, are confirmed at checkout.</p>{% endif %}</div><button type="button" class="lp-button lp-disclaimer-done" data-lp-disclaimer-close>Got it</button></div>
+   </dialog>
+   <form id="{{ form_id }}" method="post" action="{{ routes.cart_add_url }}" class="form" data-type="add-to-cart-form" data-lvs-add data-main-form>
+    <input type="hidden" name="form_type" value="product"><input type="hidden" name="utf8" value="✓"><input type="hidden" name="product-id" value="{{ p.id }}"><input type="hidden" name="section-id" value="{{ section.id }}">
+    <input type="hidden" name="id" class="product-variant-id" value="{{ v.id }}">
+    <div class="lp-options">{% unless p.has_only_default_variant %}{% for option in p.options_with_values %}{% assign option_index = forloop.index0 %}<fieldset><legend>{{ option.name | escape }}</legend><div class="lp-values">{% for value in option.values %}{% assign text = value.name | default: value %}<input id="LP-{{ section.id }}-{{ option.position }}-{{ forloop.index }}" type="radio" name="options[{{ option.name | escape }}]" value="{{ text | escape }}" data-option-id="{{ value.id }}" {% if value.product_url != blank %}data-linked-product="{{ value.product_url }}"{% endif %} {% if value.selected or text == v.options[option_index] %}checked{% endif %}><label for="LP-{{ section.id }}-{{ option.position }}-{{ forloop.index }}">{{ text | escape }}{% if value.available == false %}<span class="lp-sr"> — unavailable with this combination</span>{% endif %}</label>{% endfor %}</div></fieldset>{% endfor %}{% endunless %}</div>
+    {% if v.selling_plan_allocations.size > 0 %}<label class="lp-plan-label" for="LP-plan-{{ section.id }}">Purchase option</label><select class="lp-plan" id="LP-plan-{{ section.id }}" name="selling_plan" data-selling-plan {% if p.requires_selling_plan %}required{% endif %}>{% unless p.requires_selling_plan %}<option value="">One-time purchase</option>{% endunless %}{% for allocation in v.selling_plan_allocations %}<option value="{{ allocation.selling_plan.id }}" data-plan-price="{{ allocation.price | money_with_currency | escape }}" data-plan-compare="{% if allocation.compare_at_price > allocation.price %}{{ allocation.compare_at_price | money_with_currency | escape }}{% endif %}">{{ allocation.selling_plan.name | escape }} — {{ allocation.price | money_with_currency }}</option>{% endfor %}</select>{% elsif p.requires_selling_plan %}<p class="lp-stock">A purchase plan is not available for this variant.</p>{% endif %}
+
+    {% if v.quantity_price_breaks.size > 0 %}<div class="lp-volume"><p>Volume pricing</p><ul>{% for price_break in v.quantity_price_breaks %}<li>{{ price_break.minimum_quantity }}+ <strong>{{ price_break.price | money_with_currency }} each</strong></li>{% endfor %}</ul></div>{% endif %}
+    {% liquid
+     assign can_buy = v.available
+     if p.requires_selling_plan and v.selling_plan_allocations.size == 0
+      assign can_buy = false
+     endif
+    %}
+    <div class="lp-buy-buttons"><div class="lp-primary-actions"><div class="lp-quantity-block"><label for="Quantity-{{ section.id }}">Quantity</label><div class="lp-quantity"><button type="button" data-quantity-step="-1" aria-label="Decrease quantity">−</button><input id="Quantity-{{ section.id }}" name="quantity" type="number" value="{{ minimum }}" min="{{ minimum }}" step="{{ increment }}" {% if maximum != blank %}max="{{ maximum }}"{% endif %} required inputmode="numeric"><button type="button" data-quantity-step="1" aria-label="Increase quantity">+</button></div></div><button type="submit" class="lp-button" {% unless can_buy %}disabled{% endunless %}>{% if v == blank %}Unavailable{% elsif can_buy %}Add to cart{% else %}Sold out{% endif %} </button></div><div class="shiprocket-headless lp-shiprocket" data-type="product"><button type="button" class="lp-button lp-buy-now sr-headless-checkout" name="sr-headless-button" data-buy-now onclick="var page = this.closest('laviraa-product-page'); if (page &amp;&amp; typeof page.shiprocketBuyNow === 'function') { page.shiprocketBuyNow(event, this); } else { this.form.querySelector('[data-lvs-add-status]').textContent = 'Checkout could not load. Please reload this page and try again.'; }" {% unless can_buy %}disabled{% endunless %}><span class="sr-d-flex flex-center"><span class="sr-d-flex full-width flex-center"><span class="sr-button-text-container"><span class="sr-checkout-visible2">BUY NOW</span></span><svg class="lp-checkout-payments" viewBox="0 0 66 28" width="66" height="28" aria-hidden="true" focusable="false"><circle cx="11" cy="14" r="11" fill="#fff"/><g transform="translate(3 6) scale(.67)"><path d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.23c1.89-1.74 2.99-4.3 2.99-7.36Z" fill="#4285f4"/><path d="M12 22c2.7 0 4.96-.9 6.61-2.41l-3.23-2.51c-.9.6-2.05.96-3.38.96-2.6 0-4.8-1.76-5.59-4.12H3.08v2.59A10 10 0 0 0 12 22Z" fill="#34a853"/><path d="M6.41 13.92A6 6 0 0 1 6.1 12c0-.67.11-1.32.31-1.92V7.49H3.08A10 10 0 0 0 2 12c0 1.61.39 3.14 1.08 4.51l3.33-2.59Z" fill="#fbbc05"/><path d="M12 5.96c1.47 0 2.79.51 3.83 1.51l2.87-2.87A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.92 5.49l3.33 2.59C7.2 7.72 9.4 5.96 12 5.96Z" fill="#ea4335"/></g><circle cx="33" cy="14" r="11" fill="#fff"/><path d="M29 6h7.2c3 0 5.1 1.9 5.1 4.7 0 2.9-2.2 4.8-5.3 4.8H33v6h-4V6Zm4 3.2v3.1h2.8c1 0 1.6-.6 1.6-1.6s-.6-1.5-1.6-1.5H33Z" fill="#5f259f"/><path d="M25 8h3v12h-3z" fill="#5f259f"/><circle cx="55" cy="14" r="11" fill="#fff"/><text x="55" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" font-weight="800" fill="#002e6e">pay<tspan fill="#00b9f1">tm</tspan></text></svg><span class="loader5"></span></span><span class="sr-discount-label"><span></span></span><span class="sr-brand-badge-container"><span class="sr-powered-by"></span></span></span><span class="lp-checkout-powered" aria-hidden="true"><span>Powered by</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1 5 6h3l-1 4 5-6H9l1-3H8Z" fill="#c744ff"/><path d="M4 9 2 14l5-2" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg><strong>shiprocket</strong></span></button></div></div>
+    {% if minimum > 1 or increment > 1 or maximum != blank %}<p class="lp-rules">Minimum {{ minimum }}.{% if increment > 1 %} Multiples of {{ increment }}.{% endif %}{% if maximum != blank %} Maximum {{ maximum }}.{% endif %}</p>{% endif %}
+    <p class="lp-form-status" role="status" data-lvs-add-status></p>
+    <noscript><style>#LaviraaProduct-{{ section.id }} .lp-buy-now{display:none}</style><p class="lp-form-status">{% unless p.has_only_default_variant %}Enable JavaScript to select product options. {% endunless %}Add to bag opens your full cart.</p>{% unless p.has_only_default_variant %}<style>#LaviraaProduct-{{ section.id }} .lp-buy-buttons,#LaviraaProduct-{{ section.id }} .lp-options{display:none}</style>{% endunless %}</noscript>
+   </form>
+  </div>
+
+    <ul class="lp-delivery-trust" aria-label="Shopping assurances">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h11v12H3zM14 10h4l3 4v3h-7M1 10h6"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/></svg><span>Shipped within
+24 hours</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Secure
+checkout</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3l4-3h5a2 2 0 0 1 0 4h-4m-5 4h9l6-5a2 2 0 0 0-3-2l-3 2M3 12v9h3v-9zM12 8l-3-3a2 2 0 0 1 3-3 2 2 0 0 1 3 3z"/></svg><span>100%
+handmade</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 13a5 5 0 0 1 3 5v3"/></svg><span>2000+ happy
+customers</span></li>
+    </ul>
+
+  {% comment %}<ul class="lp-trust" aria-label="Our values"><li>{% render 'laviraa-pdp-icon', name: 'heart' %}<span>Handmade<br>with love</span></li><li>{% render 'laviraa-pdp-icon', name: 'purpose' %}<span>Crafted<br>with purpose</span></li><li>{% render 'laviraa-pdp-icon', name: 'spark' %}<span>Women<br>empowerment</span></li><li>{% render 'laviraa-pdp-icon', name: 'flower' %}<span>Thoughtful<br>creations</span></li><li>{% render 'laviraa-pdp-icon', name: 'leaf' %}<span>Quality over<br>quantity</span></li></ul>{% endcomment %}
+  {% capture lp_current_video %}{% render 'laviraa-product-video', video_product: p, video_class: 'lp-current-video-media', image_width: 900, sizes: '(max-width: 767px) 92vw, 48vw', controls: true, autoplay: false, muted: true, loop: true, lazy: false, preload: 'metadata', allow_product_media: true, show_image_fallback: false %}{% endcapture %}
+  {% if lp_current_video contains 'data-lv-has-video="true"' %}<laviraa-current-video class="lp-current-video" aria-label="{{ p.title | escape }} product video">{{ lp_current_video }}</laviraa-current-video>{% endif %}
+<section class="lp-faq" aria-label="Product information">
+{% if product.description != blank %}<details class="lp-accordion" data-lp-description open><summary>{% render 'laviraa-pdp-icon', name: 'document' %}<span>Description</span><span class="lp-accordion-plus" aria-hidden="true"></span></summary><div class="lp-answer lp-richtext">{{ product.description }}</div></details>{% endif %}
+{% assign lp_additional = product.metafields.custom.additional_information.value %}{% assign lp_additional_check = lp_additional | strip %}
+{% if lp_additional_check != blank %}<details class="lp-accordion"><summary>{% render 'laviraa-pdp-icon', name: 'info' %}<span>Additional information</span><span class="lp-accordion-plus" aria-hidden="true"></span></summary><div class="lp-answer lp-richtext lp-additional-text">{{ lp_additional | escape | newline_to_br }}</div></details>{% endif %}
+ <details class="lp-accordion"><summary>{% render 'laviraa-pdp-icon', name: 'return' %}<span>Return &amp; Shipping</span><span class="lp-accordion-plus" aria-hidden="true"></span></summary><div class="lp-answer lp-reasons">
+  <div>{% render 'laviraa-pdp-icon', name: 'return' %}<div><h3>Easy Returns</h3><p>Report within <strong>48 hrs of delivery</strong> → quick support &amp; resolution</p></div></div>
+  <div>{% render 'laviraa-pdp-icon', name: 'box' %}<div><h3>Return Eligibility</h3><p>Unused product + original packaging + <strong>unboxing video</strong></p></div></div>
+  <div>{% render 'laviraa-pdp-icon', name: 'shield' %}<div><h3>Replacement Guarantee</h3><p>Received damaged/wrong item? → <strong>Free replacement</strong></p></div></div>
+  <div>{% render 'laviraa-pdp-icon', name: 'card' %}<div><h3>Store Credit</h3><p>No refunds → <strong>Full credit (valid 1 year)</strong></p></div></div>
+  <div>{% render 'laviraa-pdp-icon', name: 'close' %}<div><h3>No Return Cases</h3><p>Change of mind / minor variations / used items</p></div></div>
+  <div>{% render 'laviraa-pdp-icon', name: 'info' %}<div><h3>Quick Note</h3><p>All requests must be raised within <strong>48 hrs</strong></p></div></div>
+ </div>{% if shop.shipping_policy.body != blank %}<div class="lp-answer lp-richtext lp-shipping-policy"><h3>Shipping</h3>{{ shop.shipping_policy.body }}</div>{% endif %}</details>
+</section>
+    {% for block in section.blocks %}{% if block.type == '@app' %}<div class="lp-app" {{ block.shopify_attributes }}>{% render block %}</div>{% elsif block.type == 'custom_liquid' %}<div class="lp-custom" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>{% endif %}{% endfor %}
+ </div>
+</div>
+</div>
+{% comment %}The marquee is now a separate section: sections/laviraa-marquee.liquid.{% endcomment %}
+<div class="lp-mobile-sticky" data-lp-sticky hidden aria-label="Quick purchase">
+  <div class="lp-sticky-quantity"><button type="button" data-lp-sticky-step="-1" aria-label="Decrease quantity">−</button><input type="number" data-lp-sticky-quantity value="{{ minimum }}" min="{{ minimum }}" step="{{ increment }}" {% if maximum != blank %}max="{{ maximum }}"{% endif %} inputmode="numeric" aria-label="Quantity"><button type="button" data-lp-sticky-step="1" aria-label="Increase quantity">+</button></div>
+  <button type="submit" form="{{ form_id }}" class="lp-button" data-lp-sticky-add {% unless can_buy %}disabled{% endunless %}>{% if v == blank %}Unavailable{% elsif can_buy %}Add to cart{% else %}Sold out{% endif %}</button>
+</div>
+
+<dialog class="lp-dialog lp-zoom-dialog" aria-label="Enlarged product image"><button type="button" class="lp-round" data-dialog-close aria-label="Close image">{% render 'laviraa-pdp-icon', name: 'close' %}</button><img width="1400" height="1400" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt=""></dialog>
+<dialog class="lp-dialog lp-share-dialog" aria-labelledby="LP-share-title-{{ section.id }}"><div class="lp-dialog-head"><h2 id="LP-share-title-{{ section.id }}">Share a little joy.</h2><button type="button" class="lp-round" data-dialog-close aria-label="Close sharing">{% render 'laviraa-pdp-icon', name: 'close' %}</button></div><label for="LP-share-link-{{ section.id }}">Product link</label><input type="url" id="LP-share-link-{{ section.id }}" readonly><button class="lp-button" type="button" data-copy>Copy link <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button><p role="status" data-copy-status></p></dialog>
+{% if rating != blank and rating_count > 0 and rating_scale_max > 0 %}<span class="lp-sr" data-review-jump-status role="status" aria-live="polite"></span>{% endif %}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+</laviraa-product-page>
+
+
+{% javascript %}
+(() => {
+  if (customElements.get('laviraa-pdp-delivery')) return;
+  customElements.define('laviraa-pdp-delivery', class extends HTMLElement {
+    connectedCallback() {
+      this.events?.abort();
+      clearInterval(this.timer);
+      this.events = new AbortController();
+      this.frame = requestAnimationFrame(() => { if (this.isConnected) this.updateDates(); });
+      document.addEventListener('DOMContentLoaded', () => this.updateDates(), { once: true, signal: this.events.signal });
+      this.timer = setInterval(() => this.updateDates(), 60000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) this.updateDates();
+      }, { signal: this.events.signal });
+    }
+    updateDates(now = new Date()) {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(now);
+      const value = name => Number(parts.find(p => p.type === name).value);
+      const today = new Date(Date.UTC(value('year'), value('month') - 1, value('day')));
+      const short = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' });
+      const full = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+      this.querySelectorAll('[data-lp-delivery-day]').forEach(el => {
+        const date = new Date(today);
+        let remaining=Number(el.dataset.lpDeliveryDay);
+        while(remaining>0){date.setUTCDate(date.getUTCDate()+1);if(date.getUTCDay()!==0)remaining--;}
+        el.dateTime = date.toISOString().slice(0, 10);
+        el.textContent = short.format(date);
+        el.setAttribute('aria-label', full.format(date));
+      });
+    }
+    disconnectedCallback() {
+      clearInterval(this.timer);
+      cancelAnimationFrame(this.frame);
+      this.events?.abort();
+    }
+  });
+})();
+(() => {
+  if (customElements.get('laviraa-pdp-offer')) return;
+  customElements.define('laviraa-pdp-offer', class extends HTMLElement {
+    connectedCallback() {
+      this.events?.abort(); this.events = new AbortController();
+      this.panel = this.closest('[data-purchase-panel]');
+      this.panel?.addEventListener('change', e => { if (e.target.matches('[data-selling-plan]')) this.updatePrice(); }, { signal: this.events.signal });
+      this.frame = requestAnimationFrame(() => { if (this.isConnected) this.updatePrice(); });
+      document.addEventListener('DOMContentLoaded', () => this.updatePrice(), { once: true, signal: this.events.signal });
+    }
+    updatePrice() {
+      const plan = this.panel?.querySelector('[data-selling-plan]')?.value || '';
+      const template = [...this.querySelectorAll('template[data-lp-offer-plan]')].find(el => el.dataset.lpOfferPlan === plan);
+      const price = this.querySelector('[data-lp-offer-price]');
+      if (template && price) price.replaceChildren(template.content.cloneNode(true));
+      const dialog = this.querySelector('[data-lv-offer-dialog]');
+      if (dialog && template) {
+        const amount = Number(template.dataset.lpOfferAmount || 0), saving = Number(template.dataset.lpOfferSaving || 0);
+        const amountWrap = dialog.querySelector('[data-lv-offer-amount-wrap]'), empty = dialog.querySelector('[data-lv-offer-empty]');
+        const amountNode = dialog.querySelector('[data-lv-offer-total]'), savingWrap = dialog.querySelector('[data-lv-offer-saving-wrap]'), savingNode = dialog.querySelector('[data-lv-offer-saving]');
+        if (amountWrap) amountWrap.hidden = amount <= 0;
+        if (empty) empty.hidden = amount > 0;
+        if (amountNode) amountNode.textContent = template.dataset.lpOfferAmountText || '';
+        if (savingWrap) savingWrap.hidden = saving <= 0;
+        if (savingNode) savingNode.textContent = template.dataset.lpOfferSavingText || '';
+      }
+    }
+    disconnectedCallback() { this.events?.abort(); cancelAnimationFrame(this.frame); }
+  });
+})();
+(() => {
+ if(customElements.get('laviraa-current-video'))return;
+ customElements.define('laviraa-current-video',class extends HTMLElement{
+  connectedCallback(){
+   this.events?.abort();this.events=new AbortController();const signal=this.events.signal;
+   this.frame=requestAnimationFrame(()=>{
+    this.video=this.querySelector('video');if(!this.video)return;
+    this.video.muted=true;
+    this.video.addEventListener('pause',()=>{if(this.visible&&!document.hidden)this.userPaused=true;},{signal});
+    this.video.addEventListener('play',()=>{this.userPaused=false;},{signal});
+    this.observer=new IntersectionObserver(entries=>{this.visible=entries[0].isIntersecting;this.sync();},{threshold:.35});this.observer.observe(this.video);
+    document.addEventListener('visibilitychange',()=>this.sync(),{signal});
+   });
+  }
+  sync(){if(!this.video)return;if(!this.visible||document.hidden)this.video.pause();else if(!this.userPaused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)this.video.play()?.catch(()=>{});}
+  disconnectedCallback(){this.events?.abort();this.observer?.disconnect();cancelAnimationFrame(this.frame);this.video?.pause();}
+ });
+})();
+
+
+(() => {
+  if (window.__laviraaReviewJumpInstalled) return;
+  window.__laviraaReviewJumpInstalled = true;
+  const knownSelectors = [
+    '#judgeme_product_reviews', '.jdgm-rev-widg', '.jdgm-widget.jdgm-review-widget',
+    '#shopify-product-reviews', '.spr-container',
+    '#looxReviews', '.loox-reviews-default',
+    '#stamped-main-widget', '.stamped-main-widget',
+    '#yotpo-reviews-main-widget', '.yotpo-main-widget', '.yotpo-reviews-main-widget',
+    '#okeReviews', '.okeReviews', '[data-oke-reviews-widget]',
+    '#reviewsio-product-reviews', '.reviewsio-product-reviews',
+    '[data-review-widget]', '[data-reviews-widget]',
+    'iframe[src*="judge.me" i]', 'iframe[src*="loox" i]', 'iframe[src*="yotpo" i]'
+  ];
+  const visible = element => {
+    if (!element || !element.isConnected || element.hidden || element.closest('[hidden],[aria-hidden="true"]')) return false;
+    const style = getComputedStyle(element);
+    if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return false;
+    const rect = element.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  };
+  const pageTop = element => element.getBoundingClientRect().top + window.scrollY;
+  const identifier = element => {
+    const classes = typeof element.className === 'string' ? element.className : element.getAttribute('class') || '';
+    return [element.id, classes, element.getAttribute('data-section-type'), element.getAttribute('data-widget-type')].join(' ');
+  };
+  const findTarget = () => {
+    for (const selector of knownSelectors) {
+      const matches = [...document.querySelectorAll(selector)].filter(visible);
+      if (matches.length) return matches.sort((a, b) => pageTop(a) - pageTop(b))[0];
+    }
+    const candidates = [...document.querySelectorAll('[id],[class],[data-section-type],[data-widget-type]')].filter(element => {
+      if (element.matches('a,button,input,select,textarea,h1,h2,h3,h4,h5,h6,[data-review-jump]') || element.closest('[data-review-jump]')) return false;
+      if (!visible(element)) return false;
+      return /(?:product[-_\s]?reviews?|(?:reviews?|ratings?)[-_\s]?(?:widget|section|container|list|block|area)|(?:widget|section|container|list|block|area)[-_\s]?reviews?|judgeme|jdgm|loox|stamped|yotpo|okendo|reviewsio|spr-container|(?:^|[\s_-])reviews?(?:$|[\s_-]))/i.test(identifier(element));
+    });
+    if (!candidates.length) return null;
+    const score = element => {
+      const name = identifier(element);
+      let value = 0;
+      if (/judgeme|jdgm|loox|stamped|yotpo|okendo|reviewsio|spr-container/i.test(name)) value += 100;
+      if (/product[-_\s]?reviews?/i.test(name)) value += 30;
+      if (/(?:reviews?|ratings?)[-_\s]?(?:widget|section|container|list|block|area)|(?:widget|section|container|list|block|area)[-_\s]?reviews?/i.test(name)) value += 20;
+      return value;
+    };
+    return candidates.sort((a, b) => score(b) - score(a) || pageTop(a) - pageTop(b))[0];
+  };
+  let correctionTimer = null, scrollEndHandler = null;
+  const stickyHeaderBottom = () => {
+    let bottom = 0;
+    document.querySelectorAll('header,sticky-header,.s-header,.section-header,[data-sticky-header]').forEach(header => {
+      const style = getComputedStyle(header), rect = header.getBoundingClientRect();
+      if ((style.position === 'fixed' || style.position === 'sticky') && rect.top <= 2 && rect.bottom > 0) bottom = Math.max(bottom, rect.bottom);
+    });
+    return bottom;
+  };
+  const clearCorrection = () => {
+    clearTimeout(correctionTimer); correctionTimer = null;
+    if (scrollEndHandler) window.removeEventListener('scrollend', scrollEndHandler);
+    scrollEndHandler = null;
+    ['wheel','touchstart','pointerdown','keydown'].forEach(type => window.removeEventListener(type, clearCorrection));
+  };
+  const scrollToTarget = target => {
+    if (!target || !visible(target)) return false;
+    clearCorrection();
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const top = Math.max(0, pageTop(target) - stickyHeaderBottom() - 16);
+    window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+    const settle = () => {
+      if (!target.isConnected) return clearCorrection();
+      // Review apps and lazy product media can finish rendering while the scroll is in
+      // flight. Recheck the final position so the widget heading is not left under a header.
+      const delta = target.getBoundingClientRect().top - stickyHeaderBottom() - 16;
+      if (Math.abs(delta) > 12) window.scrollBy({ top: delta, behavior: 'auto' });
+      clearCorrection();
+    };
+    if (reduced) requestAnimationFrame(settle);
+    else {
+      scrollEndHandler = settle;
+      window.addEventListener('scrollend', scrollEndHandler, { once: true });
+      correctionTimer = setTimeout(settle, 1400);
+      ['wheel','touchstart','pointerdown','keydown'].forEach(type => window.addEventListener(type, clearCorrection, { once: true, passive: true }));
+    }
+    const heading = [...target.querySelectorAll('h2,h3,h4,[role="heading"]')].find(visible);
+    const focusTarget = heading || target;
+    if (!focusTarget.matches('a,button,input,select,textarea,[tabindex]')) focusTarget.setAttribute('tabindex', '-1');
+    requestAnimationFrame(() => { if (focusTarget.isConnected) focusTarget.focus({ preventScroll: true }); });
+    return true;
+  };
+  const pending = new WeakSet();
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest?.('[data-review-jump]');
+    if (!trigger) return;
+    event.preventDefault();
+    const status = trigger.closest('laviraa-product-page')?.querySelector('[data-review-jump-status]') || document.querySelector('[data-review-jump-status]');
+    if (status) status.textContent = '';
+    if (scrollToTarget(findTarget()) || pending.has(trigger)) return;
+    pending.add(trigger);
+    const observer = new MutationObserver(() => {
+      if (!trigger.isConnected) { observer.disconnect(); pending.delete(trigger); return; }
+      if (scrollToTarget(findTarget())) { observer.disconnect(); clearTimeout(timer); pending.delete(trigger); }
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    const timer = setTimeout(() => {
+      observer.disconnect(); pending.delete(trigger);
+      if (status?.isConnected) status.textContent = 'Customer reviews are not available on this page yet.';
+    }, 3500);
+  });
+})();
+
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Laviraa Product Page",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "text",
+      "name": "t:sections.main-product.blocks.text.name",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "default": "t:sections.main-product.blocks.text.settings.text.default",
+          "label": "t:sections.main-product.blocks.text.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            {
+              "value": "body",
+              "label": "t:sections.main-product.blocks.text.settings.text_style.options__1.label"
+            },
+            {
+              "value": "subtitle",
+              "label": "t:sections.main-product.blocks.text.settings.text_style.options__2.label"
+            },
+            {
+              "value": "uppercase",
+              "label": "t:sections.main-product.blocks.text.settings.text_style.options__3.label"
+            }
+          ],
+          "default": "body",
+          "label": "t:sections.main-product.blocks.text.settings.text_style.label"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "t:sections.main-product.blocks.title.name",
+      "limit": 1
+    },
+    {
+      "type": "price",
+      "name": "t:sections.main-product.blocks.price.name",
+      "limit": 1
+    },
+    {
+      "type": "sku",
+      "name": "t:sections.main-product.blocks.sku.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            {
+              "value": "body",
+              "label": "t:sections.main-product.blocks.sku.settings.text_style.options__1.label"
+            },
+            {
+              "value": "subtitle",
+              "label": "t:sections.main-product.blocks.sku.settings.text_style.options__2.label"
+            },
+            {
+              "value": "uppercase",
+              "label": "t:sections.main-product.blocks.sku.settings.text_style.options__3.label"
+            }
+          ],
+          "default": "body",
+          "label": "t:sections.main-product.blocks.sku.settings.text_style.label"
+        }
+      ]
+    },
+    {
+      "type": "inventory",
+      "name": "t:sections.main-product.blocks.inventory.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            {
+              "value": "body",
+              "label": "t:sections.main-product.blocks.inventory.settings.text_style.options__1.label"
+            },
+            {
+              "value": "subtitle",
+              "label": "t:sections.main-product.blocks.inventory.settings.text_style.options__2.label"
+            },
+            {
+              "value": "uppercase",
+              "label": "t:sections.main-product.blocks.inventory.settings.text_style.options__3.label"
+            }
+          ],
+          "default": "body",
+          "label": "t:sections.main-product.blocks.inventory.settings.text_style.label"
+        },
+        {
+          "type": "range",
+          "id": "inventory_threshold",
+          "label": "t:sections.main-product.blocks.inventory.settings.inventory_threshold.label",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "type": "checkbox",
+          "id": "show_inventory_quantity",
+          "label": "t:sections.main-product.blocks.inventory.settings.show_inventory_quantity.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "quantity_selector",
+      "name": "t:sections.main-product.blocks.quantity_selector.name",
+      "limit": 1
+    },
+    {
+      "type": "variant_picker",
+      "name": "t:sections.main-product.blocks.variant_picker.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "picker_type",
+          "options": [
+            {
+              "value": "dropdown",
+              "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.options__1.label"
+            },
+            {
+              "value": "button",
+              "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.options__2.label"
+            }
+          ],
+          "default": "button",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.label"
+        },
+        {
+          "id": "swatch_shape",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.swatch_shape.label",
+          "type": "select",
+          "info": "t:sections.main-product.blocks.variant_picker.settings.swatch_shape.info",
+          "options": [
+            {
+              "value": "circle",
+              "label": "t:sections.main-product.blocks.variant_picker.settings.swatch_shape.options__1.label"
+            },
+            {
+              "value": "square",
+              "label": "t:sections.main-product.blocks.variant_picker.settings.swatch_shape.options__2.label"
+            },
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.variant_picker.settings.swatch_shape.options__3.label"
+            }
+          ],
+          "default": "circle"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:sections.main-product.blocks.buy_buttons.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "default": true,
+          "label": "t:sections.main-product.blocks.buy_buttons.settings.show_dynamic_checkout.label",
+          "info": "t:sections.main-product.blocks.buy_buttons.settings.show_dynamic_checkout.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_gift_card_recipient",
+          "default": true,
+          "label": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.label",
+          "info": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.info"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "t:sections.main-product.blocks.description.name",
+      "limit": 1
+    },
+    {
+      "type": "share",
+      "name": "t:sections.main-product.blocks.share.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "share_label",
+          "label": "t:sections.main-product.blocks.share.settings.text.label",
+          "default": "t:sections.main-product.blocks.share.settings.text.default"
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:sections.custom-liquid.name",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:sections.custom-liquid.settings.custom_liquid.label",
+          "info": "t:sections.custom-liquid.settings.custom_liquid.info"
+        }
+      ]
+    },
+    {
+      "type": "collapsible_tab",
+      "name": "t:sections.main-product.blocks.collapsible_tab.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "t:sections.main-product.blocks.collapsible_tab.settings.heading.default",
+          "label": "t:sections.main-product.blocks.collapsible_tab.settings.heading.label"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
+            },
+            {
+              "value": "apple",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__2.label"
+            },
+            {
+              "value": "banana",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__3.label"
+            },
+            {
+              "value": "bottle",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__4.label"
+            },
+            {
+              "value": "box",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__5.label"
+            },
+            {
+              "value": "carrot",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__6.label"
+            },
+            {
+              "value": "chat_bubble",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__7.label"
+            },
+            {
+              "value": "check_mark",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__8.label"
+            },
+            {
+              "value": "clipboard",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__9.label"
+            },
+            {
+              "value": "dairy",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__10.label"
+            },
+            {
+              "value": "dairy_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__11.label"
+            },
+            {
+              "value": "dryer",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__12.label"
+            },
+            {
+              "value": "eye",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__13.label"
+            },
+            {
+              "value": "fire",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__14.label"
+            },
+            {
+              "value": "gluten_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__15.label"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__16.label"
+            },
+            {
+              "value": "iron",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__17.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__18.label"
+            },
+            {
+              "value": "leather",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__19.label"
+            },
+            {
+              "value": "lightning_bolt",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__20.label"
+            },
+            {
+              "value": "lipstick",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__21.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__22.label"
+            },
+            {
+              "value": "map_pin",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__23.label"
+            },
+            {
+              "value": "nut_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__24.label"
+            },
+            {
+              "value": "pants",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__25.label"
+            },
+            {
+              "value": "paw_print",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__26.label"
+            },
+            {
+              "value": "pepper",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__27.label"
+            },
+            {
+              "value": "perfume",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__28.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__29.label"
+            },
+            {
+              "value": "plant",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__30.label"
+            },
+            {
+              "value": "price_tag",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__31.label"
+            },
+            {
+              "value": "question_mark",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__32.label"
+            },
+            {
+              "value": "recycle",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__33.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__34.label"
+            },
+            {
+              "value": "ruler",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__35.label"
+            },
+            {
+              "value": "serving_dish",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__36.label"
+            },
+            {
+              "value": "shirt",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__37.label"
+            },
+            {
+              "value": "shoe",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__38.label"
+            },
+            {
+              "value": "silhouette",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__39.label"
+            },
+            {
+              "value": "snowflake",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__40.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__41.label"
+            },
+            {
+              "value": "stopwatch",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__42.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__43.label"
+            },
+            {
+              "value": "washing",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__44.label"
+            }
+          ],
+          "default": "check_mark",
+          "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.label"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.main-product.blocks.collapsible_tab.settings.content.label"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.main-product.blocks.collapsible_tab.settings.page.label"
+        }
+      ]
+    },
+    {
+      "type": "popup",
+      "name": "t:sections.main-product.blocks.popup.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "t:sections.main-product.blocks.popup.settings.link_label.default",
+          "label": "t:sections.main-product.blocks.popup.settings.link_label.label"
+        },
+        {
+          "id": "page",
+          "type": "page",
+          "label": "t:sections.main-product.blocks.popup.settings.page.label"
+        }
+      ]
+    },
+    {
+      "type": "rating",
+      "name": "t:sections.main-product.blocks.rating.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.rating.settings.paragraph.content"
+        }
+      ]
+    },
+    {
+      "type": "complementary",
+      "name": "t:sections.main-product.blocks.complementary_products.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.complementary_products.settings.paragraph.content"
+        },
+        {
+          "type": "text",
+          "id": "block_heading",
+          "default": "t:sections.main-product.blocks.complementary_products.settings.heading.default",
+          "label": "t:sections.main-product.blocks.complementary_products.settings.heading.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "make_collapsible_row",
+          "default": false,
+          "label": "t:sections.main-product.blocks.complementary_products.settings.make_collapsible_row.label"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
+            },
+            {
+              "value": "apple",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__2.label"
+            },
+            {
+              "value": "banana",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__3.label"
+            },
+            {
+              "value": "bottle",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__4.label"
+            },
+            {
+              "value": "box",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__5.label"
+            },
+            {
+              "value": "carrot",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__6.label"
+            },
+            {
+              "value": "chat_bubble",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__7.label"
+            },
+            {
+              "value": "check_mark",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__8.label"
+            },
+            {
+              "value": "clipboard",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__9.label"
+            },
+            {
+              "value": "dairy",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__10.label"
+            },
+            {
+              "value": "dairy_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__11.label"
+            },
+            {
+              "value": "dryer",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__12.label"
+            },
+            {
+              "value": "eye",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__13.label"
+            },
+            {
+              "value": "fire",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__14.label"
+            },
+            {
+              "value": "gluten_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__15.label"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__16.label"
+            },
+            {
+              "value": "iron",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__17.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__18.label"
+            },
+            {
+              "value": "leather",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__19.label"
+            },
+            {
+              "value": "lightning_bolt",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__20.label"
+            },
+            {
+              "value": "lipstick",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__21.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__22.label"
+            },
+            {
+              "value": "map_pin",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__23.label"
+            },
+            {
+              "value": "nut_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__24.label"
+            },
+            {
+              "value": "pants",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__25.label"
+            },
+            {
+              "value": "paw_print",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__26.label"
+            },
+            {
+              "value": "pepper",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__27.label"
+            },
+            {
+              "value": "perfume",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__28.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__29.label"
+            },
+            {
+              "value": "plant",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__30.label"
+            },
+            {
+              "value": "price_tag",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__31.label"
+            },
+            {
+              "value": "question_mark",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__32.label"
+            },
+            {
+              "value": "recycle",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__33.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__34.label"
+            },
+            {
+              "value": "ruler",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__35.label"
+            },
+            {
+              "value": "serving_dish",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__36.label"
+            },
+            {
+              "value": "shirt",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__37.label"
+            },
+            {
+              "value": "shoe",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__38.label"
+            },
+            {
+              "value": "silhouette",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__39.label"
+            },
+            {
+              "value": "snowflake",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__40.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__41.label"
+            },
+            {
+              "value": "stopwatch",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__42.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__43.label"
+            },
+            {
+              "value": "washing",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__44.label"
+            }
+          ],
+          "default": "price_tag",
+          "info": "t:sections.main-product.blocks.complementary_products.settings.icon.info",
+          "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.label"
+        },
+        {
+          "type": "range",
+          "id": "product_list_limit",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 10,
+          "label": "t:sections.main-product.blocks.complementary_products.settings.product_list_limit.label"
+        },
+        {
+          "type": "range",
+          "id": "products_per_page",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 3,
+          "label": "t:sections.main-product.blocks.complementary_products.settings.products_per_page.label"
+        },
+        {
+          "type": "select",
+          "id": "pagination_style",
+          "options": [
+            {
+              "value": "dots",
+              "label": "t:sections.main-product.blocks.complementary_products.settings.pagination_style.options.option_1"
+            },
+            {
+              "value": "counter",
+              "label": "t:sections.main-product.blocks.complementary_products.settings.pagination_style.options.option_2"
+            },
+            {
+              "value": "numbers",
+              "label": "t:sections.main-product.blocks.complementary_products.settings.pagination_style.options.option_3"
+            }
+          ],
+          "label": "t:sections.main-product.blocks.complementary_products.settings.pagination_style.label",
+          "default": "counter"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.main-product.blocks.complementary_products.settings.product_card.heading"
+        },
+        {
+          "type": "select",
+          "id": "image_ratio",
+          "options": [
+            {
+              "value": "portrait",
+              "label": "t:sections.main-product.blocks.complementary_products.settings.image_ratio.options.option_1"
+            },
+            {
+              "value": "square",
+              "label": "t:sections.main-product.blocks.complementary_products.settings.image_ratio.options.option_2"
+            }
+          ],
+          "label": "t:sections.main-product.blocks.complementary_products.settings.image_ratio.label",
+          "default": "square"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_quick_add",
+          "label": "t:sections.main-product.blocks.complementary_products.settings.enable_quick_add.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "icon-with-text",
+      "name": "t:sections.main-product.blocks.icon_with_text.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "layout",
+          "options": [
+            {
+              "value": "horizontal",
+              "label": "t:sections.main-product.blocks.icon_with_text.settings.layout.options__1.label"
+            },
+            {
+              "value": "vertical",
+              "label": "t:sections.main-product.blocks.icon_with_text.settings.layout.options__2.label"
+            }
+          ],
+          "default": "horizontal",
+          "label": "t:sections.main-product.blocks.icon_with_text.settings.layout.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.main-product.blocks.icon_with_text.settings.pairing_1.label",
+          "info": "t:sections.main-product.blocks.icon_with_text.settings.pairing_1.info"
+        },
+        {
+          "type": "select",
+          "id": "icon_1",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
+            },
+            {
+              "value": "apple",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__2.label"
+            },
+            {
+              "value": "banana",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__3.label"
+            },
+            {
+              "value": "bottle",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__4.label"
+            },
+            {
+              "value": "box",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__5.label"
+            },
+            {
+              "value": "carrot",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__6.label"
+            },
+            {
+              "value": "chat_bubble",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__7.label"
+            },
+            {
+              "value": "check_mark",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__8.label"
+            },
+            {
+              "value": "clipboard",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__9.label"
+            },
+            {
+              "value": "dairy",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__10.label"
+            },
+            {
+              "value": "dairy_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__11.label"
+            },
+            {
+              "value": "dryer",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__12.label"
+            },
+            {
+              "value": "eye",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__13.label"
+            },
+            {
+              "value": "fire",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__14.label"
+            },
+            {
+              "value": "gluten_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__15.label"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__16.label"
+            },
+            {
+              "value": "iron",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__17.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__18.label"
+            },
+            {
+              "value": "leather",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__19.label"
+            },
+            {
+              "value": "lightning_bolt",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__20.label"
+            },
+            {
+              "value": "lipstick",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__21.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__22.label"
+            },
+            {
+              "value": "map_pin",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__23.label"
+            },
+            {
+              "value": "nut_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__24.label"
+            },
+            {
+              "value": "pants",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__25.label"
+            },
+            {
+              "value": "paw_print",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__26.label"
+            },
+            {
+              "value": "pepper",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__27.label"
+            },
+            {
+              "value": "perfume",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__28.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__29.label"
+            },
+            {
+              "value": "plant",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__30.label"
+            },
+            {
+              "value": "price_tag",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__31.label"
+            },
+            {
+              "value": "question_mark",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__32.label"
+            },
+            {
+              "value": "recycle",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__33.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__34.label"
+            },
+            {
+              "value": "ruler",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__35.label"
+            },
+            {
+              "value": "serving_dish",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__36.label"
+            },
+            {
+              "value": "shirt",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__37.label"
+            },
+            {
+              "value": "shoe",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__38.label"
+            },
+            {
+              "value": "silhouette",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__39.label"
+            },
+            {
+              "value": "snowflake",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__40.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__41.label"
+            },
+            {
+              "value": "stopwatch",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__42.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__43.label"
+            },
+            {
+              "value": "washing",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__44.label"
+            }
+          ],
+          "default": "heart",
+          "label": "t:sections.main-product.blocks.icon_with_text.settings.icon_1.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "t:sections.main-product.blocks.icon_with_text.settings.image_1.label"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading_1",
+          "default": "t:sections.main-product.blocks.icon_with_text.settings.heading_1.default",
+          "label": "t:sections.main-product.blocks.icon_with_text.settings.heading_1.label",
+          "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.main-product.blocks.icon_with_text.settings.pairing_2.label"
+        },
+        {
+          "type": "select",
+          "id": "icon_2",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
+            },
+            {
+              "value": "apple",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__2.label"
+            },
+            {
+              "value": "banana",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__3.label"
+            },
+            {
+              "value": "bottle",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__4.label"
+            },
+            {
+              "value": "box",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__5.label"
+            },
+            {
+              "value": "carrot",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__6.label"
+            },
+            {
+              "value": "chat_bubble",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__7.label"
+            },
+            {
+              "value": "check_mark",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__8.label"
+            },
+            {
+              "value": "clipboard",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__9.label"
+            },
+            {
+              "value": "dairy",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__10.label"
+            },
+            {
+              "value": "dairy_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__11.label"
+            },
+            {
+              "value": "dryer",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__12.label"
+            },
+            {
+              "value": "eye",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__13.label"
+            },
+            {
+              "value": "fire",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__14.label"
+            },
+            {
+              "value": "gluten_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__15.label"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__16.label"
+            },
+            {
+              "value": "iron",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__17.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__18.label"
+            },
+            {
+              "value": "leather",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__19.label"
+            },
+            {
+              "value": "lightning_bolt",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__20.label"
+            },
+            {
+              "value": "lipstick",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__21.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__22.label"
+            },
+            {
+              "value": "map_pin",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__23.label"
+            },
+            {
+              "value": "nut_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__24.label"
+            },
+            {
+              "value": "pants",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__25.label"
+            },
+            {
+              "value": "paw_print",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__26.label"
+            },
+            {
+              "value": "pepper",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__27.label"
+            },
+            {
+              "value": "perfume",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__28.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__29.label"
+            },
+            {
+              "value": "plant",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__30.label"
+            },
+            {
+              "value": "price_tag",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__31.label"
+            },
+            {
+              "value": "question_mark",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__32.label"
+            },
+            {
+              "value": "recycle",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__33.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__34.label"
+            },
+            {
+              "value": "ruler",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__35.label"
+            },
+            {
+              "value": "serving_dish",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__36.label"
+            },
+            {
+              "value": "shirt",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__37.label"
+            },
+            {
+              "value": "shoe",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__38.label"
+            },
+            {
+              "value": "silhouette",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__39.label"
+            },
+            {
+              "value": "snowflake",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__40.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__41.label"
+            },
+            {
+              "value": "stopwatch",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__42.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__43.label"
+            },
+            {
+              "value": "washing",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__44.label"
+            }
+          ],
+          "default": "return",
+          "label": "t:sections.main-product.blocks.icon_with_text.settings.icon_2.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "t:sections.main-product.blocks.icon_with_text.settings.image_2.label"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading_2",
+          "default": "t:sections.main-product.blocks.icon_with_text.settings.heading_2.default",
+          "label": "t:sections.main-product.blocks.icon_with_text.settings.heading_2.label",
+          "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.main-product.blocks.icon_with_text.settings.pairing_3.label"
+        },
+        {
+          "type": "select",
+          "id": "icon_3",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
+            },
+            {
+              "value": "apple",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__2.label"
+            },
+            {
+              "value": "banana",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__3.label"
+            },
+            {
+              "value": "bottle",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__4.label"
+            },
+            {
+              "value": "box",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__5.label"
+            },
+            {
+              "value": "carrot",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__6.label"
+            },
+            {
+              "value": "chat_bubble",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__7.label"
+            },
+            {
+              "value": "check_mark",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__8.label"
+            },
+            {
+              "value": "clipboard",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__9.label"
+            },
+            {
+              "value": "dairy",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__10.label"
+            },
+            {
+              "value": "dairy_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__11.label"
+            },
+            {
+              "value": "dryer",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__12.label"
+            },
+            {
+              "value": "eye",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__13.label"
+            },
+            {
+              "value": "fire",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__14.label"
+            },
+            {
+              "value": "gluten_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__15.label"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__16.label"
+            },
+            {
+              "value": "iron",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__17.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__18.label"
+            },
+            {
+              "value": "leather",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__19.label"
+            },
+            {
+              "value": "lightning_bolt",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__20.label"
+            },
+            {
+              "value": "lipstick",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__21.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__22.label"
+            },
+            {
+              "value": "map_pin",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__23.label"
+            },
+            {
+              "value": "nut_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__24.label"
+            },
+            {
+              "value": "pants",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__25.label"
+            },
+            {
+              "value": "paw_print",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__26.label"
+            },
+            {
+              "value": "pepper",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__27.label"
+            },
+            {
+              "value": "perfume",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__28.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__29.label"
+            },
+            {
+              "value": "plant",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__30.label"
+            },
+            {
+              "value": "price_tag",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__31.label"
+            },
+            {
+              "value": "question_mark",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__32.label"
+            },
+            {
+              "value": "recycle",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__33.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__34.label"
+            },
+            {
+              "value": "ruler",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__35.label"
+            },
+            {
+              "value": "serving_dish",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__36.label"
+            },
+            {
+              "value": "shirt",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__37.label"
+            },
+            {
+              "value": "shoe",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__38.label"
+            },
+            {
+              "value": "silhouette",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__39.label"
+            },
+            {
+              "value": "snowflake",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__40.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__41.label"
+            },
+            {
+              "value": "stopwatch",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__42.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__43.label"
+            },
+            {
+              "value": "washing",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__44.label"
+            }
+          ],
+          "default": "truck",
+          "label": "t:sections.main-product.blocks.icon_with_text.settings.icon_3.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "t:sections.main-product.blocks.icon_with_text.settings.image_3.label"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading_3",
+          "default": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.default",
+          "label": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.label",
+          "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
+        }
+      ]
+    },
+    {
+      "type": "coupon_offer",
+      "name": "Additional coupon",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enabled",
+          "label": "Display this active coupon",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "code",
+          "label": "Active checkout coupon code"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Offer description"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Optional badge (for example, ₹20 off)"
+        },
+        {
+          "type": "textarea",
+          "id": "terms",
+          "label": "Coupon details"
+        },
+        {
+          "type": "paragraph",
+          "content": "Display only. Enter an existing active checkout coupon. Remove or disable this block when the coupon expires. Coupons are not fetched or created automatically."
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_info",
+      "default": true,
+      "label": "t:sections.main-product.settings.enable_sticky_info.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-product.settings.header.content"
+    },
+    {
+      "type": "select",
+      "id": "media_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:sections.main-product.settings.media_size.options__1.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.main-product.settings.media_size.options__2.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.main-product.settings.media_size.options__3.label"
+        }
+      ],
+      "default": "large",
+      "label": "t:sections.main-product.settings.media_size.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "constrain_to_viewport",
+      "default": true,
+      "label": "t:sections.main-product.settings.constrain_to_viewport.label"
+    },
+    {
+      "type": "select",
+      "id": "media_fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "t:sections.main-product.settings.media_fit.options__1.label"
+        },
+        {
+          "value": "cover",
+          "label": "t:sections.main-product.settings.media_fit.options__2.label"
+        }
+      ],
+      "default": "contain",
+      "label": "t:sections.main-product.settings.media_fit.label"
+    },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "options": [
+        {
+          "value": "stacked",
+          "label": "t:sections.main-product.settings.gallery_layout.options__1.label"
+        },
+        {
+          "value": "columns",
+          "label": "t:sections.main-product.settings.gallery_layout.options__2.label"
+        },
+        {
+          "value": "thumbnail",
+          "label": "t:sections.main-product.settings.gallery_layout.options__3.label"
+        },
+        {
+          "value": "thumbnail_slider",
+          "label": "t:sections.main-product.settings.gallery_layout.options__4.label"
+        }
+      ],
+      "default": "stacked",
+      "label": "t:sections.main-product.settings.gallery_layout.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_thumbnails",
+      "options": [
+        {
+          "value": "columns",
+          "label": "t:sections.main-product.settings.mobile_thumbnails.options__1.label"
+        },
+        {
+          "value": "show",
+          "label": "t:sections.main-product.settings.mobile_thumbnails.options__2.label"
+        },
+        {
+          "value": "hide",
+          "label": "t:sections.main-product.settings.mobile_thumbnails.options__3.label"
+        }
+      ],
+      "default": "hide",
+      "label": "t:sections.main-product.settings.mobile_thumbnails.label"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.main-product.settings.media_position.options__1.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.main-product.settings.media_position.options__2.label"
+        }
+      ],
+      "default": "left",
+      "label": "t:sections.main-product.settings.media_position.label"
+    },
+    {
+      "type": "select",
+      "id": "image_zoom",
+      "options": [
+        {
+          "value": "lightbox",
+          "label": "t:sections.main-product.settings.image_zoom.options__1.label"
+        },
+        {
+          "value": "hover",
+          "label": "t:sections.main-product.settings.image_zoom.options__2.label"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.main-product.settings.image_zoom.options__3.label"
+        }
+      ],
+      "default": "lightbox",
+      "label": "t:sections.main-product.settings.image_zoom.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_variants",
+      "default": false,
+      "label": "t:sections.main-product.settings.hide_variants.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_looping",
+      "default": false,
+      "label": "t:sections.main-product.settings.enable_video_looping.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Product coupon offer"
+    },
+    {
+      "type": "range",
+      "id": "offer_percent",
+      "label": "Discount percentage",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 10,
+      "info": "Set to 0 to hide the offer. Match the percentage to your active checkout discount."
+    },
+    {
+      "type": "text",
+      "id": "offer_code",
+      "label": "Coupon code",
+      "default": "LAVIRAA10",
+      "info": "Leave empty to hide. This displays an estimate only; create or update the actual coupon in your checkout settings."
+    },
+    {
+      "type": "image_picker",
+      "id": "coupon_logo",
+      "label": "Coupon popup centre logo",
+      "info": "Upload your logo. A Laviraa dummy logo is shown until you add one."
+    },
+    {
+      "type": "text",
+      "id": "coupon_logo_alt",
+      "label": "Coupon logo alt text",
+      "default": "Laviraa offers"
+    },
+    {
+      "type": "text",
+      "id": "offer_title",
+      "label": "Main coupon title",
+      "info": "Optional. Leave blank to use Save 10% on your order (percentage updates automatically)."
+    },
+    {
+      "type": "textarea",
+      "id": "offer_terms",
+      "label": "Main coupon terms",
+      "default": "Enter this code at checkout. Available across eligible products. Final savings are confirmed at checkout."
+    },
+    {
+      "type": "text",
+      "id": "offer_subtitle",
+      "label": "Coupon popup subtitle",
+      "default": "Combine coupons & offers to get maximum discount"
+    },
+    {
+      "type": "range",
+      "id": "offer_minimum_items",
+      "label": "Minimum items for coupon progress (optional)",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0,
+      "info": "Leave 0 if there is no minimum. This is display only; configure eligibility in Shopify Discounts."
+    },
+    {
+      "type": "header",
+      "content": "Delivery disclaimer"
+    },
+    {
+      "type": "text",
+      "id": "delivery_disclaimer_label",
+      "label": "Clickable delivery text",
+      "default": "Your handmade joy arrives"
+    },
+    {
+      "type": "text",
+      "id": "delivery_disclaimer_title",
+      "label": "Disclaimer popup title",
+      "default": "Delivery & handmade disclaimer"
+    },
+    {
+      "type": "richtext",
+      "id": "delivery_disclaimer_text",
+      "label": "Disclaimer popup text",
+      "default": "<p>Delivery dates are estimates and may vary by location, courier delays, weather, holidays or order volume. Each piece is handmade, so slight variations in colour, size or finish are natural. Shipping charges, if any, are confirmed at checkout.</p>"
+    }
+  ]
+}
+{% endschema %}

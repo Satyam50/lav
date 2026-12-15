@@ -1,0 +1,30 @@
+{% comment %}Card used only for products present in the customer's visit history.{% endcomment %}
+{%- liquid
+  assign lv_product = video_product
+  assign lv_variant = lv_product.selected_or_first_available_variant
+  assign lv_show_image = true
+  if show_image_fallback == false
+    assign lv_show_image = false
+  endif
+  assign lv_minimum = lv_variant.quantity_rule.min | default: 1
+  capture lv_media
+    render 'laviraa-product-video', video_product: lv_product, video_class: 'lp-reel-media', image_width: 900, sizes: '(max-width: 767px) 78vw, 25vw', image_loading: 'lazy', autoplay: true, muted: true, loop: true, controls: false, lazy: true, preload: 'none', show_image_fallback: lv_show_image
+  endcapture
+  assign lv_has_video = false
+  if lv_media contains 'data-lv-has-video="true"'
+    assign lv_has_video = true
+  endif
+-%}
+{%- if lv_product != blank -%}
+{%- if lv_has_video or lv_show_image -%}
+<article class="lp-reel" data-reel-key="{{ lv_product.id }}" data-video-product="{{ lv_product.id }}" data-product-handle="{{ lv_product.handle | escape }}" data-has-video="{{ lv_has_video }}">
+  <div class="lp-reel-surface">
+    {{ lv_media }}
+    <a class="lp-reel-cover" href="{{ lv_product.url }}" aria-label="View {{ lv_product.title | escape }}"></a>
+    {% if lv_has_video %}<button type="button" class="lp-reel-toggle" data-video-toggle aria-pressed="false" aria-label="Play {{ lv_product.title | escape }} video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 5 10 7-10 7V5Z"/></svg></button>{% endif %}
+  </div>
+  <div class="lp-reel-info"><a class="lp-reel-title" href="{{ lv_product.url }}">{{ lv_product.title | escape }}</a><div class="lp-reel-price">{% if lv_variant.compare_at_price > lv_variant.price %}<s>{{ lv_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}<strong>{{ lv_variant.price | money_without_trailing_zeros }}</strong></div></div>
+  {% if lv_product.requires_selling_plan %}<a class="lp-reel-add" href="{{ lv_product.url }}">Choose plan</a>{% else %}<form class="lp-reel-form" method="post" action="{{ routes.cart_add_url }}" data-lvs-add><input type="hidden" name="id" value="{{ lv_variant.id }}"><input type="hidden" name="quantity" value="{{ lv_minimum }}"><button type="submit" class="lp-reel-add" {% unless lv_variant.available %}disabled{% endunless %}>{% if lv_variant.available %}Add to cart{% else %}Sold out{% endif %}</button><span class="lp-reel-status" data-lvs-add-status role="status" aria-live="polite"></span></form>{% endif %}
+</article>
+{%- endif -%}
+{%- endif -%}

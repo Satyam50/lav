@@ -1,0 +1,101 @@
+<style>
+#LaviraaMarquee-{{ section.id }}{--lv-marquee-bg:{{ section.settings.background_color | default: '#b72333' }};--lv-marquee-text:{{ section.settings.text_color | default: '#ffffff' }};--lv-marquee-accent:{{ section.settings.accent_color | default: '#ffc702' }};display:block;position:relative;overflow:hidden;background:var(--lv-marquee-bg);color:var(--lv-marquee-text);transform:none!important;rotate:none!important;padding:{{ section.settings.padding | default: 14 }}px 0;font-family:'Poppins',Arial,sans-serif}
+#LaviraaMarquee-{{ section.id }} *{box-sizing:border-box}
+#LaviraaMarquee-{{ section.id }} .lv-marquee-track{display:flex;align-items:center;gap:36px;width:max-content;min-width:100%;transform:none;animation:lv-marquee-scroll-{{ section.id }} {{ section.settings.speed | default: 28 }}s linear infinite;will-change:transform}
+#LaviraaMarquee-{{ section.id }} .lv-marquee-group{display:flex;align-items:center;gap:28px;flex:0 0 auto;white-space:nowrap}
+#LaviraaMarquee-{{ section.id }} .lv-marquee-item{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.3px}
+#LaviraaMarquee-{{ section.id }} .lv-marquee-item svg{width:18px;height:18px;flex:0 0 18px;color:var(--lv-marquee-accent)}
+#LaviraaMarquee-{{ section.id }}[data-animate="false"] .lv-marquee-track{width:100%;justify-content:center;flex-wrap:wrap;animation:none;will-change:auto}
+#LaviraaMarquee-{{ section.id }}[data-animate="false"] .lv-marquee-group{padding-right:0}#LaviraaMarquee-{{ section.id }}[data-animate="false"] .lv-marquee-group:not(:first-child){display:none}
+#LaviraaMarquee-{{ section.id }} .lv-marquee-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@keyframes lv-marquee-scroll-{{ section.id }}{to{transform:translateX(-50%)}}
+@media(max-width:767px){#LaviraaMarquee-{{ section.id }} .lv-marquee-track{gap:0}#LaviraaMarquee-{{ section.id }} .lv-marquee-group{gap:20px;padding-right:28px}#LaviraaMarquee-{{ section.id }} .lv-marquee-item{font-size:10px;gap:8px}#LaviraaMarquee-{{ section.id }} .lv-marquee-item svg{width:16px;height:16px;flex-basis:16px}}
+@media(prefers-reduced-motion:reduce){#LaviraaMarquee-{{ section.id }} .lv-marquee-track{width:100%;justify-content:center;flex-wrap:wrap;animation:none;will-change:auto}#LaviraaMarquee-{{ section.id }} .lv-marquee-group{padding-right:0}#LaviraaMarquee-{{ section.id }} .lv-marquee-group:not(:first-child){display:none}}
+</style>
+<section id="LaviraaMarquee-{{ section.id }}" data-animate="{{ section.settings.enable_animation }}" aria-label="Laviraa shopping assurances">
+  <span class="lv-marquee-sr">{{ section.settings.text_1 | default: 'Shipped within 24 hours' | escape }}. {{ section.settings.text_2 | default: 'Secure checkout' | escape }}. {{ section.settings.text_3 | default: '100% handmade' | escape }}. {{ section.settings.text_4 | default: '2000+ happy customers' | escape }}.</span>
+  <div class="lv-marquee-track" aria-hidden="true">
+    {% for i in (1..4) %}<div class="lv-marquee-group"><span class="lv-marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h11v12H3zM14 10h4l3 4v3h-7M1 10h6"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/></svg>{{ section.settings.text_1 | default: 'Shipped within 24 hours' | escape }}</span><span class="lv-marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>{{ section.settings.text_2 | default: 'Secure checkout' | escape }}</span><span class="lv-marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>{{ section.settings.text_3 | default: '100% handmade' | escape }}</span><span class="lv-marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>{{ section.settings.text_4 | default: '2000+ happy customers' | escape }}</span></div>{% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Laviraa · Marquee",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Item 1",
+      "default": "Shipped within 24 hours"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Item 2",
+      "default": "Secure checkout"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Item 3",
+      "default": "100% handmade"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Item 4",
+      "default": "2000+ happy customers"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#b72333"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Icon colour",
+      "default": "#ffc702"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Vertical padding",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Animation duration",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "unit": "s",
+      "default": 28
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animation",
+      "label": "Animate marquee",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Laviraa · Marquee"
+    }
+  ]
+}
+{% endschema %}

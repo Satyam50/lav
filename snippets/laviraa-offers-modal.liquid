@@ -1,0 +1,84 @@
+{% comment %}
+  Shared coupon popup. Pass a unique dialog_id, code, percent, amount_text,
+  saving_text, logo, blocks and context ('product' or 'cart'). No discounts
+  are invented: only configured/active Shopify codes are displayed.
+{% endcomment %}
+{%- liquid
+  assign lv_code = code | strip
+  assign lv_code_up = lv_code | upcase
+  assign lv_percent = percent | default: 10 | plus: 0
+  assign lv_amount = amount | default: 0 | plus: 0
+  assign lv_saving = saving | default: 0 | plus: 0
+  assign lv_context = context | default: 'product'
+  assign lv_minimum = minimum_items | default: 0 | plus: 0
+  assign lv_current = current_items | default: 0 | plus: 0
+  assign lv_progress = 0
+  if lv_minimum > 0
+    assign lv_progress = lv_current | times: 100 | divided_by: lv_minimum
+    if lv_progress > 100
+      assign lv_progress = 100
+    endif
+  endif
+  assign lv_extra_count = 0
+  for lv_block in blocks
+    if lv_block.type == 'coupon_offer' and lv_block.settings.enabled and lv_block.settings.code != blank
+      assign lv_extra_code = lv_block.settings.code | strip | upcase
+      unless lv_extra_code == lv_code_up
+        assign lv_extra_count = lv_extra_count | plus: 1
+      endunless
+    endif
+  endfor
+  assign lv_extra_index = 0
+-%}
+<dialog id="{{ dialog_id | escape }}" class="lv-offers-dialog" data-lv-offer-dialog data-lv-offer-context="{{ lv_context | escape }}" data-lv-offer-code="{{ lv_code | escape }}" data-lv-minimum="{{ lv_minimum }}" aria-labelledby="{{ dialog_id | escape }}-title" aria-modal="true">
+  <div class="lv-offers-shell">
+    <div class="lv-offers-handle" aria-hidden="true"></div>
+    <div class="lv-offers-logo">
+      {% if logo != blank %}
+        {{ logo | image_url: width: 320 | image_tag: widths: '120, 180, 240, 320', sizes: '120px', alt: logo_alt | default: 'Laviraa offers', loading: 'lazy' }}
+      {% else %}
+        <svg viewBox="0 0 144 72" role="img" aria-label="Laviraa Mega Deal" xmlns="http://www.w3.org/2000/svg"><path d="M15 13 39 5l18 8 18-8 24 8 29-3-6 17 10 15-12 16-26-3-19 10-20-9-25 4-7-16L8 31Z" fill="#ffc702"/><path d="M22 17 42 11l15 7 18-7 23 8 22-2-5 13 8 12-9 12-23-2-16 8-18-8-24 3-5-13-11-9 10-8Z" fill="#b72333"/><text x="72" y="29" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="800" font-size="13" letter-spacing="1.2">LAVIRAA</text><text x="72" y="48" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="19" letter-spacing=".5">MEGA DEAL</text><path d="m121 8 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#b72333"/><path d="m14 53 2 4 4 2-4 1-2 5-1-5-5-1 5-2Z" fill="#b72333"/></svg>
+      {% endif %}
+    </div>
+    <button type="button" class="lv-offers-close" data-lv-offer-close aria-label="Close coupon details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div class="lv-offers-heading">
+      <div><p class="lv-offers-kicker">A little extra joy</p><h2 id="{{ dialog_id | escape }}-title"><span data-lv-offer-amount-wrap {% if lv_amount <= 0 %}hidden{% endif %}>Get at <span data-lv-offer-total>{{ amount_text | escape }}</span></span><span data-lv-offer-empty {% if lv_amount > 0 %}hidden{% endif %}>Offers for you</span></h2></div>
+      <span class="lv-offers-saving" data-lv-offer-saving-wrap {% if lv_saving <= 0 %}hidden{% endif %}>Extra <strong data-lv-offer-saving>{{ saving_text | escape }}</strong> off</span>
+    </div>
+    <p class="lv-offers-subtitle">{{ subtitle | default: 'Combine coupons & offers to get maximum discount' | escape }}</p>
+    <div class="lv-offers-cards">
+      <article class="lv-offer-card lv-offer-main">
+        <div class="lv-offer-card-top"><div><span class="lv-offer-type">COUPON</span><h3>{{ lv_code | escape }}</h3></div><span class="lv-offer-badge">{{ lv_percent }}% off</span></div>
+        <p class="lv-offer-title">{% if title != blank %}{{ title | escape }}{% else %}Save {{ lv_percent }}% on your order{% endif %}</p>
+        {% if lv_minimum > 0 %}
+          <p class="lv-offer-qualification">On orders with {{ lv_minimum }} or more items.</p>
+          <div class="lv-offer-progress"><span data-lv-offer-progress style="width:{{ lv_progress }}%"></span></div>
+          <p class="lv-offer-progress-copy"><strong data-lv-offer-item-count>{{ lv_current }}</strong> / {{ lv_minimum }} items</p>
+        {% endif %}
+        <details class="lv-offer-terms"><summary>Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><p>{{ terms | default: 'Enter this code at checkout. Eligibility and final savings are confirmed by Shopify at checkout.' | escape | newline_to_br }}</p><p class="lv-offer-note">Offers are subject to checkout eligibility and may not be combined.</p></div></details>
+        <div class="lv-offer-actions">
+          {% if lv_context == 'cart' %}<button type="button" class="lv-offer-apply" data-lv-apply-code="{{ lv_code | escape }}">Apply coupon</button>{% else %}<button type="button" class="lv-offer-apply" data-lv-copy-code="{{ lv_code | escape }}">Copy code</button>{% endif %}
+          <span class="lv-offer-action-note" data-lv-offer-action-note aria-live="polite"></span>
+        </div>
+      </article>
+      {% for lv_block in blocks %}
+        {% if lv_block.type == 'coupon_offer' and lv_block.settings.enabled and lv_block.settings.code != blank %}
+          {% assign lv_extra_code = lv_block.settings.code | strip | upcase %}
+          {% unless lv_extra_code == lv_code_up %}
+            {% assign lv_extra_index = lv_extra_index | plus: 1 %}
+            {% if lv_extra_index == 2 %}<div class="lv-offers-extra" data-lv-extra-offers hidden>{% endif %}
+            <article class="lv-offer-card" {{ lv_block.shopify_attributes }}>
+              <div class="lv-offer-card-top"><div><span class="lv-offer-type">COUPON</span><h3>{{ lv_block.settings.code | escape }}</h3></div>{% if lv_block.settings.badge != blank %}<span class="lv-offer-badge">{{ lv_block.settings.badge | escape }}</span>{% endif %}</div>
+              {% if lv_block.settings.title != blank %}<p class="lv-offer-title">{{ lv_block.settings.title | escape }}</p>{% endif %}
+              <details class="lv-offer-terms"><summary>Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><p>{{ lv_block.settings.terms | default: 'Enter this code at checkout. Eligibility is confirmed there.' | escape | newline_to_br }}</p></div></details>
+              <div class="lv-offer-actions">{% if lv_context == 'cart' %}<button type="button" class="lv-offer-apply" data-lv-apply-code="{{ lv_block.settings.code | escape }}">Apply coupon</button>{% else %}<button type="button" class="lv-offer-apply" data-lv-copy-code="{{ lv_block.settings.code | escape }}">Copy code</button>{% endif %}<span class="lv-offer-action-note" data-lv-offer-action-note aria-live="polite"></span></div>
+            </article>
+            {% if lv_extra_index == lv_extra_count and lv_extra_index >= 2 %}</div>{% endif %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if lv_extra_count > 1 %}<button type="button" class="lv-offers-more" data-lv-more-toggle aria-expanded="false"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z"/></svg>More offers available</span><span data-lv-more-label>View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>{% endif %}
+    <div class="lv-offers-footer"><p>Only active checkout coupons are shown. Final discount, shipping and taxes are confirmed at checkout.</p>{% if lv_context == 'cart' %}<button type="button" class="lv-offers-clear" data-lv-clear-coupon hidden>Clear selected coupon</button>{% endif %}<button type="button" class="lv-offers-done" data-lv-offer-close>Got it</button></div>
+  </div>
+</dialog>

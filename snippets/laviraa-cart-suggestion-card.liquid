@@ -1,0 +1,13 @@
+{%- liquid
+  assign lv_suggestion = suggestion
+  assign lv_variant = suggestion_variant
+  assign lv_quantity = quantity | default: 1
+  assign lv_total = total | default: lv_variant.price
+-%}
+<article class="s-suggestion-card" data-suggestion-card data-product-id="{{ lv_suggestion.id }}" data-product-total="{{ lv_total }}" data-target="{{ target }}">
+  <a class="s-suggestion-image" href="{{ lv_suggestion.url }}" tabindex="-1" aria-hidden="true">{{ lv_suggestion.featured_image | image_url: width: 320 | image_tag: width: 160, height: 190, loading: 'lazy', alt: lv_suggestion.title }}</a>
+  <a class="s-suggestion-title" href="{{ lv_suggestion.url }}">{{ lv_suggestion.title | escape }}</a>
+  {% unless lv_suggestion.has_only_default_variant %}<span class="s-suggestion-variant">{{ lv_variant.title | escape }}</span>{% endunless %}
+  <div class="s-suggestion-price"><strong>{{ lv_variant.price | money_without_trailing_zeros }}</strong>{% if lv_variant.compare_at_price > lv_variant.price %}<s>{{ lv_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</div>
+  <form method="post" action="{{ routes.cart_add_url }}" data-lvs-add data-lvs-suggest-add><input type="hidden" name="id" value="{{ lv_variant.id }}"><input type="hidden" name="quantity" value="{{ lv_quantity }}"><button class="s-suggestion-add" type="submit" aria-label="Add {{ lv_suggestion.title | escape }} to your cart">Add</button><span class="s-suggestion-status" data-lvs-add-status role="status" aria-live="polite"></span></form>
+</article>

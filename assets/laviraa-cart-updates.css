@@ -1,0 +1,40 @@
+/* Cart price details and collection-only suggestions. Scoped to the shared drawer. */
+laviraa-shared-cart .s-suggestions{margin:16px 0 4px;padding:13px 10px 10px;border:1px solid #f0e4c2;border-radius:15px;background:linear-gradient(130deg,#fffdf6,#fff);box-shadow:0 5px 16px #8a5b1408}
+laviraa-shared-cart .s-suggestions-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 3px 10px}
+laviraa-shared-cart .s-suggestions-head h3{margin:0;font-size:13px;font-weight:600;line-height:1.4;color:#211b1b}
+laviraa-shared-cart .s-suggestions-head span{font-size:8px;font-weight:600;letter-spacing:.8px;color:#8b6b18;text-transform:uppercase}
+laviraa-shared-cart .s-suggestions-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#b7233330 transparent;padding:1px 2px 6px}
+laviraa-shared-cart .s-suggestion-card{flex:0 0 142px;min-width:0;scroll-snap-align:start;padding:8px;border:1px solid #eee;border-radius:12px;background:#fff;box-shadow:0 3px 10px #00000004}
+laviraa-shared-cart .s-suggestion-image{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:8px;background:#f7f5f1}
+laviraa-shared-cart .s-suggestion-image img{width:100%;height:100%;object-fit:cover;border-radius:0}
+laviraa-shared-cart .s-suggestion-title{display:block;margin-top:7px;color:#211b1b;font-size:10px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+laviraa-shared-cart .s-suggestion-title:hover{color:#b72333}
+laviraa-shared-cart .s-suggestion-variant{display:block;margin-top:2px;color:#857575;font-size:8px;line-height:1.4}
+laviraa-shared-cart .s-suggestion-price{display:flex;align-items:baseline;gap:5px;margin-top:5px;font-size:11px;line-height:1.3}
+laviraa-shared-cart .s-suggestion-price strong{font-weight:600;color:#b72333}
+laviraa-shared-cart .s-suggestion-price s{font-size:9px;color:#8b7e7e}
+laviraa-shared-cart .s-suggestion-card form{margin:7px 0 0}
+laviraa-shared-cart .s-suggestion-add{display:flex;align-items:center;justify-content:center;width:100%;min-height:30px;padding:5px 8px;border:1px solid #b72333!important;border-radius:7px!important;background:#fff!important;color:#b72333!important;font-size:10px!important;font-weight:600!important;line-height:1.3!important}
+laviraa-shared-cart .s-suggestion-add:hover{background:#b72333!important;color:#fff!important}
+laviraa-shared-cart .s-suggestion-status{display:block;margin-top:3px;color:#b72333;font-size:8px;line-height:1.35}
+laviraa-shared-cart .s-suggestion-status:empty{display:none}
+laviraa-shared-cart .s-price-details{padding:14px 15px 12px;border:1px solid #eee5d3;border-radius:15px;background:linear-gradient(130deg,#fff,#fffdf7);box-shadow:0 5px 16px #8a5b1408}
+laviraa-shared-cart .s-price-details h3{margin:0 0 10px;font-size:14px;font-weight:600;line-height:1.4;color:#211b1b}
+laviraa-shared-cart .s-price-details dl{margin:0}
+laviraa-shared-cart .s-price-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:11px;line-height:1.5;color:#514747}
+laviraa-shared-cart .s-price-row dt,.laviraa-shared-cart .s-price-row dd{margin:0;min-width:0}
+laviraa-shared-cart .s-price-row dd{text-align:right;white-space:nowrap;color:#211b1b;font-weight:500}
+laviraa-shared-cart .s-price-row .s-price-saving{color:#b72333!important;font-weight:600}
+laviraa-shared-cart .s-price-row .s-price-coupon{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+laviraa-shared-cart .s-price-coupon button,.laviraa-shared-cart .s-price-fee-toggle{padding:0;border:0;background:none;color:#b72333!important;font-size:10px;font-weight:600;text-decoration:underline;text-underline-offset:3px;line-height:1.4}
+laviraa-shared-cart .s-price-coupon button:hover,.laviraa-shared-cart .s-price-fee-toggle:hover{color:#951b28!important}
+laviraa-shared-cart .s-price-selection{font-size:8px;color:#8b6b18;line-height:1.35}
+laviraa-shared-cart .s-price-fee-toggle{margin-left:5px;font-size:8px;text-decoration:none}
+laviraa-shared-cart .s-price-fee-info{margin:0 0 8px!important;color:#756969!important;font-size:9px!important;line-height:1.6!important}
+laviraa-shared-cart .s-price-total{margin-top:10px;padding-top:10px;border-top:1px solid #eee4d2;font-size:13px;font-weight:600;color:#211b1b}
+laviraa-shared-cart .s-price-total dd{font-size:15px;font-weight:700;color:#b72333}
+laviraa-shared-cart .s-price-savings{display:flex;align-items:center;gap:7px;margin:10px 0 0!important;padding:8px 10px;border:1px solid #f0dfa0;border-radius:9px;background:#fff5d5;color:#8a5310!important;font-size:10px!important;font-weight:500;line-height:1.5!important}
+laviraa-shared-cart .s-price-savings svg{width:15px;height:15px;flex:0 0 15px;color:#b72333}
+laviraa-shared-cart .s-price-note{margin:8px 0 0!important;color:#817474!important;font-size:9px!important;line-height:1.5!important}
+@media(max-width:767px){laviraa-shared-cart .s-suggestions{margin-top:14px;padding:11px 8px 8px}laviraa-shared-cart .s-suggestion-card{flex-basis:132px}laviraa-shared-cart .s-price-details{padding:12px}laviraa-shared-cart .s-price-row{font-size:10px}laviraa-shared-cart .s-price-total{font-size:12px}laviraa-shared-cart .s-price-total dd{font-size:14px}}
+@media(max-width:374px){laviraa-shared-cart .s-suggestion-card{flex-basis:124px}laviraa-shared-cart .s-price-details{padding:11px}}

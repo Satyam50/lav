@@ -1,0 +1,76 @@
+/* Laviraa PDP updates. Scoped to the supplied product section only. */
+.laviraa-pdp .lp-price-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin:0 0 12px}
+.laviraa-pdp .lp-price-row .lp-price{margin:0!important}
+.laviraa-pdp .lp-sale-badge{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:6px 9px;border-radius:8px;background:#b72333;color:#fff;font:600 10px/1.3 'Poppins',Arial,sans-serif;letter-spacing:.2px;box-shadow:0 3px 10px #b723331a}
+.laviraa-pdp .lp-sale-badge>span{display:inline-flex;align-items:center;gap:4px}
+.laviraa-pdp .lp-sale-badge>span::before{content:'';width:5px;height:5px;border-radius:50%;background:#ffc702}
+.laviraa-pdp .lp-sale-badge strong{font-weight:700}
+.laviraa-pdp .lp-sale-badge[hidden],.laviraa-pdp .lp-sale-data[hidden]{display:none!important}
+.laviraa-pdp .lp-accordion[data-lp-description][open]>.lp-answer{display:block!important}
+.laviraa-pdp .lp-accordion[data-lp-description]:not([open])>.lp-answer{display:none!important}
+.laviraa-pdp .lp-title-share-button svg{width:20px;height:20px;stroke-width:1.8}
+.laviraa-pdp .lp-delivery-disclaimer-trigger{appearance:none;-webkit-appearance:none;display:inline;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:#b7233370;text-underline-offset:3px;cursor:pointer}
+.laviraa-pdp .lp-delivery-disclaimer-trigger:hover{color:#b72333;text-decoration-color:#b72333}
+.laviraa-pdp .lp-delivery-disclaimer-trigger:focus-visible{outline:2px solid #b72333;outline-offset:3px}
+.laviraa-pdp .lp-disclaimer-dialog{position:fixed;inset:0;box-sizing:border-box;width:min(480px,calc(100% - 32px));max-width:none;max-height:85dvh;height:fit-content;margin:auto;padding:0;border:1px solid #fff;border-radius:22px;background:#fff;color:#211b1b;box-shadow:0 24px 80px #0003;overflow:auto;overscroll-behavior:contain;font:400 13px/1.7 'Poppins',Arial,sans-serif}
+.laviraa-pdp .lp-disclaimer-dialog:not([open]){display:none}
+.laviraa-pdp .lp-disclaimer-dialog[open]{display:block;animation:lp-disclaimer-pop .2s ease-out}
+.laviraa-pdp .lp-disclaimer-dialog::backdrop{background:#21141670;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.laviraa-pdp .lp-disclaimer-shell{padding:24px}
+.laviraa-pdp .lp-disclaimer-handle{display:none}
+.laviraa-pdp .lp-disclaimer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.laviraa-pdp .lp-disclaimer-kicker{margin:0 0 5px!important;color:#8a6c17;font-size:9px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase}
+.laviraa-pdp .lp-disclaimer-head h2{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.5px}
+.laviraa-pdp .lp-disclaimer-copy{color:#5f5353;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.laviraa-pdp .lp-disclaimer-copy :is(p,ul,ol){margin:0 0 12px}
+.laviraa-pdp .lp-disclaimer-copy :last-child{margin-bottom:0}
+.laviraa-pdp .lp-disclaimer-done{width:100%;margin-top:18px;min-height:44px}
+@keyframes lp-disclaimer-pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lp-disclaimer-sheet{from{transform:translateY(100%)}to{transform:translateY(0)}}
+/* Crisp, original-looking Shiprocket presentation; provider hooks remain untouched. */
+.laviraa-pdp .lp-buy-buttons .lp-shiprocket,.laviraa-pdp .lp-buy-buttons .lp-shiprocket *{filter:none!important;-webkit-filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
+.laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;height:56px;min-height:56px;padding:12px 10px 18px!important;overflow:hidden;border:1px solid #000!important;border-radius:8px!important;background:#000!important;background-image:none!important;color:#fff!important;box-shadow:none!important;opacity:1!important;transform:none!important;font:600 14px/1.2 'Poppins',Arial,sans-serif!important;letter-spacing:.1px!important;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now:hover{background:#111!important;border-color:#111!important}
+.laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now:active{background:#000!important;border-color:#000!important}
+.laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now::before,.laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now::after{content:none!important;display:none!important}
+.laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now>.sr-d-flex{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;gap:0}
+.laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now .full-width{display:flex;align-items:center;justify-content:center;gap:13px;min-width:0}
+.laviraa-pdp .lp-buy-buttons .lp-shiprocket .sr-button-text-container{flex:0 0 auto;white-space:nowrap;color:#fff!important;opacity:1!important}
+.laviraa-pdp .lp-buy-buttons .lp-shiprocket .sr-checkout-visible2{color:#fff!important;opacity:1!important}
+.laviraa-pdp .lp-checkout-payments{display:block!important;position:static!important;width:66px!important;height:28px!important;max-width:none!important;flex:0 0 66px;object-fit:contain;margin:0!important;padding:0!important;opacity:1!important;pointer-events:none}
+.laviraa-pdp .lp-checkout-powered{position:absolute!important;right:10px;bottom:3px;display:inline-flex!important;align-items:center;justify-content:flex-end;gap:3px;max-width:none!important;color:#fff!important;font:400 7px/1 Arial,sans-serif!important;letter-spacing:0!important;opacity:1!important;white-space:nowrap;pointer-events:none}
+.laviraa-pdp .lp-checkout-powered strong{font-size:9px;font-weight:700;color:#fff!important;letter-spacing:-.1px}
+.laviraa-pdp .lp-checkout-powered svg{width:11px;height:11px;flex:0 0 11px}
+.laviraa-pdp .lp-buy-buttons .lp-shiprocket .sr-brand-badge-container,.laviraa-pdp .lp-buy-buttons .lp-shiprocket .sr-discount-label{display:none!important}
+.laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now:disabled{opacity:.55!important;cursor:not-allowed}
+/* Separate sticky bar: hidden until the original Add to cart is above the viewport/header. */
+.laviraa-pdp .lp-mobile-sticky{display:none}
+.laviraa-pdp .lp-mobile-sticky[hidden]{display:none!important}
+.laviraa-pdp .lp-current-video .lv-product-video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#f7f7f7}
+.laviraa-pdp .lp-current-video .lv-product-video-frame>img,.laviraa-pdp .lp-current-video .lv-product-video-frame>iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0}
+@media(min-width:768px){.laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now{height:54px;min-height:54px;font-size:12px!important;padding:11px 6px 16px!important}.laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now .full-width{gap:8px}.laviraa-pdp .lp-checkout-payments{width:54px!important;height:23px!important;flex-basis:54px}.laviraa-pdp .lp-checkout-powered{right:6px;bottom:2px;font-size:6px!important}.laviraa-pdp .lp-checkout-powered strong{font-size:8px}.laviraa-pdp .lp-checkout-powered svg{width:10px;height:10px;flex-basis:10px}}
+@media(min-width:768px) and (max-width:1023px){.laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now{font-size:10px!important;padding-inline:3px!important}.laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now .full-width{gap:4px}.laviraa-pdp .lp-checkout-payments{width:43px!important;height:18px!important;flex-basis:43px}}
+@media(max-width:767px){
+ .laviraa-pdp .lp-buy-buttons{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .laviraa-pdp .lp-primary-actions{display:grid!important;grid-template-columns:120px minmax(0,1fr)!important;gap:10px!important;align-items:end!important;position:static!important;inset:auto!important;box-shadow:none!important;background:none!important;padding:0!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important}
+ .laviraa-pdp .lp-primary-actions .lp-quantity-block{margin:0!important;min-width:0}
+ .laviraa-pdp .lp-primary-actions .lp-quantity{width:100%;height:52px}
+ .laviraa-pdp .lp-primary-actions .lp-quantity button{width:34px;height:50px;flex-basis:34px}
+ .laviraa-pdp .lp-primary-actions .lp-quantity input{min-width:0;flex:1}
+ .laviraa-pdp .lp-primary-actions>.lp-button{width:100%;min-width:0;min-height:52px}
+ .laviraa-pdp .lp-buy-buttons>.lp-shiprocket{grid-column:1/-1!important;width:100%}
+ .laviraa-pdp .lp-buy-buttons .lp-shiprocket .lp-buy-now{height:58px;min-height:58px;font-size:15px!important;padding:13px 10px 18px!important}
+ .laviraa-pdp .lp-mobile-sticky:not([hidden]){position:fixed;z-index:60;right:0;bottom:0;left:0;display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:8px 14px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #eee;background:#fff;box-shadow:0 -5px 18px #00000012;animation:lp-sticky-in .2s ease-out}
+ .laviraa-pdp .lp-sticky-quantity{display:flex;align-items:center;min-width:0;height:46px;border:1px solid #e8e2e2;border-radius:10px;overflow:hidden;background:#fff}
+ .laviraa-pdp .lp-sticky-quantity button{flex:0 0 34px;width:34px;height:44px;padding:0;border:0;background:#fff;color:#b72333;font:500 18px/1 'Poppins',Arial,sans-serif;cursor:pointer}
+ .laviraa-pdp .lp-sticky-quantity button:hover{background:#fff5f6}
+ .laviraa-pdp .lp-sticky-quantity input{width:100%;min-width:0;flex:1;height:44px;padding:0;border:0;border-radius:0;background:#fff;color:#211b1b;text-align:center;font:500 13px/1 'Poppins',Arial,sans-serif;appearance:textfield;-moz-appearance:textfield}
+ .laviraa-pdp .lp-sticky-quantity input::-webkit-inner-spin-button,.laviraa-pdp .lp-sticky-quantity input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+ .laviraa-pdp .lp-mobile-sticky>.lp-button{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid #b72333;border-radius:10px;background:#b72333;color:#fff;font:600 13px/1.3 'Poppins',Arial,sans-serif;cursor:pointer}
+ .laviraa-pdp .lp-mobile-sticky>.lp-button:hover{background:#951b28;border-color:#951b28}
+ .laviraa-pdp .lp-mobile-sticky>.lp-button:disabled,.laviraa-pdp .lp-sticky-quantity button:disabled{opacity:.5;cursor:not-allowed}
+ .laviraa-pdp .lp-disclaimer-dialog{inset:auto 0 0;width:100%;max-width:none;max-height:90dvh;height:auto;margin:0;border:0;border-radius:22px 22px 0 0}.laviraa-pdp .lp-disclaimer-dialog[open]{animation:lp-disclaimer-sheet .28s cubic-bezier(.2,.8,.2,1)}.laviraa-pdp .lp-disclaimer-shell{padding:12px 18px calc(18px + env(safe-area-inset-bottom))}.laviraa-pdp .lp-disclaimer-handle{display:block;width:40px;height:4px;margin:0 auto 12px;border-radius:999px;background:#e4d9d9}.laviraa-pdp .lp-disclaimer-head h2{font-size:21px}
+}
+@media(max-width:374px){.laviraa-pdp .lp-primary-actions{grid-template-columns:108px minmax(0,1fr)!important;gap:8px!important}.laviraa-pdp .lp-primary-actions .lp-quantity button{width:30px;flex-basis:30px}.laviraa-pdp .lp-mobile-sticky:not([hidden]){grid-template-columns:108px minmax(0,1fr);gap:8px;padding-right:10px;padding-left:10px}.laviraa-pdp .lp-sticky-quantity button{width:30px;flex-basis:30px}}
+@keyframes lp-sticky-in{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.laviraa-pdp .lp-disclaimer-dialog[open],.laviraa-pdp .lp-mobile-sticky:not([hidden]){animation:none}}

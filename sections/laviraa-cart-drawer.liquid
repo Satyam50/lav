@@ -1,0 +1,1079 @@
+
+{{ 'laviraa-offers.css' | asset_url | stylesheet_tag }}
+{{ 'laviraa-cart-updates.css' | asset_url | stylesheet_tag }}
+<style>
+/* Poppins is embedded: no font asset or external font service is required. */
+#LVS-shared-cart-{{ section.id }}{display:block;--red:#b72333;--hover:#951b28;--deep:#791621;--yellow:#ffc702;font:400 16px/1.7 'Poppins',sans-serif;letter-spacing:normal;color:#000;padding:0}
+#LVS-shared-cart-{{ section.id }} *,#LVS-shared-cart-{{ section.id }} *::before,#LVS-shared-cart-{{ section.id }} *::after{box-sizing:border-box}
+#LVS-shared-cart-{{ section.id }} [hidden]{display:none!important}
+#LVS-shared-cart-{{ section.id }} :is(h1,h2,h3,h4,p){margin:0;font-family:'Poppins',sans-serif;color:inherit;letter-spacing:normal}
+#LVS-shared-cart-{{ section.id }} :is(h1,h2,h3,h4){font-weight:400;line-height:1.15}
+#LVS-shared-cart-{{ section.id }} :is(a,button,input,select,textarea,summary){font-family:'Poppins',sans-serif;letter-spacing:normal;line-height:inherit}
+#LVS-shared-cart-{{ section.id }} a{color:inherit;text-decoration:none}
+#LVS-shared-cart-{{ section.id }} button{border:0;background:transparent;color:var(--red);cursor:pointer;padding:0;font-size:inherit}
+#LVS-shared-cart-{{ section.id }} button:disabled{opacity:.5;cursor:not-allowed}
+#LVS-shared-cart-{{ section.id }} :is(button,a){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#LVS-shared-cart-{{ section.id }} :is(button,a,input,select,summary):focus-visible{outline:3px solid var(--red);outline-offset:4px}
+#LVS-shared-cart-{{ section.id }} img{display:block;max-width:100%;height:auto}
+#LVS-shared-cart-{{ section.id }} svg{width:21px;height:21px;flex-shrink:0;vertical-align:middle}
+#LVS-shared-cart-{{ section.id }} .s-wrap{width:calc(100% - 112px);max-width:1440px;margin-inline:auto}
+#LVS-shared-cart-{{ section.id }} .s-btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:52px;padding:15px 22px;border:1px solid var(--red);border-radius:13px;background:var(--red);color:#fff;font-size:13px;font-weight:700;line-height:1.4;transition:background .2s,transform .25s;cursor:pointer;text-align:center}
+#LVS-shared-cart-{{ section.id }} .s-btn:hover{background:var(--hover);border-color:var(--hover);color:#fff;transform:translateY(-2px)}
+#LVS-shared-cart-{{ section.id }} .s-btn:active,#LVS-shared-cart-{{ section.id }} .s-added{background:var(--deep)!important;border-color:var(--deep)!important;color:#fff!important}
+#LVS-shared-cart-{{ section.id }} .s-btn::before,#LVS-shared-cart-{{ section.id }} .s-btn::after{content:none!important}
+#LVS-shared-cart-{{ section.id }} .s-btn.s-outline{background:#fff;color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-btn.s-outline:hover{background:var(--hover);color:#fff}
+#LVS-shared-cart-{{ section.id }} .s-round{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex-shrink:0;border:1px solid #b7233326;border-radius:50%;color:var(--red);background:#ffffffd9}
+#LVS-shared-cart-{{ section.id }} .s-round:hover{background:var(--red);color:#fff}
+#LVS-shared-cart-{{ section.id }} .s-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#LVS-shared-cart-{{ section.id }} .s-link{display:inline-flex;align-items:center;gap:20px;border-bottom:1px solid currentColor;padding-bottom:6px;font-size:13px;font-weight:600}
+#LVS-shared-cart-{{ section.id }} .s-link:hover{color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-eye{display:block;font-size:10px;font-weight:700;letter-spacing:1.7px;line-height:1.6}
+#LVS-shared-cart-{{ section.id }} .s-modal{position:fixed;inset:0;width:min(640px,calc(100% - 32px));max-width:none;max-height:85dvh;margin:auto;padding:30px;border:0;border-radius:24px;background:#fff;color:#000;box-shadow:0 20px 60px #0003}
+#LVS-shared-cart-{{ section.id }} .s-modal::backdrop{background:#0005;backdrop-filter:blur(5px)}
+#LVS-shared-cart-{{ section.id }} .s-modal-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
+#LVS-shared-cart-{{ section.id }} .s-modal-head h2{font-size:28px;letter-spacing:-1px}
+#LVS-shared-cart-{{ section.id }} .s-modal input{min-width:0;width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:14px;color:#000;background:#fff}
+#LVS-shared-cart-{{ section.id }} .s-modal label{font-size:13px;display:block;margin-bottom:10px}
+#LVS-shared-cart-{{ section.id }} .s-modal form{margin:0}
+@media(max-width:1279px){#LVS-shared-cart-{{ section.id }} .s-wrap{width:calc(100% - 72px)}}
+@media(max-width:1023px){#LVS-shared-cart-{{ section.id }} .s-wrap{width:calc(100% - 52px)}}
+@media(max-width:767px){#LVS-shared-cart-{{ section.id }}{padding:0}#LVS-shared-cart-{{ section.id }} .s-wrap{width:calc(100% - 36px)}#LVS-shared-cart-{{ section.id }} .s-modal{padding:22px}#LVS-shared-cart-{{ section.id }} .s-modal-head h2{font-size:23px}}
+@media(max-width:374px){#LVS-shared-cart-{{ section.id }} .s-wrap{width:calc(100% - 28px)}}
+@media(prefers-reduced-motion:reduce){#LVS-shared-cart-{{ section.id }} .s-btn{transition:none}}
+
+#LVS-shared-cart-{{ section.id }} .s-cart{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden;color:#000}
+#LVS-shared-cart-{{ section.id }} .s-cart:not([open]){display:none}
+#LVS-shared-cart-{{ section.id }} .s-cart[open]{display:flex;justify-content:flex-end}
+#LVS-shared-cart-{{ section.id }} .s-cart::backdrop{background:#0005;backdrop-filter:blur(5px)}
+#LVS-shared-cart-{{ section.id }} .s-cart-panel{width:min(480px,100%);height:100%;overflow:auto;background:#fff;padding:28px;display:flex;flex-direction:column;box-shadow:-10px 0 50px #0001;animation:lvs-cart-in .3s ease}
+#LVS-shared-cart-{{ section.id }} .s-cart-panel .s-modal-head{margin-bottom:10px}
+#LVS-shared-cart-{{ section.id }} .s-cart-panel h2{font-size:25px}
+#LVS-shared-cart-{{ section.id }} .s-cart-panel h2 span{font-size:15px;color:#666}
+#LVS-shared-cart-{{ section.id }} .s-cart-status{font-size:12px;color:var(--red);min-height:20px;margin-bottom:8px}
+#LVS-shared-cart-{{ section.id }} .s-cart-recovery{font-size:11px;color:var(--red);text-decoration:underline;align-self:flex-start;margin-bottom:12px}
+#LVS-shared-cart-{{ section.id }} .s-cart-empty{text-align:center;margin:auto 0;padding:60px 10px}
+#LVS-shared-cart-{{ section.id }} .s-cart-empty>svg{width:48px;height:48px;color:var(--red);margin-bottom:24px}
+#LVS-shared-cart-{{ section.id }} .s-cart-empty h3{font-size:27px;margin-bottom:15px}
+#LVS-shared-cart-{{ section.id }} .s-cart-empty p{font-size:14px;color:#666;margin-bottom:24px}
+#LVS-shared-cart-{{ section.id }} .s-cart-lines{flex:1}
+#LVS-shared-cart-{{ section.id }} .s-cart-line{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid #eee}
+#LVS-shared-cart-{{ section.id }} .s-cart-line>a>img{width:86px;height:105px;object-fit:cover;border-radius:12px}
+#LVS-shared-cart-{{ section.id }} .s-cart-line h3{font-size:15px;font-weight:600;line-height:1.5;margin-bottom:6px}
+#LVS-shared-cart-{{ section.id }} .s-cart-line p{font-size:11px;color:#666;overflow-wrap:anywhere}
+#LVS-shared-cart-{{ section.id }} .s-cart-price{font-size:14px;display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#LVS-shared-cart-{{ section.id }} .s-cart-price s{font-size:12px;color:#666}
+#LVS-shared-cart-{{ section.id }} .s-cart-quantity{display:flex;gap:10px;align-items:center;font-size:13px}
+#LVS-shared-cart-{{ section.id }} .s-cart-quantity button{min-width:32px;min-height:36px;border:1px solid #eee;border-radius:7px;color:var(--red);font-size:13px}
+#LVS-shared-cart-{{ section.id }} .s-cart-quantity button:hover{background:var(--red);color:#fff}
+#LVS-shared-cart-{{ section.id }} .s-cart-quantity .s-remove{margin-left:auto;font-size:11px;border:0}
+#LVS-shared-cart-{{ section.id }} .s-cart-summary{padding-top:24px}
+#LVS-shared-cart-{{ section.id }} .s-cart-total{display:flex;justify-content:space-between;gap:12px;font-size:16px;margin-bottom:12px}
+#LVS-shared-cart-{{ section.id }} .s-cart-summary p{font-size:11px;color:#666;margin-bottom:20px}
+#LVS-shared-cart-{{ section.id }} .s-cart-summary .s-btn{width:100%}
+#LVS-shared-cart-{{ section.id }} .s-cart-summary .s-link{display:table;margin:15px auto 0;font-size:12px}
+#LVS-shared-cart-{{ section.id }} .s-discount{color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-delight{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}
+#LVS-shared-cart-{{ section.id }} .s-heart{position:absolute;display:block;color:var(--red);pointer-events:none}
+#LVS-shared-cart-{{ section.id }} .s-heart svg{display:block;width:100%;height:100%;fill:currentColor;stroke:currentColor}
+#LVS-shared-cart-{{ section.id }} .s-love-note{position:absolute;background:#fff;color:var(--red);border:1px solid #b7233320;padding:12px 18px;border-radius:30px;box-shadow:0 8px 30px #0001;font:600 12px/1.5 'Poppins',sans-serif;text-align:center}
+@keyframes lvs-cart-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@media(max-width:767px){#LVS-shared-cart-{{ section.id }} .s-cart-panel{padding:20px}#LVS-shared-cart-{{ section.id }} .s-cart-line{grid-template-columns:74px minmax(0,1fr);gap:12px}#LVS-shared-cart-{{ section.id }} .s-cart-line>a>img{width:74px;height:92px}}
+@media(max-width:374px){#LVS-shared-cart-{{ section.id }} .s-cart-quantity{gap:7px}#LVS-shared-cart-{{ section.id }} .s-cart-line h3{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#LVS-shared-cart-{{ section.id }} .s-cart-panel{animation:none}}
+/* DRAWER DESIGN — edit here in laviraa-cart-drawer.liquid only. */
+#LVS-shared-cart-{{ section.id }}{display:block;padding:0;--glass-white:rgba(255,255,255,.82)}
+#LVS-shared-cart-{{ section.id }} .s-cart{padding:18px;isolation:isolate}
+#LVS-shared-cart-{{ section.id }} .s-cart::backdrop{background:rgba(24,18,18,.28);backdrop-filter:blur(12px) saturate(.8);-webkit-backdrop-filter:blur(12px) saturate(.8)}
+#LVS-shared-cart-{{ section.id }} .s-cart-panel{position:relative;width:min(510px,100%);height:100%;min-height:0;padding:28px;border-radius:28px;border:1px solid #fffffff2;background:linear-gradient(135deg,#fffffff2 0%,#ffffffc9 52%,#ffffffeb 100%);backdrop-filter:blur(34px) saturate(1.35);-webkit-backdrop-filter:blur(34px) saturate(1.35);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 5px #ffffff28,0 24px 90px #00000026;overflow:hidden;animation:lvc-glass-in .38s cubic-bezier(.2,.8,.2,1)}
+#LVS-shared-cart-{{ section.id }} .s-cart-panel::before{content:'';position:absolute;top:0;left:32px;right:32px;height:2px;background:linear-gradient(90deg,transparent,#ffc702,transparent);pointer-events:none}
+#LVS-shared-cart-{{ section.id }} .s-cart-panel .s-modal-head{flex-shrink:0;gap:16px;margin:0 0 8px;padding-bottom:18px;border-bottom:1px solid #0000000c}
+#LVS-shared-cart-{{ section.id }} .s-cart-kicker{display:block;margin-bottom:8px;font-size:10px;font-weight:600;letter-spacing:2.4px;color:#6a6262}
+#LVS-shared-cart-{{ section.id }} .s-cart-panel h2{font-size:28px;letter-spacing:-1.1px;line-height:1.25}
+#LVS-shared-cart-{{ section.id }} .s-cart-panel h2 span{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 7px;margin-left:5px;border:1px solid #fff;border-radius:50%;background:#ffffffa6;font-size:12px;letter-spacing:0;vertical-align:middle;color:#000}
+#LVS-shared-cart-{{ section.id }} .s-cart-panel .s-round{width:44px;height:44px;background:linear-gradient(145deg,#fff,#ffffff70);border:1px solid #fff;box-shadow:0 4px 18px #00000006,inset 0 1px 0 #fff;transition:background .2s,color .2s}
+#LVS-shared-cart-{{ section.id }} .s-cart-panel .s-round:hover{background:var(--red);border-color:var(--red);color:#fff}
+#LVS-shared-cart-{{ section.id }} .s-cart-status{flex-shrink:0;font-size:11px;line-height:1.6;min-height:18px;margin:0 0 4px}
+#LVS-shared-cart-{{ section.id }} .s-cart-recovery{flex-shrink:0;font-size:10px;letter-spacing:.2px;margin:0 0 12px;text-underline-offset:4px}
+#LVS-shared-cart-{{ section.id }} .s-cart-lines{min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 5px 12px 1px;scrollbar-width:thin;scrollbar-color:#b7233340 transparent}
+#LVS-shared-cart-{{ section.id }} .s-cart-line{grid-template-columns:86px minmax(0,1fr);gap:16px;padding:16px;margin:0 0 12px;border:1px solid #fffffff5;border-radius:20px;background:linear-gradient(130deg,#ffffffd9,#ffffff59);box-shadow:0 5px 18px #00000003,inset 0 1px 0 #fff}
+#LVS-shared-cart-{{ section.id }} .s-cart-line:last-child{margin-bottom:0}
+#LVS-shared-cart-{{ section.id }} .s-cart-line>a{align-self:start;border:1px solid #fff;border-radius:13px;overflow:hidden;background:#fff}
+#LVS-shared-cart-{{ section.id }} .s-cart-line>a>img{width:86px;height:108px;object-fit:cover;border-radius:0}
+#LVS-shared-cart-{{ section.id }} .s-cart-line h3{font-size:14px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}
+#LVS-shared-cart-{{ section.id }} .s-cart-line h3 a:hover{color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-cart-line p{font-size:10px;line-height:1.7;color:#625c5c}
+#LVS-shared-cart-{{ section.id }} .s-cart-price{font-size:13px;gap:7px;margin:9px 0 10px;align-items:baseline}
+#LVS-shared-cart-{{ section.id }} .s-cart-price strong{font-weight:600}
+#LVS-shared-cart-{{ section.id }} .s-cart-price s{font-size:10px}
+#LVS-shared-cart-{{ section.id }} .s-cart-quantity{gap:6px;font-size:12px;flex-wrap:wrap}
+#LVS-shared-cart-{{ section.id }} .s-cart-quantity button{min-width:44px;min-height:44px;border-radius:11px;border:1px solid #b7233312;background:#ffffff8c;transition:background .2s,color .2s}
+#LVS-shared-cart-{{ section.id }} .s-cart-quantity>span{min-width:18px;text-align:center}
+#LVS-shared-cart-{{ section.id }} .s-cart-quantity button:hover{background:var(--red);color:#fff}
+#LVS-shared-cart-{{ section.id }} .s-cart-quantity .s-remove{margin-left:auto;padding:0 5px;font-size:10px;text-decoration:underline;text-underline-offset:3px;background:transparent;border:0}
+#LVS-shared-cart-{{ section.id }} .s-cart-quantity .s-remove:hover{color:var(--red);background:#b723330c}
+#LVS-shared-cart-{{ section.id }} .s-cart-summary{flex-shrink:0;margin-top:12px;padding:20px 0 0;border-top:1px solid #0000000c;background:transparent}
+#LVS-shared-cart-{{ section.id }} .s-cart-total{align-items:baseline;font-size:16px;margin-bottom:10px}
+#LVS-shared-cart-{{ section.id }} .s-cart-total strong{font-weight:500}
+#LVS-shared-cart-{{ section.id }} .s-cart-total strong:last-child{font-size:20px;font-weight:600;letter-spacing:-.6px}
+#LVS-shared-cart-{{ section.id }} .s-cart-summary p{font-size:10px;line-height:1.7;margin-bottom:16px;color:#625c5c}
+#LVS-shared-cart-{{ section.id }} .s-cart-summary form{margin:0}
+#LVS-shared-cart-{{ section.id }} .s-cart-summary .s-btn,#LVS-shared-cart-{{ section.id }} .s-cart-empty .s-btn{min-height:56px;border:1px solid #ffffff70;border-radius:15px;background:linear-gradient(125deg,#c03a49,#b72333 55%,#951b28);box-shadow:inset 0 1px 0 #ffffff50,0 8px 20px #b723331c;font-size:13px;font-weight:600;letter-spacing:.2px}
+#LVS-shared-cart-{{ section.id }} .s-cart-summary .s-btn:hover,#LVS-shared-cart-{{ section.id }} .s-cart-empty .s-btn:hover{background:linear-gradient(125deg,#b72333,#791621);transform:translateY(-1px)}
+#LVS-shared-cart-{{ section.id }} .s-cart-summary .s-link{font-size:10px;margin:12px auto 0;padding-bottom:3px;color:#625c5c}
+#LVS-shared-cart-{{ section.id }} .s-cart-summary .s-link:hover{color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-cart-empty{overflow:auto;padding:40px 10px}
+#LVS-shared-cart-{{ section.id }} .s-cart-empty>svg{width:68px;height:68px;padding:16px;border:1px solid #fff;border-radius:22px;background:#ffffff90;box-shadow:0 8px 30px #00000005}
+#LVS-shared-cart-{{ section.id }} .s-cart-empty h3{font-size:28px;letter-spacing:-1px}
+#LVS-shared-cart-{{ section.id }} .s-cart-empty p{font-size:12px;max-width:290px;margin:0 auto 24px}
+#LVS-shared-cart-{{ section.id }} .s-love-note{background:#ffffffe6;backdrop-filter:blur(14px);border-color:#fff;box-shadow:0 12px 36px #00000012}
+@keyframes lvc-glass-in{from{opacity:0;transform:translateX(45px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:767px){#LVS-shared-cart-{{ section.id }} .s-cart{padding:10px}#LVS-shared-cart-{{ section.id }} .s-cart-panel{padding:20px 16px;border-radius:24px}#LVS-shared-cart-{{ section.id }} .s-cart-panel h2{font-size:24px}#LVS-shared-cart-{{ section.id }} .s-cart-line{padding:12px;grid-template-columns:70px minmax(0,1fr);gap:12px}#LVS-shared-cart-{{ section.id }} .s-cart-line>a>img{width:70px;height:92px}#LVS-shared-cart-{{ section.id }} .s-cart-line h3{font-size:12px}#LVS-shared-cart-{{ section.id }} .s-cart-quantity{gap:4px}#LVS-shared-cart-{{ section.id }} .s-cart-quantity .s-remove{margin-left:0}#LVS-shared-cart-{{ section.id }} .s-love-note{display:none!important}#LVS-shared-cart-{{ section.id }} .s-cart-summary{padding-top:16px}#LVS-shared-cart-{{ section.id }} .s-cart-summary .s-btn{min-height:52px}}
+@media(max-height:600px){#LVS-shared-cart-{{ section.id }} .s-cart-panel{overflow:auto}#LVS-shared-cart-{{ section.id }} .s-cart-lines{overflow:visible;flex:none}#LVS-shared-cart-{{ section.id }} .s-cart-summary{flex:none}}
+@media(prefers-reduced-motion:reduce){#LVS-shared-cart-{{ section.id }} .s-cart-panel{animation:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#LVS-shared-cart-{{ section.id }} .s-cart-panel{background:#f9f9f9}}
+
+
+/* Compact glass delivery card and SVG assurances. */
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery{flex-shrink:0;padding:11px 15px 15px;border:1px solid #fff;border-radius:18px;background:radial-gradient(ellipse at 100% 0%,#ffc70218,transparent 65%),linear-gradient(135deg,#fffffff0,#ffffff65);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:0 8px 24px #00000006,inset 0 1px 0 #fff,inset 0 -1px 2px #00000004}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-head>span{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:500;line-height:1.5}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-head>span>svg{width:20px;height:20px;color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-head .s-round{width:36px;height:36px;min-width:36px;min-height:36px;box-shadow:0 2px 8px #00000003}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-head .s-round svg{width:17px;height:17px}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-track{display:grid;grid-template-columns:1fr 30px 1.4fr;align-items:center;gap:14px}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-label{display:block;font-size:9px;font-weight:400;color:#686868;line-height:1.6;margin-bottom:3px}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-track time,#LVS-shared-cart-{{ section.id }} .s-cart-delivery-range{font-size:13px;font-weight:600;line-height:1.5;letter-spacing:-.15px;color:#000}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-line{height:1px;background:#d5d5d5;position:relative}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-line::before,#LVS-shared-cart-{{ section.id }} .s-cart-delivery-line::after{content:'';position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-line::before{left:0}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-line::after{right:0;background:var(--yellow)}
+#LVS-shared-cart-{{ section.id }} .s-cart-trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;flex-shrink:0;list-style:none;padding:14px 0 12px;margin:0 0 9px;border-bottom:1px solid #00000008}
+#LVS-shared-cart-{{ section.id }} .s-cart-trust li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 3px;color:#4a4a4a;font-size:9px;line-height:1.5;letter-spacing:0}
+#LVS-shared-cart-{{ section.id }} .s-cart-trust li+li{border-left:1px solid #00000007}
+#LVS-shared-cart-{{ section.id }} .s-cart-trust svg{display:block;width:22px;height:22px;color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-cart-status:empty{display:none}
+#LVS-shared-cart-{{ section.id }} .s-love-note{display:none!important}
+@media(max-width:374px){#LVS-shared-cart-{{ section.id }} .s-cart-delivery{padding-inline:12px}#LVS-shared-cart-{{ section.id }} .s-cart-delivery-track{grid-template-columns:1fr 16px 1.4fr;gap:9px}#LVS-shared-cart-{{ section.id }} .s-cart-delivery-track time,#LVS-shared-cart-{{ section.id }} .s-cart-delivery-range{font-size:12px}#LVS-shared-cart-{{ section.id }} .s-cart-trust li{font-size:8px;padding-inline:1px}}
+@media(max-height:740px){#LVS-shared-cart-{{ section.id }} .s-cart-panel{overflow:auto}#LVS-shared-cart-{{ section.id }} .s-cart-lines{flex:none;overflow:visible}#LVS-shared-cart-{{ section.id }} .s-cart-summary{flex:none}}
+
+
+/* Only checkout lettering changes; the app keeps its background, logos and behavior. */
+#LVS-shared-cart-{{ section.id }} .s-cart-summary [data-lvs-checkout],
+#LVS-shared-cart-{{ section.id }} .s-cart-summary [data-lvs-checkout] :is(span,strong,b,em),
+#LVS-shared-cart-{{ section.id }} .s-cart-summary a[data-lvs-checkout]{color:#fff!important}
+/* A quiet connector, aligned with the dates rather than their labels. */
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-line{align-self:end;height:1px;margin-bottom:9px;background:#d5d5d5}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-line::before,
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-line::after{content:none;display:none}
+
+
+/* Same two-step timeline as the hamburger sidebar: order dot to delivery dot. */
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-track{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;align-items:start;margin-top:13px}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-track>div{position:relative;min-width:0;padding-top:16px}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-track>div::before{content:'';position:absolute;top:0;left:0;width:7px;height:7px;border-radius:50%;background:var(--red);z-index:1}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-track>div:first-child::after{content:'';position:absolute;top:3px;left:7px;width:calc(100% + 11px);height:1px;background:#d5d5d5}
+#LVS-shared-cart-{{ section.id }} .s-cart-delivery-track>div:last-child::before{background:var(--yellow)}
+
+
+/* Estimated coupon total only: the existing checkout provider is unchanged. */
+#LVS-shared-cart-{{ section.id }} .s-cart-summary{padding-top:0;border-top:0;margin-top:12px}
+#LVS-shared-cart-{{ section.id }} .s-checkout-offer{position:relative;isolation:isolate;padding:15px 16px 12px;margin-bottom:12px;border:1px solid #fff;border-radius:18px;background:radial-gradient(ellipse at 100% 0%,#ffc7021a,transparent 65%),linear-gradient(135deg,#fffffff0,#ffffff78);-webkit-backdrop-filter:blur(20px) saturate(125%);backdrop-filter:blur(20px) saturate(125%);box-shadow:0 8px 22px #00000006,inset 0 1px 0 #fff,inset 0 -2px 3px #00000004}
+#LVS-shared-cart-{{ section.id }} .s-offer-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#LVS-shared-cart-{{ section.id }} .s-offer-eyebrow{font-size:9px;font-weight:500;line-height:1.6;color:#626262}
+#LVS-shared-cart-{{ section.id }} .s-offer-badge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:4px 7px;border-radius:6px;border:1px solid #fff;background:#ffffffb3;box-shadow:0 2px 6px #00000004;font-size:9px;font-weight:600;letter-spacing:.3px;line-height:1.4;color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-offer-prices{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 11px;margin:5px 0 3px;line-height:1.35}
+#LVS-shared-cart-{{ section.id }} .s-offer-prices s{font-size:12px;font-weight:400;color:#777;text-decoration-thickness:1px}
+#LVS-shared-cart-{{ section.id }} .s-offer-prices strong{font-size:26px;font-weight:600;letter-spacing:-.8px;color:var(--red);overflow-wrap:anywhere;max-width:100%}
+#LVS-shared-cart-{{ section.id }} .s-checkout-offer .s-offer-message{margin:0;font-size:10px;color:#333;line-height:1.6}
+#LVS-shared-cart-{{ section.id }} .s-offer-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-top:11px;padding-top:9px;border-top:1px solid #00000007;font-size:10px;line-height:1.5}
+#LVS-shared-cart-{{ section.id }} .s-offer-code{display:inline-flex;align-items:center;gap:6px;font-weight:500;letter-spacing:.6px;color:#000}
+#LVS-shared-cart-{{ section.id }} .s-offer-code svg{width:15px;height:15px;color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-offer-saving{color:var(--red);font-size:10px;font-weight:500}
+#LVS-shared-cart-{{ section.id }} .s-checkout-offer .s-offer-action{margin:7px 0 0;font-size:9px;line-height:1.5;color:#696969}
+#LVS-shared-cart-{{ section.id }} .s-cart-summary .s-offer-disclaimer{font-size:9px;line-height:1.6;margin:0 0 11px;color:#6a6a6a}
+@media(max-width:374px){#LVS-shared-cart-{{ section.id }} .s-checkout-offer{padding:12px}#LVS-shared-cart-{{ section.id }} .s-offer-prices strong{font-size:23px}#LVS-shared-cart-{{ section.id }} .s-offer-eyebrow{font-size:8px}}
+@media(max-height:820px){#LVS-shared-cart-{{ section.id }} .s-cart-panel{overflow:auto}#LVS-shared-cart-{{ section.id }} .s-cart-lines{flex:none;overflow:visible}#LVS-shared-cart-{{ section.id }} .s-cart-summary{flex:none}}
+
+
+/* Delivery card removed; retain the original close control. */
+#LVS-shared-cart-{{ section.id }} .s-cart-close-row{display:flex;justify-content:flex-end;flex-shrink:0;margin:0 0 4px}
+
+/* Premium cart rewards meter and real-product add-on. Scoped to this drawer only. */
+#LVS-shared-cart-{{ section.id }} .s-tier-card{position:relative;isolation:isolate;flex-shrink:0;margin:0 0 12px;padding:16px 16px 12px;border:1px solid #ffffffed;border-radius:20px;outline:1px solid #eee5c9;background:radial-gradient(ellipse at 100% 0%,#ffc70227,transparent 62%),radial-gradient(ellipse at 0% 100%,#ffc70212,transparent 64%),linear-gradient(135deg,#fffdf5ed,#ffffffc7 56%,#f8f7f2e8);-webkit-backdrop-filter:blur(24px) saturate(135%);backdrop-filter:blur(24px) saturate(135%);box-shadow:0 9px 28px #54441608,inset 0 1px 0 #fff,inset 0 -1px 2px #b6a56d0b}
+#LVS-shared-cart-{{ section.id }} .s-tier-head{display:flex;flex-direction:column;gap:4px;min-width:0}
+#LVS-shared-cart-{{ section.id }} .s-tier-eyebrow{font-size:8px;font-weight:600;letter-spacing:1.8px;line-height:1.5;color:#796b48}
+#LVS-shared-cart-{{ section.id }} .s-tier-message{font-size:11px;font-weight:400;line-height:1.6;color:#474239}
+#LVS-shared-cart-{{ section.id }} .s-tier-message strong{font-weight:600;color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-tier-track{position:relative;height:7px;margin:15px 7px 13px;border-radius:999px;background:#e9e6dd;box-shadow:inset 0 1px 2px #0000000a;overflow:visible}
+#LVS-shared-cart-{{ section.id }} .s-tier-fill{position:absolute;inset:0 auto 0 0;display:block;max-width:100%;border-radius:inherit;background:linear-gradient(90deg,#ffc702 0%,#e5a819 48%,#b72333 100%);box-shadow:0 2px 8px #b7233320;transition:width .55s cubic-bezier(.2,.7,.25,1)}
+#LVS-shared-cart-{{ section.id }} .s-tier-marker{position:absolute;top:50%;z-index:1;width:13px;height:13px;border:2px solid #fff;border-radius:50%;background:#d5d0c5;box-shadow:0 0 0 1px #d5d0c5,0 2px 5px #00000012;transform:translate(-50%,-50%);transition:background .2s,box-shadow .2s}
+#LVS-shared-cart-{{ section.id }} .s-tier-marker.is-unlocked{background:var(--red);box-shadow:0 0 0 1px var(--red),0 2px 8px #b7233330}
+#LVS-shared-cart-{{ section.id }} .s-tier-milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+#LVS-shared-cart-{{ section.id }} .s-tier-step{display:grid;grid-template-columns:19px minmax(0,1fr);grid-template-rows:auto auto;column-gap:5px;align-items:center;min-width:0;min-height:43px;padding:6px 6px;border:1px solid #e7e3da;border-radius:11px;background:#ffffff78;transition:border-color .2s,background .2s,box-shadow .2s}
+#LVS-shared-cart-{{ section.id }} .s-tier-step-icon{grid-row:1/3;display:grid;place-items:center;width:19px;height:19px;color:#928a78}
+#LVS-shared-cart-{{ section.id }} .s-tier-step-icon svg{width:17px;height:17px}
+#LVS-shared-cart-{{ section.id }} .s-tier-step-name{display:block;min-width:0;font-size:8px;font-weight:500;line-height:1.35;color:#625d52;overflow-wrap:anywhere}
+#LVS-shared-cart-{{ section.id }} .s-tier-step>strong{display:block;font-size:9px;font-weight:600;line-height:1.35;color:#333;white-space:nowrap}
+#LVS-shared-cart-{{ section.id }} .s-tier-step.is-next{border-color:#d6ad49;background:linear-gradient(135deg,#fff9e6,#ffffffcb);box-shadow:0 2px 8px #ffc70212}
+#LVS-shared-cart-{{ section.id }} .s-tier-step.is-next .s-tier-step-icon,#LVS-shared-cart-{{ section.id }} .s-tier-step.is-next .s-tier-step-name{color:#8d6510}
+#LVS-shared-cart-{{ section.id }} .s-tier-step.is-unlocked{border-color:#b723332c;background:linear-gradient(135deg,#fff,#fff9e8);box-shadow:inset 0 1px 0 #fff}
+#LVS-shared-cart-{{ section.id }} .s-tier-step.is-unlocked .s-tier-step-icon{color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-tier-step.is-unlocked .s-tier-step-name{color:#37302d}
+#LVS-shared-cart-{{ section.id }} .s-tier-step.is-unlocked>strong{color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-tier-footnote{margin:8px 0 0!important;font-size:8px!important;line-height:1.5!important;color:#817a6a!important;text-align:right}
+#LVS-shared-cart-{{ section.id }} .s-tier-suggestion{flex-shrink:0;margin:8px 0 2px;padding:9px;border:1px solid #fff;border-radius:16px;background:radial-gradient(ellipse at 100% 0%,#ffc70217,transparent 65%),linear-gradient(135deg,#ffffffdf,#ffffff76);box-shadow:0 5px 18px #00000004,inset 0 1px 0 #fff}
+#LVS-shared-cart-{{ section.id }} .s-tier-suggestion-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+#LVS-shared-cart-{{ section.id }} .s-tier-suggestion-head>div{min-width:0}
+#LVS-shared-cart-{{ section.id }} .s-tier-suggestion-kicker{display:block;margin:0 0 3px;font-size:8px;font-weight:600;letter-spacing:1.3px;line-height:1.4;color:#877344}
+#LVS-shared-cart-{{ section.id }} .s-tier-suggestion-head p{font-size:10px;font-weight:500;line-height:1.5;color:#34302a;overflow-wrap:anywhere}
+#LVS-shared-cart-{{ section.id }} .s-tier-to-go{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:5px 8px;border:1px solid #fff;border-radius:999px;background:#ffffffc9;box-shadow:0 2px 7px #00000005;font-size:9px;font-weight:600;line-height:1.3;color:var(--red);white-space:nowrap}
+#LVS-shared-cart-{{ section.id }} .s-tier-product{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:9px;min-width:0;padding:7px;border:1px solid #ffffffed;border-radius:13px;background:#ffffffa6;box-shadow:0 3px 12px #00000004}
+#LVS-shared-cart-{{ section.id }} .s-tier-product-image{display:block;width:56px;height:66px;overflow:hidden;border:1px solid #fff;border-radius:9px;background:#f6f5f1}
+#LVS-shared-cart-{{ section.id }} .s-tier-product-image img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+#LVS-shared-cart-{{ section.id }} .s-tier-product-info{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#LVS-shared-cart-{{ section.id }} .s-tier-product-title{display:block;max-width:100%;font-size:9px;font-weight:500;line-height:1.4;color:#171513;overflow-wrap:anywhere}
+#LVS-shared-cart-{{ section.id }} .s-tier-product-title:hover{color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-tier-product-variant{display:block;max-width:100%;margin-top:2px;font-size:8px;line-height:1.4;color:#777;overflow-wrap:anywhere}
+#LVS-shared-cart-{{ section.id }} .s-tier-product-price{display:block;margin-top:3px;font-size:10px;font-weight:600;line-height:1.4;color:#000}
+#LVS-shared-cart-{{ section.id }} .s-tier-product-note{display:block;margin-top:1px;font-size:7.5px;line-height:1.4;color:#766b50;overflow-wrap:anywhere}
+#LVS-shared-cart-{{ section.id }} .s-tier-product form{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;margin:4px 0 0}
+#LVS-shared-cart-{{ section.id }} .s-tier-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:28px;padding:4px 9px!important;border:1px solid #b7233320!important;border-radius:9px!important;background:linear-gradient(135deg,#b72333,#951b28)!important;color:#fff!important;box-shadow:0 3px 9px #b723331c;font-size:8px!important;font-weight:600!important;line-height:1.35!important;transition:transform .2s,box-shadow .2s,background .2s}
+#LVS-shared-cart-{{ section.id }} .s-tier-add:hover{background:#951b28!important;box-shadow:0 5px 12px #b7233326;transform:translateY(-1px)}
+#LVS-shared-cart-{{ section.id }} .s-tier-add:active{transform:translateY(0)}
+#LVS-shared-cart-{{ section.id }} .s-tier-add svg{width:13px;height:13px;color:#fff}
+#LVS-shared-cart-{{ section.id }} .s-tier-add-status{display:block;min-width:0;font-size:8px;line-height:1.4;color:var(--red);overflow-wrap:anywhere}
+#LVS-shared-cart-{{ section.id }} .s-tier-no-product{padding:12px;border:1px solid #eee;border-radius:12px;background:#ffffffa6}
+#LVS-shared-cart-{{ section.id }} .s-tier-no-product p{font-size:9px;color:#666;line-height:1.6}
+#LVS-shared-cart-{{ section.id }} .s-tier-no-product a{display:inline-block;margin-top:7px;font-size:9px;font-weight:600;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+#LVS-shared-cart-{{ section.id }} .s-tier-add:focus-visible,#LVS-shared-cart-{{ section.id }} .s-tier-product-title:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:767px){
+ #LVS-shared-cart-{{ section.id }} .s-tier-card{padding:14px 12px 10px;border-radius:18px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-message{font-size:10px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-milestones{gap:4px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step{grid-template-columns:16px minmax(0,1fr);column-gap:4px;padding:5px 4px;min-height:41px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step-icon{width:16px;height:16px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step-icon svg{width:15px;height:15px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step-name{font-size:7.5px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step>strong{font-size:8px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-suggestion{padding:8px}
+}
+@media(max-width:374px){
+ #LVS-shared-cart-{{ section.id }} .s-tier-step{grid-template-columns:14px minmax(0,1fr);padding-inline:3px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step-icon{width:14px;height:14px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step-icon svg{width:14px;height:14px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step-name{font-size:7px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step>strong{font-size:7.5px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-product{grid-template-columns:52px minmax(0,1fr);gap:7px;padding:6px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-product-image{width:52px;height:62px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-add{min-height:30px;padding-inline:9px!important}
+}
+@media(prefers-reduced-motion:reduce){#LVS-shared-cart-{{ section.id }} .s-tier-fill,#LVS-shared-cart-{{ section.id }} .s-tier-marker,#LVS-shared-cart-{{ section.id }} .s-tier-add{transition:none}}
+
+
+/* Reward progress polish: clear unlocked states, SVG milestones, premium timeline. */
+#LVS-shared-cart-{{ section.id }} .s-tier-card{padding:16px 15px 12px;border:1px solid #f0e5c3;outline:0;border-radius:20px;background:radial-gradient(ellipse at 100% 0%,#ffc70224,transparent 64%),linear-gradient(135deg,#fffefa,#ffffffd9 65%,#faf7ed);box-shadow:0 8px 24px #4b3b130a,inset 0 1px 0 #fff}
+#LVS-shared-cart-{{ section.id }} .s-tier-head{gap:8px}
+#LVS-shared-cart-{{ section.id }} .s-tier-eyebrow{display:flex;align-items:center;gap:7px;color:#786438;font-size:9px;font-weight:600;letter-spacing:1.6px}
+#LVS-shared-cart-{{ section.id }} .s-tier-eyebrow svg{width:16px;height:16px;color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-tier-message{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.55;color:#28231c}
+#LVS-shared-cart-{{ section.id }} .s-tier-message>span:last-child{min-width:0}
+#LVS-shared-cart-{{ section.id }} .s-tier-message strong{color:#171310;font-weight:600}
+#LVS-shared-cart-{{ section.id }} .s-tier-status-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;margin-top:1px;border:1px solid #f0dfa9;border-radius:10px;background:linear-gradient(145deg,#fffdf2,#fff);color:#a87c17;box-shadow:0 3px 9px #8865100d,inset 0 1px 0 #fff}
+#LVS-shared-cart-{{ section.id }} .s-tier-status-icon svg{width:17px;height:17px}
+#LVS-shared-cart-{{ section.id }} .s-tier-status-icon.is-success{border-color:#b8dec8;background:linear-gradient(145deg,#f3fff7,#e4f4e9);color:#24784b}
+#LVS-shared-cart-{{ section.id }} .s-tier-submessage{display:block;margin-top:2px;color:#676154;font-size:10px;line-height:1.55}
+#LVS-shared-cart-{{ section.id }} .s-tier-track{height:5px;margin:20px 9px 14px;background:#e9e5db;box-shadow:inset 0 1px 2px #0000000c}
+#LVS-shared-cart-{{ section.id }} .s-tier-fill{background:linear-gradient(90deg,#ffc702 0%,#edac13 42%,#b72333 100%);box-shadow:0 2px 8px #b7233324}
+#LVS-shared-cart-{{ section.id }} .s-tier-marker{display:grid;place-items:center;width:29px;height:29px;border:2px solid #fff;border-radius:50%;background:linear-gradient(145deg,#fff,#f7f5ef);color:#928a78;box-shadow:0 0 0 1px #e6e0d4,0 3px 9px #00000014;transform:translate(-50%,-50%);transition:background .25s,color .25s,box-shadow .25s}
+#LVS-shared-cart-{{ section.id }} .s-tier-marker svg{width:15px;height:15px}
+#LVS-shared-cart-{{ section.id }} .s-tier-marker.is-unlocked{border-color:#fff;background:linear-gradient(145deg,#c83c4a,#a51e2c);color:#fff;box-shadow:0 0 0 2px #b7233322,0 4px 11px #b7233330}
+#LVS-shared-cart-{{ section.id }} .s-tier-marker.is-next{border-color:#fff;background:linear-gradient(145deg,#fff8df,#fff);color:#a77912;box-shadow:0 0 0 2px #ffc70242,0 3px 9px #88651016}
+#LVS-shared-cart-{{ section.id }} .s-tier-milestones{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+#LVS-shared-cart-{{ section.id }} .s-tier-step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:42px;padding:5px 3px;border:1px solid #eae5d9;border-radius:11px;background:#ffffffa3;text-align:center;transition:border-color .2s,background .2s,box-shadow .2s}
+#LVS-shared-cart-{{ section.id }} .s-tier-step-name{font-size:8px;font-weight:500;line-height:1.4;color:#6d6659}
+#LVS-shared-cart-{{ section.id }} .s-tier-step>strong{font-size:9px;font-weight:600;line-height:1.4;color:#34302a}
+#LVS-shared-cart-{{ section.id }} .s-tier-step.is-next{border-color:#e2bd5a;background:linear-gradient(145deg,#fff9e8,#fff);box-shadow:0 3px 9px #ffc70212}
+#LVS-shared-cart-{{ section.id }} .s-tier-step.is-next .s-tier-step-name{color:#8c6818}
+#LVS-shared-cart-{{ section.id }} .s-tier-step.is-unlocked{border-color:#b7233338;background:linear-gradient(145deg,#fff,#fff9ee);box-shadow:inset 0 1px 0 #fff,0 2px 8px #b7233308}
+#LVS-shared-cart-{{ section.id }} .s-tier-step.is-unlocked .s-tier-step-name,#LVS-shared-cart-{{ section.id }} .s-tier-step.is-unlocked>strong{color:var(--red)}
+#LVS-shared-cart-{{ section.id }} .s-tier-footnote{margin-top:8px!important;font-size:8px!important;color:#77705f!important;text-align:center}
+@media(max-width:767px){
+ #LVS-shared-cart-{{ section.id }} .s-tier-card{padding:14px 12px 10px;border-radius:18px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-track{margin-top:19px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-marker{width:27px;height:27px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step{min-height:40px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step-name{font-size:7.5px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step>strong{font-size:8px}
+}
+@media(max-width:374px){
+ #LVS-shared-cart-{{ section.id }} .s-tier-card{padding-inline:10px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-message{font-size:10px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-submessage{font-size:9px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-marker{width:25px;height:25px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-marker svg{width:14px;height:14px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-step-name{font-size:7px}
+}
+
+
+/* Minimal rewards meter: dynamic message + moving SVG milestone bar only. */
+#LVS-shared-cart-{{ section.id }} .s-tier-card{padding:17px 17px 18px;border-radius:19px}
+#LVS-shared-cart-{{ section.id }} .s-tier-head{gap:0}
+#LVS-shared-cart-{{ section.id }} .s-tier-message{display:block;margin:0;font-size:12px;line-height:1.55;color:#29241c}
+#LVS-shared-cart-{{ section.id }} .s-tier-message strong{font-weight:600;color:#181511}
+#LVS-shared-cart-{{ section.id }} .s-tier-submessage{display:block;margin-top:3px;font-size:10px;line-height:1.55;color:#6c6558}
+#LVS-shared-cart-{{ section.id }} .s-tier-track{margin:22px 12px 4px;height:5px}
+#LVS-shared-cart-{{ section.id }} .s-tier-marker{width:29px;height:29px}
+#LVS-shared-cart-{{ section.id }} .s-tier-marker svg{width:15px;height:15px}
+@media(max-width:767px){
+  #LVS-shared-cart-{{ section.id }} .s-tier-card{padding:15px 14px 17px}
+  #LVS-shared-cart-{{ section.id }} .s-tier-message{font-size:11px}
+  #LVS-shared-cart-{{ section.id }} .s-tier-submessage{font-size:9px}
+  #LVS-shared-cart-{{ section.id }} .s-tier-track{margin:21px 11px 4px}
+  #LVS-shared-cart-{{ section.id }} .s-tier-marker{width:27px;height:27px}
+}
+@media(max-width:374px){
+  #LVS-shared-cart-{{ section.id }} .s-tier-card{padding-inline:12px}
+  #LVS-shared-cart-{{ section.id }} .s-tier-message{font-size:10px}
+  #LVS-shared-cart-{{ section.id }} .s-tier-submessage{font-size:9px}
+  #LVS-shared-cart-{{ section.id }} .s-tier-marker{width:25px;height:25px}
+  #LVS-shared-cart-{{ section.id }} .s-tier-marker svg{width:14px;height:14px}
+}
+
+
+/* Final cart heading + evenly spaced, captioned reward milestones. */
+#LVS-shared-cart-{{ section.id }} .s-cart-close-row{justify-content:space-between;align-items:center;gap:12px;margin:0 0 8px}
+#LVS-shared-cart-{{ section.id }} .s-cart-row-title{margin:0!important;font-size:19px!important;font-weight:600;line-height:1.2;letter-spacing:-.35px;color:#211d19}
+#LVS-shared-cart-{{ section.id }} .s-cart-panel .s-cart-close-row .s-round{flex:0 0 38px;width:38px;height:38px}
+#LVS-shared-cart-{{ section.id }} .s-tier-track{margin:22px 14px 16px;height:5px}
+#LVS-shared-cart-{{ section.id }} .s-tier-marker:nth-of-type(2){left:33.3333%!important}
+#LVS-shared-cart-{{ section.id }} .s-tier-marker:nth-of-type(3){left:66.6667%!important}
+#LVS-shared-cart-{{ section.id }} .s-tier-marker:nth-of-type(4){left:100%!important}
+#LVS-shared-cart-{{ section.id }} .s-tier-labels{position:relative;display:block;height:28px;margin:0 14px;text-align:center}
+#LVS-shared-cart-{{ section.id }} .s-tier-labels>div{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;gap:3px;width:33.3333%;min-width:0;transform:translateX(-50%)}
+#LVS-shared-cart-{{ section.id }} .s-tier-labels>div:nth-child(1){left:33.3333%}
+#LVS-shared-cart-{{ section.id }} .s-tier-labels>div:nth-child(2){left:66.6667%}
+#LVS-shared-cart-{{ section.id }} .s-tier-labels>div:nth-child(3){left:100%}
+#LVS-shared-cart-{{ section.id }} .s-tier-labels span{font-size:9px;font-weight:500;line-height:1.25;color:#514b40;white-space:normal}
+#LVS-shared-cart-{{ section.id }} .s-tier-labels strong{font-size:9px;font-weight:600;line-height:1.2;color:#856515;white-space:nowrap}
+@media(max-width:374px){
+ #LVS-shared-cart-{{ section.id }} .s-cart-row-title{font-size:18px!important}
+ #LVS-shared-cart-{{ section.id }} .s-tier-track{margin-inline:12px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-labels{margin-inline:12px}
+ #LVS-shared-cart-{{ section.id }} .s-tier-labels span,#LVS-shared-cart-{{ section.id }} .s-tier-labels strong{font-size:8px}
+}
+
+/* Mobile CRO refinement: tighten the drawer's top stack without moving or
+   changing the cart close control, reward meter, quantity, or checkout flow. */
+@media(max-width:767px){
+  #LVS-shared-cart-{{ section.id }} .s-cart-panel{padding:13px 14px 20px}
+  #LVS-shared-cart-{{ section.id }} .s-cart-close-row{margin-bottom:2px}
+  #LVS-shared-cart-{{ section.id }} .s-cart-close-row .s-round{width:38px;height:38px}
+  #LVS-shared-cart-{{ section.id }} .s-tier-card{margin-top:0}
+}
+
+</style>
+<laviraa-shared-cart id="LVS-shared-cart-{{ section.id }}" data-section="{{ section.id }}" data-root="{{ routes.root_url }}">
+
+{% liquid
+  assign lvc_tier_total = cart.items_subtotal_price | default: cart.total_price | default: 0 | plus: 0
+  assign lvc_tier_target = 0
+  if lvc_tier_total < 120000
+    assign lvc_tier_target = 120000
+  elsif lvc_tier_total < 180000
+    assign lvc_tier_target = 180000
+  elsif lvc_tier_total < 250000
+    assign lvc_tier_target = 250000
+  endif
+  comment
+    Map each reward interval to one equal visual segment so the three SVG
+    milestone markers are evenly spaced and the fill meets each marker.
+  endcomment
+  if lvc_tier_total < 120000
+    assign lvc_progress = lvc_tier_total | times: 33.333333 | divided_by: 120000
+  elsif lvc_tier_total < 180000
+    assign lvc_progress_remainder = lvc_tier_total | minus: 120000
+    assign lvc_progress = lvc_progress_remainder | times: 33.333333 | divided_by: 60000 | plus: 33.333333
+  elsif lvc_tier_total < 250000
+    assign lvc_progress_remainder = lvc_tier_total | minus: 180000
+    assign lvc_progress = lvc_progress_remainder | times: 33.333334 | divided_by: 70000 | plus: 66.666666
+  else
+    assign lvc_progress = 100
+  endif
+  assign lvc_tier_gap = lvc_tier_target | minus: lvc_tier_total
+  assign lvc_offer_code = section.settings.offer_code | default: 'LAVIRAA10' | strip
+  assign lvc_offer_code_up = lvc_offer_code | upcase
+  assign lvc_offer_percent = section.settings.offer_percent
+  if lvc_offer_percent == nil
+    assign lvc_offer_percent = 10
+  endif
+  assign lvc_offer_multiplier = 100 | minus: lvc_offer_percent
+  assign lvc_suggestion_collection = collections['suggested-products']
+  assign lvc_offer_dialog_id = 'LVC-offers-' | append: section.id
+  assign lvc_suggestion_limit = section.settings.suggestion_limit | default: 4
+  assign lvc_suggestion_tolerance = section.settings.suggestion_price_tolerance
+  if lvc_suggestion_tolerance == nil
+    assign lvc_suggestion_tolerance = 25
+  endif
+  assign lvc_suggestion_range = lvc_tier_gap | times: lvc_suggestion_tolerance | divided_by: 100
+  assign lvc_suggestion_min = lvc_tier_gap | minus: lvc_suggestion_range
+  assign lvc_suggestion_max = lvc_tier_gap | plus: lvc_suggestion_range
+  if lvc_suggestion_min < 0
+    assign lvc_suggestion_min = 0
+  endif
+  assign lvc_mrp_total = 0
+  assign lvc_sale_discount = 0
+  assign lvc_coupon_discount = 0
+  assign lvc_other_discount = 0
+  assign lvc_coupon_present = false
+  assign lvc_main_coupon_present = false
+  assign lvc_main_coupon_at_cart = false
+  assign lvc_main_coupon_saving = 0
+  assign lvc_applied_code = ''
+  assign lvc_cart_coupon_title_up = ''
+  for lvc_discount in cart.cart_level_discount_applications
+    assign lvc_discount_title = lvc_discount.title | strip | upcase
+    if lvc_discount_title == lvc_offer_code_up or lvc_discount.type == 'discount_code'
+      assign lvc_coupon_present = true
+      assign lvc_coupon_discount = lvc_coupon_discount | plus: lvc_discount.total_allocated_amount
+      if lvc_applied_code == blank
+        assign lvc_applied_code = lvc_discount.title
+      endif
+      assign lvc_cart_coupon_title_up = lvc_discount_title
+      if lvc_discount_title == lvc_offer_code_up
+        assign lvc_main_coupon_present = true
+        assign lvc_main_coupon_at_cart = true
+        assign lvc_main_coupon_saving = lvc_main_coupon_saving | plus: lvc_discount.total_allocated_amount
+      endif
+    else
+      assign lvc_other_discount = lvc_other_discount | plus: lvc_discount.total_allocated_amount
+    endif
+  endfor
+  for lvc_item in cart.items
+    assign lvc_original_unit = lvc_item.original_price | default: 0 | plus: 0
+    assign lvc_compare_unit = lvc_item.variant.compare_at_price | default: 0 | plus: 0
+    assign lvc_mrp_unit = lvc_original_unit
+    if lvc_compare_unit > lvc_original_unit
+      assign lvc_mrp_unit = lvc_compare_unit
+    endif
+    assign lvc_line_mrp = lvc_mrp_unit | times: lvc_item.quantity
+    assign lvc_mrp_total = lvc_mrp_total | plus: lvc_line_mrp
+    assign lvc_sale_line = lvc_mrp_unit | minus: lvc_original_unit | times: lvc_item.quantity
+    assign lvc_sale_discount = lvc_sale_discount | plus: lvc_sale_line
+    assign lvc_line_allocations = 0
+    for lvc_allocation in lvc_item.line_level_discount_allocations
+      assign lvc_line_allocations = lvc_line_allocations | plus: lvc_allocation.amount
+      assign lvc_discount_title = lvc_allocation.discount_application.title | strip | upcase
+      if lvc_discount_title == lvc_offer_code_up or lvc_allocation.discount_application.type == 'discount_code'
+        assign lvc_duplicate_cart_coupon = false
+        if lvc_discount_title == lvc_cart_coupon_title_up and lvc_cart_coupon_title_up != blank
+          assign lvc_duplicate_cart_coupon = true
+        endif
+        if lvc_discount_title == lvc_offer_code_up and lvc_main_coupon_at_cart
+          assign lvc_duplicate_cart_coupon = true
+        endif
+        unless lvc_duplicate_cart_coupon
+          assign lvc_coupon_present = true
+          assign lvc_coupon_discount = lvc_coupon_discount | plus: lvc_allocation.amount
+          if lvc_applied_code == blank
+            assign lvc_applied_code = lvc_allocation.discount_application.title
+          endif
+          if lvc_discount_title == lvc_offer_code_up
+            assign lvc_main_coupon_present = true
+            assign lvc_main_coupon_saving = lvc_main_coupon_saving | plus: lvc_allocation.amount
+          endif
+        endunless
+      else
+        assign lvc_other_discount = lvc_other_discount | plus: lvc_allocation.amount
+      endif
+    endfor
+    assign lvc_line_discount = lvc_item.original_line_price | minus: lvc_item.final_line_price
+    assign lvc_unallocated = lvc_line_discount | minus: lvc_line_allocations
+    if lvc_unallocated > 0
+      assign lvc_other_discount = lvc_other_discount | plus: lvc_unallocated
+    endif
+  endfor
+  assign lvc_total_saving = lvc_sale_discount | plus: lvc_coupon_discount | plus: lvc_other_discount
+  assign lvc_offer_total = 0
+  assign lvc_offer_saving = 0
+  if cart.item_count > 0 and lvc_offer_percent > 0 and lvc_offer_code != blank
+    if lvc_main_coupon_present
+      assign lvc_offer_total = cart.total_price
+      assign lvc_offer_saving = lvc_main_coupon_saving
+    else
+      assign lvc_offer_total = cart.total_price | times: lvc_offer_multiplier | divided_by: 100.0 | round
+      assign lvc_offer_saving = cart.total_price | minus: lvc_offer_total
+    endif
+  endif
+  assign lvc_offer_total_text = lvc_offer_total | money_without_trailing_zeros
+  assign lvc_offer_saving_text = lvc_offer_saving | money_without_trailing_zeros
+%}
+<dialog id="LVSCart-{{ section.id }}" class="s-cart" aria-labelledby="LVSCartTitle-{{ section.id }}" >
+  <div class="s-cart-panel" data-lvs-cart-panel data-count="{{ cart.item_count }}" data-lvc-coupon-applied="{{ lvc_coupon_present }}" data-lvc-applied-code="{{ lvc_applied_code | escape }}" data-lvc-offer-total="{{ lvc_offer_total }}" data-lvc-offer-saving="{{ lvc_offer_saving }}" data-lvc-offer-total-text="{{ lvc_offer_total | money_without_trailing_zeros | escape }}" data-lvc-offer-saving-text="{{ lvc_offer_saving | money_without_trailing_zeros | escape }}">
+    <div class="s-cart-close-row"><h2 id="LVSCartTitle-{{ section.id }}" class="s-cart-row-title">Your Cart</h2><button type="button" class="s-round" data-lvs-close aria-label="Close shopping cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+
+
+<section class="s-tier-card" aria-label="Cart rewards progress" data-tier-card data-tier-total="{{ lvc_tier_total }}" data-tier-target="{{ lvc_tier_target }}" data-tier-progress="{{ lvc_progress }}">
+  <div class="s-tier-head">
+{% if lvc_tier_total < 120000 %}
+      <p class="s-tier-message"><span>Add <strong>{{ lvc_tier_gap | money_without_trailing_zeros }}</strong> to unlock free shipping.</span></p>
+    {% elsif lvc_tier_total < 180000 %}
+      <p class="s-tier-message"><span><strong>Congratulations! Free shipping unlocked.</strong><span class="s-tier-submessage">Add {{ lvc_tier_gap | money_without_trailing_zeros }} more to unlock your free gift.</span></span></p>
+    {% elsif lvc_tier_total < 250000 %}
+      <p class="s-tier-message"><span><strong>Congratulations! Your free gift and free shipping are unlocked.</strong><span class="s-tier-submessage">Add {{ lvc_tier_gap | money_without_trailing_zeros }} more to unlock 25% off.</span></span></p>
+    {% else %}
+      <p class="s-tier-message"><span><strong>Congratulations! All cart rewards are unlocked.</strong><span class="s-tier-submessage">Eligible 25% savings are confirmed at checkout.</span></span></p>
+    {% endif %}
+  </div>
+  <div class="s-tier-track" role="progressbar" aria-label="Cart rewards progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ lvc_progress | round: 0 }}" aria-valuetext="{{ lvc_tier_total | money_without_trailing_zeros }} cart subtotal. {% if lvc_tier_total >= 250000 %}All three rewards unlocked.{% elsif lvc_tier_total >= 180000 %}Free shipping and free gift unlocked. Next reward: 25 percent off.{% elsif lvc_tier_total >= 120000 %}Free shipping unlocked. Next reward: a free gift.{% else %}Next reward: free shipping.{% endif %}">
+    <span class="s-tier-fill" style="width:{{ lvc_progress }}%"></span>
+    <span class="s-tier-marker{% if lvc_tier_total >= 120000 %} is-unlocked{% elsif lvc_tier_target == 120000 %} is-next{% endif %}" style="left:33.3333%" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M2 11h8M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></span>
+    <span class="s-tier-marker{% if lvc_tier_total >= 180000 %} is-unlocked{% elsif lvc_tier_target == 180000 %} is-next{% endif %}" style="left:66.6667%" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14M12 7H7.5a2.5 2.5 0 1 1 2.5-2.5V7ZM12 7h4.5A2.5 2.5 0 1 0 14 4.5V7Z"/></svg></span>
+    <span class="s-tier-marker{% if lvc_tier_total >= 250000 %} is-unlocked{% elsif lvc_tier_target == 250000 %} is-next{% endif %}" style="left:100%" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m7 17 10-10M8 8h.01M16 16h.01"/></svg></span>
+  </div>
+  <div class="s-tier-labels" aria-label="Reward milestones">
+    <div><span>Free shipping</span><strong>₹1,200</strong></div>
+    <div><span>Free gift</span><strong>₹1,800</strong></div>
+    <div><span>25% off</span><strong>₹2,500+</strong></div>
+  </div>
+</section>
+
+   
+    <p class="s-cart-status" role="status" aria-live="polite"></p>
+    
+    {% if cart == empty %}
+      <div class="s-cart-empty">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+        <h3>Your cart is empty.</h3>
+        <p>Add a product to get started.</p>
+        <a class="s-btn" href="{{ routes.all_products_collection_url }}">Continue shopping</a>
+      </div>
+    {% else %}
+      <div class="s-cart-lines">
+        {% for item in cart.items %}
+          <article class="s-cart-line" data-key="{{ item.key | escape }}">
+            <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {% if item.image != blank %}{{ item.image | image_url: width: 180 | image_tag: width: 90, loading: 'lazy' }}{% endif %}
+            </a>
+            <div>
+              <h3>
+                <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+              </h3>
+              {% unless item.product.has_only_default_variant %}
+                <p>{{ item.variant.title | escape }}</p>
+              {% endunless %}
+              {% if item.selling_plan_allocation %}
+                <p>{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+              {% endif %}
+              {% for property in item.properties -%}
+                {%- assign initial = property.first | slice: 0 -%}
+                {%- if property.last != blank and initial != '_' %}
+                  <p>
+                    {{ property.first | escape }}:
+                    {% if property.last contains '/uploads/' -%}
+                      <a href="{{ property.last | escape }}">View uploaded file</a>
+                    {%- else -%}
+                      {{- property.last | escape -}}
+                    {%- endif %}
+                  </p>
+                {% endif -%}
+              {%- endfor %}
+              <div class="s-cart-price">
+                {% if item.original_line_price > item.final_line_price -%}
+                  <s>{{ item.original_line_price | money_with_currency }}</s>
+                {%- endif -%}
+                <strong>{{ item.final_line_price | money_with_currency }}</strong>
+              </div>
+              {% if item.unit_price_measurement -%}
+                <small>
+                  {{- item.unit_price | money }}/{{ item.unit_price_measurement.reference_value -}}
+                  {{- item.unit_price_measurement.reference_unit -}}
+                </small>
+              {%- endif %}
+              {% for discount in item.line_level_discount_allocations %}
+                <p class="s-discount">
+                  {{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})
+                </p>
+              {% endfor %}
+              {% liquid
+                assign minimum = item.variant.quantity_rule.min | default: 1
+                assign increment = item.variant.quantity_rule.increment | default: 1
+                assign maximum = item.variant.quantity_rule.max
+                assign decrease = item.quantity | minus: increment
+                if decrease < minimum
+                  assign decrease = 0
+                endif
+                assign increase = item.quantity | plus: increment
+              %}
+              <div class="s-cart-quantity">
+                <button
+                  type="button"
+                  data-lvs-quantity="{{ decrease }}"
+                  aria-label="Decrease quantity of {{ item.product.title | escape }}"
+                >
+                  −</button
+                ><span aria-label="Quantity {{ item.quantity }}">{{ item.quantity }}</span
+                ><button
+                  type="button"
+                  data-lvs-quantity="{{ increase }}"
+                  {% if maximum != blank and increase > maximum %}
+                    disabled
+                  {% endif %}
+                  aria-label="Increase quantity of {{ item.product.title | escape }}"
+                >
+                  +</button
+                ><button class="s-remove" type="button" data-lvs-quantity="0">Remove</button>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+        {% capture lvc_suggestion_markup %}
+          {% if cart.item_count > 0 and lvc_tier_target > 0 and lvc_suggestion_collection != blank %}
+            {% assign lvc_suggestion_count = 0 %}
+            {% for lvc_candidate in lvc_suggestion_collection.products limit: 50 %}
+              {% if lvc_suggestion_count < lvc_suggestion_limit and lvc_candidate.available and lvc_candidate.gift_card != true and lvc_candidate.requires_selling_plan != true and lvc_candidate.featured_image != blank %}
+                {% assign lvc_candidate_variant = lvc_candidate.selected_or_first_available_variant %}
+                {% if lvc_candidate_variant != blank and lvc_candidate_variant.available %}
+                  {% assign lvc_candidate_quantity = lvc_candidate_variant.quantity_rule.min | default: 1 %}
+                  {% assign lvc_candidate_maximum = lvc_candidate_variant.quantity_rule.max %}
+                  {% if lvc_candidate_maximum == blank or lvc_candidate_quantity <= lvc_candidate_maximum %}
+                    {% assign lvc_candidate_total = lvc_candidate_variant.price | times: lvc_candidate_quantity %}
+                    {% assign lvc_candidate_in_cart = false %}
+                    {% for lvc_cart_item in cart.items %}{% if lvc_cart_item.product_id == lvc_candidate.id %}{% assign lvc_candidate_in_cart = true %}{% endif %}{% endfor %}
+                    {% unless lvc_candidate_in_cart %}
+                      {% assign lvc_candidate_in_range = false %}
+                      {% if lvc_candidate_total >= lvc_tier_gap %}
+                        {% if lvc_suggestion_tolerance == 0 or lvc_candidate_total <= lvc_suggestion_max %}{% assign lvc_candidate_in_range = true %}{% endif %}
+                      {% endif %}
+                      {% if lvc_candidate_in_range %}
+                        {% render 'laviraa-cart-suggestion-card', suggestion: lvc_candidate, suggestion_variant: lvc_candidate_variant, quantity: lvc_candidate_quantity, total: lvc_candidate_total, target: lvc_tier_target %}
+                        {% assign lvc_suggestion_count = lvc_suggestion_count | plus: 1 %}
+                      {% endif %}
+                    {% endunless %}
+                  {% endif %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {% if lvc_suggestion_count < lvc_suggestion_limit and lvc_suggestion_tolerance > 0 %}
+              {% for lvc_candidate in lvc_suggestion_collection.products limit: 50 %}
+                {% if lvc_suggestion_count < lvc_suggestion_limit and lvc_candidate.available and lvc_candidate.gift_card != true and lvc_candidate.requires_selling_plan != true and lvc_candidate.featured_image != blank %}
+                  {% assign lvc_candidate_variant = lvc_candidate.selected_or_first_available_variant %}
+                  {% if lvc_candidate_variant != blank and lvc_candidate_variant.available %}
+                    {% assign lvc_candidate_quantity = lvc_candidate_variant.quantity_rule.min | default: 1 %}
+                    {% assign lvc_candidate_maximum = lvc_candidate_variant.quantity_rule.max %}
+                    {% if lvc_candidate_maximum == blank or lvc_candidate_quantity <= lvc_candidate_maximum %}
+                      {% assign lvc_candidate_total = lvc_candidate_variant.price | times: lvc_candidate_quantity %}
+                      {% assign lvc_candidate_in_cart = false %}
+                      {% for lvc_cart_item in cart.items %}{% if lvc_cart_item.product_id == lvc_candidate.id %}{% assign lvc_candidate_in_cart = true %}{% endif %}{% endfor %}
+                      {% unless lvc_candidate_in_cart %}
+                        {% if lvc_candidate_total < lvc_tier_gap and lvc_candidate_total >= lvc_suggestion_min %}
+                          {% render 'laviraa-cart-suggestion-card', suggestion: lvc_candidate, suggestion_variant: lvc_candidate_variant, quantity: lvc_candidate_quantity, total: lvc_candidate_total, target: lvc_tier_target %}
+                          {% assign lvc_suggestion_count = lvc_suggestion_count | plus: 1 %}
+                        {% endif %}
+                      {% endunless %}
+                    {% endif %}
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endif %}
+        {% endcapture %}
+        {% if lvc_suggestion_markup contains 'data-suggestion-card' %}<section class="s-suggestions" aria-label="Suggested products"><div class="s-suggestions-head"><h3>You may also like</h3><span>Suggested products</span></div><div class="s-suggestions-track" tabindex="0" aria-label="Suggested products. Swipe to browse.">{{ lvc_suggestion_markup }}</div></section>{% endif %}
+      </div>
+      <div class="s-cart-summary">
+        <section class="s-price-details" aria-label="Price details" data-lvc-price-details>
+          <h3>Price Details</h3>
+          <dl>
+            <div class="s-price-row"><dt>Total MRP</dt><dd>{{ lvc_mrp_total | money_without_trailing_zeros }}</dd></div>
+            <div class="s-price-row"><dt>Discount on MRP</dt><dd class="s-price-saving">{% if lvc_sale_discount > 0 %}−{{ lvc_sale_discount | money_without_trailing_zeros }}{% else %}{{ 0 | money_without_trailing_zeros }}{% endif %}</dd></div>
+            <div class="s-price-row"><dt>Coupon Discount</dt><dd class="s-price-coupon">{% if lvc_coupon_discount > 0 %}<span class="s-price-saving">−{{ lvc_coupon_discount | money_without_trailing_zeros }}</span>{% endif %}{% if lvc_offer_code != blank and lvc_offer_percent > 0 %}<button type="button" data-lv-offer-open data-lv-offer-target="LVC-offers-{{ section.id }}" data-lv-coupon-action aria-haspopup="dialog">{% if lvc_coupon_present %}Details{% else %}Apply Coupon{% endif %}</button>{% elsif lvc_coupon_discount == 0 %}<span>—</span>{% endif %}<span class="s-price-selection" data-lv-coupon-selection {% unless lvc_coupon_present %}hidden{% endunless %}>{% if lvc_coupon_present %}Applied{% if lvc_applied_code != blank %}: {{ lvc_applied_code | escape }}{% endif %}{% endif %}</span></dd></div>
+            {% if lvc_other_discount > 0 %}<div class="s-price-row"><dt>Other discounts</dt><dd class="s-price-saving">−{{ lvc_other_discount | money_without_trailing_zeros }}</dd></div>{% endif %}
+            <div class="s-price-row"><dt>Platform Fee <button type="button" class="s-price-fee-toggle" data-lvc-fee-toggle aria-expanded="false" aria-controls="LVC-fee-{{ section.id }}">Know More</button></dt><dd>Free</dd></div>
+            <p id="LVC-fee-{{ section.id }}" class="s-price-fee-info" data-lvc-fee-info hidden>{{ section.settings.platform_fee_info | default: 'No platform fee is charged by Laviraa. Shipping and taxes, if applicable, are confirmed at checkout.' | escape }}</p>
+            <div class="s-price-row s-price-total"><dt>Total Amount</dt><dd>{{ cart.total_price | money_without_trailing_zeros }}</dd></div>
+          </dl>
+          {% if lvc_total_saving > 0 %}<p class="s-price-savings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7l11 11-7 7L3 10z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span>You're saving {{ lvc_total_saving | money_without_trailing_zeros }} on this order.</span></p>{% endif %}
+          <p class="s-price-note">Shipping and taxes are confirmed at checkout.</p>
+        </section>
+        <form method="post" action="{{ routes.cart_url }}" data-lvc-checkout-form><button class="s-btn" type="submit" name="checkout" data-lvs-checkout>Checkout</button></form>
+        <a class="s-link" href="{{ routes.cart_url }}">View full cart</a>
+      </div>
+    {% endif %}
+  </div>
+</dialog>
+{% if lvc_offer_code != blank and lvc_offer_percent > 0 %}{% render 'laviraa-offers-modal', dialog_id: lvc_offer_dialog_id, code: lvc_offer_code, percent: lvc_offer_percent, amount: lvc_offer_total, amount_text: lvc_offer_total_text, saving: lvc_offer_saving, saving_text: lvc_offer_saving_text, logo: section.settings.coupon_logo, logo_alt: section.settings.coupon_logo_alt, title: section.settings.offer_title, terms: section.settings.offer_terms, subtitle: section.settings.offer_subtitle, minimum_items: section.settings.offer_minimum_items, current_items: cart.item_count, blocks: section.blocks, context: 'cart' %}{% endif %}
+</laviraa-shared-cart>
+<script src="{{ 'laviraa-offers.js' | asset_url }}" defer></script>
+{% javascript %}
+/* Shared cart singleton. No cart code is needed in the three product sections. */
+(() => {
+  if (window.LaviraaCart) return;
+  const all = (s, r = document) => [...r.querySelectorAll(s)];
+  const owner = () => document.querySelector('laviraa-shared-cart');
+  const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
+  let busy = false;
+  const feedback = new WeakMap();
+  async function request(url, options) {
+    const response = await fetch(url, { credentials: 'same-origin', ...options });
+    let data;
+    try { data = await response.json(); } catch { throw new Error('We could not confirm the store response. Please check your cart before retrying.'); }
+    if (!response.ok || data.status >= 400) throw new Error(data.description || data.message || 'Your cart could not be updated. Please try again.');
+    return data;
+  }
+  function closeForCheckout(cart) {
+    const dialog = cart?.querySelector('.s-cart');
+    if (!dialog?.open) return;
+    // Restore our scroll lock BEFORE the checkout app establishes its own lock.
+    // The queued native close event must not steal checkout focus or unlock its overlay.
+    cart.checkoutHandoff = true;
+    document.body.style.overflow = cart.previousOverflow || '';
+    dialog.close();
+  }
+  function isCheckoutControl(control) {
+    if (!control || control.disabled || control.getAttribute('aria-disabled') === 'true') return false;
+    if (control.matches('[data-lvs-checkout],[name="checkout"]')) return true;
+    const onclick = control.getAttribute('onclick') || '';
+    if (/shiprocketCheckoutEvents\./i.test(onclick)) return true;
+    if (control.matches('a[href]')) {
+      try { if (/\/checkout(?:\/|$)/.test(new URL(control.href, location.href).pathname)) return true; } catch {}
+    }
+    const label = (control.getAttribute('aria-label') || control.textContent || control.value || '').trim();
+    return !!control.closest('.s-cart-summary') && /\b(buy\s*now|checkout|check\s*out)\b/i.test(label);
+  }
+  function message(text, cart = owner()) { const p = cart?.querySelector('.s-cart-status'); if (p) p.textContent = text; }
+  function lock(value) {
+    busy = value;
+    all('[data-lvs-add] button[type="submit"],laviraa-shared-cart [data-lvs-quantity],laviraa-shared-cart button[name="checkout"]').forEach(b => {
+      if (value) { b.dataset.preDisabled = b.disabled ? '1' : '0'; b.disabled = true; }
+      else if ('preDisabled' in b.dataset) { b.disabled = b.dataset.preDisabled === '1'; delete b.dataset.preDisabled; }
+    });
+    owner()?.setAttribute('aria-busy', String(value));
+  }
+  function paint(cart, html) {
+    if (!html || !cart?.isConnected) throw new Error('Your cart could not be displayed.');
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const panel = doc.querySelector('laviraa-shared-cart [data-lvs-cart-panel]');
+    if (!panel) throw new Error('Your cart could not be displayed.');
+    panel.querySelectorAll('script,noscript').forEach(node => node.remove());
+    cart.querySelector('[data-lvs-cart-panel]').replaceWith(panel);
+    window.LaviraaOffers?.refresh(cart);
+    all('[data-lvs-cart-count]').forEach(el => el.textContent = panel.dataset.count || '0');
+    document.dispatchEvent(new CustomEvent('laviraa:cart-updated', { detail: { itemCount: Number(panel.dataset.count || 0) } }));
+  }
+  async function refresh(cart = owner()) {
+    if (!cart) throw new Error('Please open the full cart page.');
+    const url = new URL(cart.dataset.root || '/', location.origin);
+    url.searchParams.set('sections', cart.dataset.section);
+    const sections = await request(url);
+    paint(cart, sections[cart.dataset.section]);
+  }
+  function display(cart, trigger) {
+    const dialog = cart.querySelector('.s-cart');
+    if (trigger) cart.returnFocus = trigger;
+    if (!dialog.open) {
+      cart.previousOverflow = document.body.style.overflow;
+      dialog.showModal(); document.body.style.overflow = 'hidden';
+    }
+  }
+  function celebrate(cart, button, rect, stage = cart.querySelector('.s-cart'), silentSuccess = false) {
+    return;
+    const collection = !!button.closest('laviraa-solo-collection');
+    const feedbackDuration = collection || silentSuccess ? 1000 : 3400;
+    const noteDuration = collection ? 1000 : 3000;
+    const existing = feedback.get(button); if (existing) clearTimeout(existing.timer);
+    const original = existing?.original || button.innerHTML;
+    button.classList.add('s-added'); if (!silentSuccess) button.innerHTML = 'Added ' + heart;
+    const timer = setTimeout(() => { button.classList.remove('s-added'); button.innerHTML = original; feedback.delete(button); }, feedbackDuration);
+    feedback.set(button, { original, timer });
+    const dialog = stage;
+    let layer = dialog.querySelector('.s-delight');
+    if (!layer) { layer = document.createElement('div'); layer.className = 's-delight'; layer.setAttribute('aria-hidden', 'true'); dialog.append(layer); }
+    all('.s-love-note', layer).forEach(n => n.remove());
+    all('.s-heart', layer).slice(0, Math.max(0, all('.s-heart', layer).length - 30)).forEach(n => n.remove());
+    const x = Math.max(20, Math.min(innerWidth - 20, rect.left + rect.width / 2));
+    const y = Math.max(20, Math.min(innerHeight - 20, rect.top + rect.height / 2));
+    const note = document.createElement('div'); note.className = 's-love-note'; note.textContent = '';
+    const width = Math.min(246, innerWidth - 24);
+    Object.assign(note.style, { width: width + 'px', left: Math.max(12, Math.min(innerWidth - width - 12, x - width / 2)) + 'px', top: Math.max(18, rect.top - 64) + 'px' });
+    if (!silentSuccess && !matchMedia('(max-width: 767px)').matches) layer.append(note); setTimeout(() => note.remove(), noteDuration);
+    // The explicit purchase interaction stays animated, independently of decorative motion.
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('span'); el.className = 's-heart'; el.innerHTML = heart;
+      const size = 10 + Math.random() * 15, direction = (i / 17 - .5) * 2;
+      const spread = direction * (75 + Math.random() * 70), rise = 80 + Math.random() * 115, rotation = direction * (40 + Math.random() * 80);
+      Object.assign(el.style, { width: size + 'px', height: size + 'px', left: x - size / 2 + 'px', top: y - size / 2 + 'px', color: i % 2 ? '#951b28' : '#b72333' });
+      layer.append(el);
+      const animation = el.animate([
+        { transform: 'translate(0,0) scale(.25)', opacity: 0, offset: 0 },
+        { transform: `translate(${spread * .42}px,${-rise * .7}px) scale(1) rotate(${rotation * .4}deg)`, opacity: 1, offset: .3 },
+        { transform: `translate(${spread}px,${-rise}px) scale(.95) rotate(${rotation}deg)`, opacity: .95, offset: .78 },
+        { transform: `translate(${spread * 1.3}px,${-rise + 100}px) scale(.4) rotate(${rotation * 1.7}deg)`, opacity: 0, offset: 1 }
+      ], { duration: 1000, delay: 0, easing: 'linear', fill: 'both' });
+      animation.onfinish = () => el.remove(); animation.oncancel = () => el.remove();
+    }
+  }
+  async function add(form, button, options = {}) {
+    const cart = owner(), status = form.querySelector('[data-lvs-add-status]');
+    const silentSuccess = options.silentSuccess === true || !!button.closest('laviraa-product-page');
+    if (!cart) { if (options.checkout) { if (status) status.textContent = 'Checkout could not load. Please reload this page and try again.'; return; } HTMLFormElement.prototype.submit.call(form); return; }
+    if (busy) { if (status) status.textContent = 'Please wait while your cart updates.'; return; }
+    const originalRect = button.getBoundingClientRect();
+    let confirmed = false, navigating = false;
+    lock(true); button.setAttribute('aria-busy', 'true'); if (status) status.textContent = '';
+    try {
+      const data = new FormData(form); data.delete('checkout'); data.set('sections', cart.dataset.section); data.set('sections_url', location.pathname);
+      const response = await request((cart.dataset.root || '/') + 'cart/add.js', { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+      confirmed = true;
+      if (options.checkout) {
+        if (options.celebrateCheckout) {
+          const stage = document.createElement('div');
+          stage.className = 's-checkout-celebration'; cart.append(stage);
+          celebrate(cart, button, originalRect, stage, silentSuccess);
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          stage.remove();
+        }
+        location.assign((cart.dataset.root || '/') + 'checkout'); navigating = true; return;
+      }
+      try { paint(cart, response.sections?.[cart.dataset.section]); } catch { await refresh(cart); }
+      const rect = button.isConnected ? button.getBoundingClientRect() : originalRect;
+      const picker = button.closest('dialog');
+      const returnTrigger = picker?.returnFocus || button;
+      if (picker?.open && picker !== cart.querySelector('.s-cart')) picker.close();
+      display(cart, returnTrigger); celebrate(cart, button, rect, cart.querySelector('.s-cart'), silentSuccess); message(silentSuccess || matchMedia('(max-width: 767px)').matches ? '' : '', cart);
+      if (status) status.textContent = silentSuccess ? '' : 'Added to your cart.';
+      clearTimeout(cart.messageTimer);
+      cart.messageTimer = setTimeout(() => { const p = cart.querySelector('.s-cart-status'); if (p?.textContent === '') p.textContent = ''; }, button.closest('laviraa-solo-collection') ? 1000 : 3000);
+    } catch (error) {
+      const text = confirmed ? 'Added to your cart, but the drawer could not refresh. Check the Cart page before adding again.' : error.message;
+      if (status) status.textContent = text;
+      message(text, cart);
+      if (confirmed) { try { const data = await request((cart.dataset.root || '/') + 'cart.js'); all('[data-lvs-cart-count]').forEach(e => e.textContent = data.item_count); } catch {} }
+    } finally { if (!navigating) { lock(false); button.removeAttribute('aria-busy'); } }
+  }
+  async function open(trigger) {
+    const cart = owner(); if (!cart || busy) return;
+    display(cart, trigger); lock(true); message('Opening your cart…', cart);
+    try { await refresh(cart); cart.querySelector('[data-lvs-close]')?.focus({ preventScroll: true }); }
+    catch { message('Your cart could not refresh. Use View full cart below.', cart); }
+    finally { lock(false); }
+  }
+  async function change(cart, button) {
+    if (busy) return;
+    const key = button.closest('[data-key]')?.dataset.key, quantity = Number(button.dataset.lvsQuantity);
+    if (!key || !Number.isInteger(quantity) || quantity < 0) return;
+    lock(true); message('Updating your cart…', cart); let confirmed = false;
+    try {
+      const data = await request((cart.dataset.root || '/') + 'cart/change.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: key, quantity, sections: [cart.dataset.section], sections_url: location.pathname }) });
+      confirmed = true;
+      try { paint(cart, data.sections?.[cart.dataset.section]); } catch { await refresh(cart); }
+      message('Your cart is updated.', cart); cart.querySelector('[data-lvs-close]')?.focus({ preventScroll: true });
+    } catch (error) { message(confirmed ? 'Your change was saved. Check the full cart before retrying because the drawer could not refresh.' : error.message, cart); }
+    finally { lock(false); }
+  }
+  if (!customElements.get('laviraa-shared-cart')) customElements.define('laviraa-shared-cart', class extends HTMLElement {
+    connectedCallback() {
+      this.controller?.abort(); this.controller = new AbortController(); const signal = this.controller.signal;
+      queueMicrotask(() => {
+        if (!this.isConnected || signal.aborted) return;
+        const dialog = this.querySelector('.s-cart'); if (!dialog) return;
+        // Capture before app handlers, but never prevent submission or stop propagation.
+        document.addEventListener('click', event => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const control = event.target.closest?.('button,a,input[type="submit"],input[type="button"],[role="button"],[data-lvs-checkout]');
+          if (!control || !this.contains(control) || !dialog.open || busy) return;
+          if (isCheckoutControl(control)) closeForCheckout(this);
+        }, { capture: true, signal });
+        document.addEventListener('submit', event => {
+          if (!this.contains(event.target) || !dialog.open || busy) return;
+          if (isCheckoutControl(event.submitter) || event.target.matches('.s-cart-summary form')) closeForCheckout(this);
+        }, { capture: true, signal });
+        this.addEventListener('submit', event => {
+          const checkoutForm = event.target.closest('[data-lvc-checkout-form]');
+          if (checkoutForm && window.LaviraaOffers) {
+            const code = window.LaviraaOffers.selected();
+            const panel = this.querySelector('[data-lvs-cart-panel]');
+            const applied = panel?.dataset.lvcAppliedCode || '';
+            if (code && applied.toUpperCase() !== code.toUpperCase()) { event.preventDefault(); closeForCheckout(this); location.assign(window.LaviraaOffers.checkoutUrl(code, this.dataset.root)); return; }
+          }
+          const form = event.target.closest('form[data-lvs-suggest-add]');
+          if (!form || !this.contains(form)) return;
+          event.preventDefault();
+          const button = event.submitter || form.querySelector('button[type=submit]');
+          const api = window.LaviraaCart || window.LaviraaPremiumCart;
+          if (typeof api?.add === 'function') api.add(form, button, { silentSuccess: true });
+          else HTMLFormElement.prototype.submit.call(form);
+        }, { signal });
+        this.addEventListener('click', e => {
+          if (e.target.closest('[data-lvs-close]') || e.target === dialog) dialog.close();
+          const b = e.target.closest('[data-lvs-quantity]'); if (b) change(this, b);
+          const fee = e.target.closest('[data-lvc-fee-toggle]'); if (fee) { const info = this.querySelector('[data-lvc-fee-info]'); if (info) { info.hidden = !info.hidden; fee.setAttribute('aria-expanded', String(!info.hidden)); } }
+        }, { signal });
+        dialog.addEventListener('close', () => {
+          all('.s-heart', dialog).forEach(el => el.getAnimations().forEach(a => a.cancel()));
+          dialog.querySelector('.s-delight')?.remove();
+          if (this.checkoutHandoff) { this.checkoutHandoff = false; return; }
+          document.body.style.overflow = this.previousOverflow || '';
+          if (this.returnFocus?.isConnected) this.returnFocus.focus({ preventScroll: true });
+        }, { signal });
+      });
+    }
+    disconnectedCallback() { this.controller?.abort(); if (this.querySelector('.s-cart')?.open) document.body.style.overflow = this.previousOverflow || ''; }
+  });
+  window.LaviraaCart = { add, open, refresh };
+  window.LaviraaCollectionCart = window.LaviraaCart;
+  window.LaviraaPremiumCart = window.LaviraaCollectionCart;
+  // Capture only explicit Laviraa triggers; do not hijack other theme cart buttons.
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest?.('[data-lvs-open-bag]');
+    if (!trigger || !owner() || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); event.stopImmediatePropagation(); open(trigger);
+  }, true);
+  // Existing Solo header controls use the same singleton in either script order.
+  window.LaviraaSoloCart = window.LaviraaPremiumCart;
+})();
+
+{% endjavascript %}
+{% schema %}
+{
+  "name": "Laviraa shared cart",
+  "tag": "section",
+  "class": "laviraa-shared-cart-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Suggested products come only from the suggested-products collection. The existing collection setting is ignored to enforce this restriction."
+    },
+    {
+      "type": "range",
+      "id": "suggestion_limit",
+      "label": "Maximum suggested products",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "suggestion_price_tolerance",
+      "label": "Price range around the next reward gap",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 25,
+      "info": "Default: within 25% above or below the remaining reward amount. Set 0 to show only products at or above the gap, with no upper cap."
+    },
+    {
+      "type": "header",
+      "content": "Coupon popup and checkout"
+    },
+    {
+      "type": "range",
+      "id": "offer_percent",
+      "label": "Main coupon percentage",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 10,
+      "info": "Set 0 to hide the coupon. Match an active Shopify discount."
+    },
+    {
+      "type": "text",
+      "id": "offer_code",
+      "label": "Main coupon code",
+      "default": "LAVIRAA10",
+      "info": "Must exist in Shopify Discounts. Selected codes are applied by the checkout link; they are not claimed as applied in the cart."
+    },
+    {
+      "type": "image_picker",
+      "id": "coupon_logo",
+      "label": "Coupon popup centre logo",
+      "info": "Upload your logo. A Laviraa dummy logo is shown until you add one."
+    },
+    {
+      "type": "text",
+      "id": "coupon_logo_alt",
+      "label": "Coupon logo alt text",
+      "default": "Laviraa offers"
+    },
+    {
+      "type": "text",
+      "id": "offer_title",
+      "label": "Main coupon title",
+      "info": "Optional. Leave blank to use the percentage-based title."
+    },
+    {
+      "type": "textarea",
+      "id": "offer_terms",
+      "label": "Main coupon terms",
+      "default": "Enter this code at checkout. Available across eligible products. Final savings are confirmed at checkout."
+    },
+    {
+      "type": "text",
+      "id": "offer_subtitle",
+      "label": "Coupon popup subtitle",
+      "default": "Combine coupons & offers to get maximum discount"
+    },
+    {
+      "type": "range",
+      "id": "offer_minimum_items",
+      "label": "Minimum items for coupon progress (optional)",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0,
+      "info": "Leave 0 if there is no minimum. Configure actual eligibility in Shopify Discounts."
+    },
+    {
+      "type": "header",
+      "content": "Price details"
+    },
+    {
+      "type": "textarea",
+      "id": "platform_fee_info",
+      "label": "Platform fee explanation",
+      "default": "No platform fee is charged by Laviraa. Shipping and taxes, if applicable, are confirmed at checkout."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "coupon_offer",
+      "name": "Additional coupon",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enabled",
+          "label": "Display this active coupon",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "code",
+          "label": "Active checkout coupon code"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Offer description"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Optional badge (for example, ₹20 off)"
+        },
+        {
+          "type": "textarea",
+          "id": "terms",
+          "label": "Coupon details"
+        },
+        {
+          "type": "paragraph",
+          "content": "Display only. Enter an existing active checkout coupon. Remove or disable it when it expires."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+/* Laviraa coupon popup. Scoped classes; does not style other dialogs. */
+.lv-offers-dialog{--lv-red:#b72333;--lv-red-dark:#951b28;--lv-yellow:#ffc702;--lv-ink:#211b1b;position:fixed;inset:0;box-sizing:border-box;width:min(500px,calc(100% - 36px));max-width:none;height:fit-content;max-height:88dvh;margin:auto;padding:0;border:1px solid #fff;border-radius:24px;background:#fff;color:var(--lv-ink);box-shadow:0 28px 90px #0004;overflow:auto;overscroll-behavior:contain;font:400 13px/1.65 'Poppins',Arial,sans-serif;letter-spacing:normal;z-index:1000}
+.lv-offers-dialog:not([open]){display:none}
+.lv-offers-dialog[open]{display:block;animation:lv-offers-pop .2s ease-out}
+.lv-offers-dialog::backdrop{background:#21141670;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.lv-offers-dialog *,.lv-offers-dialog *::before,.lv-offers-dialog *::after{box-sizing:border-box}
+.lv-offers-dialog [hidden]{display:none!important}
+.lv-offers-dialog :is(h2,h3,p){margin:0;font-family:'Poppins',Arial,sans-serif;letter-spacing:normal;color:inherit}
+.lv-offers-dialog button{font-family:'Poppins',Arial,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lv-offers-dialog button:focus-visible,.lv-offers-dialog summary:focus-visible{outline:3px solid var(--lv-red);outline-offset:3px}
+.lv-offers-shell{position:relative;padding:27px 24px 20px}
+.lv-offers-handle{display:none}
+.lv-offers-logo{display:flex;justify-content:center;align-items:center;margin:0 auto 18px;min-height:62px}
+.lv-offers-logo svg,.lv-offers-logo img{display:block;width:120px;height:62px;max-width:100%;object-fit:contain}
+.lv-offers-close{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid #eee;border-radius:50%;background:#fff;color:#6c6262}
+.lv-offers-close:hover{background:var(--lv-red);border-color:var(--lv-red);color:#fff}
+.lv-offers-close svg{width:18px;height:18px}
+.lv-offers-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.lv-offers-kicker{font-size:9px;font-weight:600;letter-spacing:1.1px;color:#8a6c17;text-transform:uppercase;margin-bottom:3px!important}
+.lv-offers-heading h2{font-size:25px;font-weight:700;line-height:1.2;letter-spacing:-.6px}
+.lv-offers-heading h2 span{color:var(--lv-red)}
+.lv-offers-saving{flex-shrink:0;display:inline-flex;gap:4px;align-items:center;padding:7px 10px;border-radius:7px;background:var(--lv-red);color:#fff;font-size:10px;font-weight:600;line-height:1.35;white-space:nowrap}
+.lv-offers-saving strong{font-weight:700}
+.lv-offers-subtitle{margin-bottom:17px!important;color:#6b6060;font-size:11px;line-height:1.65}
+.lv-offers-cards{display:grid;gap:12px}
+.lv-offer-card{position:relative;padding:15px 15px 11px;border:1px solid #eee3d0;border-radius:14px;background:linear-gradient(130deg,#fff,#fffdf7);box-shadow:0 4px 14px #8a5b1408;overflow:hidden}
+.lv-offer-card::before{content:'';position:absolute;top:0;bottom:0;left:0;width:4px;background:linear-gradient(var(--lv-yellow),var(--lv-red))}
+.lv-offer-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lv-offer-type{display:block;font-size:8px;font-weight:600;letter-spacing:1.4px;color:#8b6b18;line-height:1.4}
+.lv-offer-card h3{margin-top:3px;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:.2px;overflow-wrap:anywhere}
+.lv-offer-badge{flex-shrink:0;color:var(--lv-red);font-size:12px;font-weight:700;white-space:nowrap}
+.lv-offer-title{margin-top:8px!important;color:#4f4545;font-size:11px;line-height:1.65}
+.lv-offer-qualification{margin-top:8px!important;color:#6b6060;font-size:10px}
+.lv-offer-progress{height:5px;margin-top:7px;border-radius:999px;background:#eee7db;overflow:hidden}
+.lv-offer-progress>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--lv-yellow),var(--lv-red));transition:width .2s}
+.lv-offer-progress-copy{margin-top:4px!important;text-align:right;color:#756a60;font-size:9px}
+.lv-offer-terms{margin-top:8px}
+.lv-offer-terms summary{display:inline-flex;align-items:center;gap:5px;list-style:none;color:var(--lv-red);font-size:11px;font-weight:600;cursor:pointer;min-height:30px}
+.lv-offer-terms summary::-webkit-details-marker{display:none}
+.lv-offer-terms summary svg{width:13px;height:13px;transition:transform .2s}
+.lv-offer-terms[open] summary svg{transform:rotate(180deg)}
+.lv-offer-terms>div{padding:6px 0 3px;color:#625757;font-size:10px;line-height:1.7}
+.lv-offer-terms .lv-offer-note{margin-top:6px!important;color:#8a7777;font-size:9px}
+.lv-offer-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px}
+.lv-offer-apply{min-height:32px;padding:6px 11px;border:1px solid var(--lv-red);border-radius:8px;background:var(--lv-red);color:#fff;font-size:10px;font-weight:600;line-height:1.4}
+.lv-offer-apply:hover{background:var(--lv-red-dark);border-color:var(--lv-red-dark)}
+.lv-offer-action-note{color:var(--lv-red);font-size:9px;line-height:1.4}
+.lv-offers-extra{display:grid;gap:12px}
+.lv-offers-more{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:14px;padding:11px 12px;border:1px solid #f0dfb4;border-radius:11px;background:#fff8df;color:#403521;text-align:left;font-size:11px;font-weight:600}
+.lv-offers-more>span{display:inline-flex;align-items:center;gap:7px}
+.lv-offers-more>span:last-child{color:var(--lv-red)}
+.lv-offers-more svg{width:16px;height:16px;flex-shrink:0}
+.lv-offers-footer{margin-top:16px;text-align:center}
+.lv-offers-footer p{font-size:9px;color:#827474;line-height:1.6}
+.lv-offers-done{width:100%;min-height:42px;margin-top:10px;padding:9px 14px;border:1px solid var(--lv-red);border-radius:10px;background:#fff;color:var(--lv-red);font-size:12px;font-weight:600}
+.lv-offers-done:hover{background:var(--lv-red);color:#fff}
+.lv-offers-clear{display:block;margin:8px auto 0;padding:3px 0;border:0;background:none;color:var(--lv-red);font-size:10px;text-decoration:underline;text-underline-offset:3px}
+@keyframes lv-offers-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lv-offers-sheet{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media(max-width:767px){.lv-offers-dialog{inset:auto 0 0;width:100%;max-width:none;max-height:92dvh;height:auto;margin:0;border:0;border-radius:22px 22px 0 0;box-shadow:0 -15px 60px #0003}.lv-offers-dialog[open]{animation:lv-offers-sheet .28s cubic-bezier(.2,.8,.2,1)}.lv-offers-shell{padding:12px 18px calc(18px + env(safe-area-inset-bottom))}.lv-offers-handle{display:block;width:40px;height:4px;margin:0 auto 12px;border-radius:999px;background:#e4d9d9}.lv-offers-logo{margin-bottom:15px}.lv-offers-logo svg,.lv-offers-logo img{width:110px;height:57px}.lv-offers-close{top:12px;right:12px}.lv-offers-heading h2{font-size:23px}.lv-offers-saving{font-size:9px;padding:6px 8px}.lv-offer-card{padding:13px 13px 10px}.lv-offers-subtitle{font-size:10px}.lv-offers-footer p{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.lv-offers-dialog[open]{animation:none}.lv-offer-terms summary svg,.lv-offer-progress>span{transition:none}}

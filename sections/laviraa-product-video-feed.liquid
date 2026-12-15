@@ -1,0 +1,12 @@
+{% comment %}Internal Section Rendering API feed. It renders only the requested product, never the catalogue.{% endcomment %}
+<div data-lp-video-feed data-product-handle="{{ product.handle | escape }}">
+  {% if product != blank %}{% render 'laviraa-recently-viewed-card', video_product: product, show_image_fallback: true %}{% endif %}
+</div>
+{% schema %}
+{
+  "name": "Laviraa · Video feed",
+  "tag": "div",
+  "class": "lv-recent-feed-section",
+  "settings": []
+}
+{% endschema %}
